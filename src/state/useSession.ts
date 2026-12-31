@@ -1,6 +1,6 @@
 import { createContext, useContext } from 'react'
 import type {
-  MeResponse, UserProfile, LessonProgressItem, JlptMasterySummary, QuotaResponse,
+  ChatTurnResponse, MeResponse, UserProfile, LessonProgressItem, JlptMasterySummary, QuotaResponse,
   UpdatePreferencesRequest, UpsertProgressRequest,
 } from '../types/api'
 
@@ -18,6 +18,7 @@ export interface Session extends SessionState {
   activeJlpt: UserProfile['current_jlpt']
   updatePreferences: (input: UpdatePreferencesRequest) => Promise<void>
   recordStepProgress: (input: UpsertProgressRequest) => Promise<void>
+  applyChatQuota: (quota: ChatTurnResponse['quota']) => void
   refreshSession: () => Promise<void>
 }
 

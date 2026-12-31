@@ -6,9 +6,8 @@ import type { LessonModule } from '../types/curriculum'
 import { LessonShell } from '../components/layout/LessonShell'
 import { Step1Listening } from '../components/lesson/Step1Listening'
 import { Step2Shadowing } from '../components/lesson/Step2Shadowing'
+import { Step3Roleplay } from '../components/lesson/Step3Roleplay'
 import { Card } from '../components/ui/Card'
-
-const futureSteps = { roleplay: 6, cards: 7 }
 
 function Workspace({ id }: { id: string }) {
   const { lang, t } = useI18n()
@@ -30,7 +29,7 @@ function Workspace({ id }: { id: string }) {
   if (!lesson) return <Card className="space-y-4 p-5"><p>{t('unavailable')}</p><Link className="text-link" to="/levels">{t('levels')}</Link></Card>
   function complete(saved: boolean) {
     setUnsaved(!saved)
-    setQuery({ step: step === 'listen' ? 'shadow' : 'roleplay' })
+    setQuery({ step: step === 'listen' ? 'shadow' : step === 'shadow' ? 'roleplay' : 'cards' })
   }
 
   return (
@@ -40,9 +39,10 @@ function Workspace({ id }: { id: string }) {
       {unsaved && <p role="status" className="text-sm text-ochre">{t('unsaved')}</p>}
       {step === 'listen' && <Step1Listening lesson={lesson} onComplete={complete} />}
       {step === 'shadow' && <Step2Shadowing lesson={lesson} onComplete={complete} />}
-      {(step === 'roleplay' || step === 'cards') && (
+      {step === 'roleplay' && <Step3Roleplay lesson={lesson} onComplete={complete} />}
+      {step === 'cards' && (
         <Card className="space-y-4 p-6">
-          <p>{t('soonStep', { number: futureSteps[step] })}</p>
+          <p>{t('soonStep', { number: 7 })}</p>
           <Link className="text-link" to="?step=listen">{t('listenTitle')}</Link>
         </Card>
       )}

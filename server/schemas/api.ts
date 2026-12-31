@@ -190,3 +190,61 @@ export const QuotaResponseSchema = z.object({
   byok_provider: ByokProviderSchema.nullable(),
   fallback_available: z.literal(true),             // Tier-5 always available
 });
+
+export const ChatStartRequestSchema = z.strictObject({
+  lesson_id: LessonIdSchema,
+  jlpt_level: ActiveMvpJlptSchema,
+  register: RegisterSchema.default("teineigo"),
+});
+
+export const ParsedAssistantTurnSchema = z.object({
+  ja: z.string().min(1),
+  en: z.string(),
+  fix: z.string(),     // "ok" when learner's Japanese is natural, else concise correction
+  tip: z.string(),     // Short EN grammar/register/anime-bridge note
+  next: z.string(),    // Actionable hint for learner's next turn
+});
+
+export const ChatStartResponseSchema = z.object({
+  session_id: z.string().uuid(),
+  lesson_id: LessonIdSchema,
+  jlpt_level: ActiveMvpJlptSchema,
+  register: RegisterSchema,
+  max_turns: z.number().int().positive(), // 10
+  turns_used: z.literal(0),
+  opening_turn: ParsedAssistantTurnSchema,
+});
+
+export const ChatTurnRequestSchema = z.strictObject({
+  session_id: z.string().uuid(),
+  user_text_ja: z.string().trim().min(1).max(320),
+  allow_fallback_on_byok_error: z.boolean().default(false),
+});
+
+export const ChatTurnResponseSchema = z.object({
+  session_id: z.string().uuid(),
+  turn_no: z.number().int().positive(),
+  turns_used: z.number().int().positive(),
+  turns_remaining: z.number().int().nonnegative(),
+  session_complete: z.boolean(),
+  assistant: ParsedAssistantTurnSchema,
+  routing: z.object({
+    tier_used: z.union([
+      z.literal(0),
+      z.literal(1),
+      z.literal(2),
+      z.literal(3),
+      z.literal(4),
+      z.literal(5),
+    ]),
+    provider_used: z.string(), // e.g., "byok:groq", "cerebras:gpt-oss-120b", "workers-ai:llama-3.1-8b-fp8", "tier5-fallback"
+    byok_used: z.boolean(),
+    fallback_reason: z.enum(["none", "quota_exhausted", "no_keys_configured", "providers_unavailable"]).default("none"),
+    latency_ms: z.number().int().nonnegative(),
+  }),
+  quota: z.object({
+    ai_turns_used: z.number().int().nonnegative(),
+    ai_turns_limit: z.number().int().positive(),
+    ai_turns_remaining: z.number().int().nonnegative(),
+  }),
+});

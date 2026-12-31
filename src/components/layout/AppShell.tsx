@@ -1,3 +1,4 @@
+import { useByokProvider } from '../../lib/byok'
 import { useEffect } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { BookOpen, BookText, ChevronDown, Ellipsis, Layers, Map, Monitor, Moon, ScrollText, Settings, Sun } from 'lucide-react'
@@ -33,12 +34,13 @@ function Tools() {
   const { t } = useI18n()
   const { theme, setTheme } = useTheme()
   const { quota, isApiOffline, isLoading } = useSession()
+  const byok = useByokProvider()
   const remaining = quota && !isApiOffline && !isLoading
     ? `${quota.ai_turns_remaining}/${quota.ai_turns_limit}` : '—'
   const Icon = { system: Monitor, dark: Moon, light: Sun }[theme]
   return (
     <div className="flex items-center gap-2 lg:gap-4">
-      <span title={remaining === '—' ? t('quota') : undefined} className="rounded-full border border-hairline px-2 py-1 text-xs font-semibold text-secondary tabular-nums">AI {remaining}</span>
+      <span title={!byok && remaining === '—' ? t('quota') : undefined} className="rounded-full border border-hairline px-2 py-1 text-xs font-semibold text-secondary tabular-nums">{byok ? 'BYOK' : 'AI ' + remaining}</span>
       <LanguageSwitch />
       <label className="relative grid size-9 place-items-center rounded-lg hover:bg-subtle focus-within:outline">
         <Icon size={19} />

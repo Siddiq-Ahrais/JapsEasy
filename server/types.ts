@@ -9,7 +9,7 @@ export interface SecretBindings {
 }
 
 // Extends Wrangler-generated `Env` (DB, AI?, vars) without duplicating binding declarations.
-export type AppBindings = Env & SecretBindings;
+export type AppBindings = Env & SecretBindings & { AI?: Ai };
 
 export interface AuthUser {
   id: string;
