@@ -3,6 +3,7 @@ import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-do
 import { BookOpen, BookText, ChevronDown, Ellipsis, Layers, Map, Monitor, Moon, ScrollText, Settings, Sun } from 'lucide-react'
 import { useI18n } from '../../i18n/useI18n'
 import { useSession } from '../../state/useSession'
+import { saveChoice } from '../../lib/storage'
 import { useTheme, themes } from '../../state/useTheme'
 import { JlptSeal } from '../ui/JlptSeal'
 import { LanguageSwitch } from './LanguageSwitch'
@@ -54,18 +55,22 @@ function Tools() {
 export function AppShell() {
   const { t } = useI18n()
   const navigate = useNavigate()
-  const { pathname } = useLocation()
+  const { pathname, hash } = useLocation()
   const { activeJlpt: active, stats, updatePreferences } = useSession()
   const due = stats?.srs_due_count ?? 0
   const badge = due > 0 && <span className="rounded-full bg-indigo px-1.5 text-xs text-surface tabular-nums">{due}</span>
 
   function switchLevel(level: string) {
     if (level === 'N5' || level === 'N4' || level === 'N3') {
+      saveChoice('onboarding', 'done')
       void updatePreferences({ current_jlpt: level }).catch(() => { /* Keep the local level. */ })
     }
     navigate('/levels/' + level.toLowerCase())
   }
-  useEffect(() => { window.scrollTo(0, 0) }, [pathname])
+  useEffect(() => {
+    if (hash === '#roadmap') document.getElementById('roadmap')?.scrollIntoView()
+    else window.scrollTo(0, 0)
+  }, [pathname, hash])
 
   const railLink = 'flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm font-semibold text-secondary hover:bg-subtle aria-[current=page]:bg-indigo-soft aria-[current=page]:text-indigo'
   const tab = 'flex flex-col items-center justify-center gap-1 text-[11px] font-semibold text-secondary aria-[current=page]:text-indigo aria-[current=page]:bg-indigo-soft'
