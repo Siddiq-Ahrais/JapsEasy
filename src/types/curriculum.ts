@@ -134,11 +134,6 @@ export interface RoleplayScenario {
   /** Concrete 3-item checklist learner aims to achieve during roleplay */
   checklist_en: string[];
   checklist_id: string[];
-  /**
-   * Compressed EN system starter prompt (< 90 tokens) appended after the static cached
-   * JapsEasy global system prefix to maximize Groq/Cerebras prompt-cache hits.
-   */
-  compressedSystemPrompt_en: string;
   /** Opening assistant turn to kick off the chat without burning a turn */
   openingTurn: {
     teineigo: FallbackParsedReply;

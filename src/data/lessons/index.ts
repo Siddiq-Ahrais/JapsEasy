@@ -20,3 +20,6 @@ export function getNextLessonId(id: string): string | null {
   const index = ALL_LESSONS.findIndex(lesson => lesson.id === id)
   return index < 0 ? null : ALL_LESSONS[index + 1]?.id ?? null
 }
+
+// Browser pages import ./load directly to avoid the eager catalog above.
+export { loadLessonById } from './load'

@@ -1,0 +1,2541 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-12-31T00:00:00Z",
+  "totalEntries": 61,
+  "licenseRef": "/credits",
+  "entries": {
+    "w_sumimasen": {
+      "id": "w_sumimasen",
+      "surface": "すみません",
+      "reading": "すみません",
+      "romaji": "sumimasen",
+      "jlpt": "N5",
+      "pos": [
+        "expr"
+      ],
+      "gloss_en": "excuse me; pardon me; sorry; thank you (for a favor)",
+      "gloss_id": "permisi; maaf; terima kasih (karena merepotkan)",
+      "kanji_breakdown": [],
+      "register_note": {
+        "tag": "polite",
+        "en": "Essential polite opener to strangers/staff. Casual: gomen / warui.",
+        "id": "Pembuka sopan wajib ke orang asing/kasir. Kasual: gomen / warui."
+      },
+      "example": {
+        "ja": "すみません、このお弁当をお願いします。",
+        "reading": "すみません、このおべんとうをおねがいします。",
+        "romaji": "Sumimasen, kono obentou o onegai shimasu.",
+        "en": "Excuse me, this bento please.",
+        "id": "Permisi, saya pesan bento ini ya."
+      }
+    },
+    "w_kono": {
+      "id": "w_kono",
+      "surface": "この",
+      "reading": "この",
+      "romaji": "kono",
+      "jlpt": "N5",
+      "pos": [
+        "adj-pn"
+      ],
+      "gloss_en": "this (before a noun)",
+      "gloss_id": "ini (di depan kata benda)",
+      "kanji_breakdown": [],
+      "register_note": {
+        "tag": "neutral",
+        "en": "Used across all registers before a noun.",
+        "id": "Netral untuk semua ragam sebelum kata benda."
+      },
+      "example": {
+        "ja": "このコーヒーは美味しいです。",
+        "reading": "このこーひーはおいしいです。",
+        "romaji": "Kono koohii wa oishii desu.",
+        "en": "This coffee is delicious.",
+        "id": "Kopi ini enak."
+      }
+    },
+    "w_obentou": {
+      "id": "w_obentou",
+      "surface": "お弁当",
+      "reading": "おべんとう",
+      "romaji": "obentou",
+      "jlpt": "N5",
+      "pos": [
+        "noun"
+      ],
+      "gloss_en": "boxed lunch; bento",
+      "gloss_id": "bekal / nasi kotak (bento)",
+      "kanji_breakdown": [
+        {
+          "char": "弁",
+          "readings_on": [
+            "ベン"
+          ],
+          "readings_kun": [],
+          "meaning_en": "speech; bento",
+          "meaning_id": "bicara; bekal",
+          "strokes": 5,
+          "jlpt": "N3"
+        },
+        {
+          "char": "当",
+          "readings_on": [
+            "トウ"
+          ],
+          "readings_kun": [
+            "あ.たる"
+          ],
+          "meaning_en": "hit; right; appropriate",
+          "meaning_id": "tepat; kena",
+          "strokes": 6,
+          "jlpt": "N4"
+        }
+      ],
+      "register_note": {
+        "tag": "polite",
+        "en": "Honorific prefix お makes 弁当 natural in daily speech.",
+        "id": "Prefiks お membuat お弁当 terdengar natural sehari-hari."
+      },
+      "example": {
+        "ja": "お弁当は温めますか。",
+        "reading": "おべんとうはあたためますか。",
+        "romaji": "Obentou wa atatamemasu ka.",
+        "en": "Would you like the bento heated?",
+        "id": "Apakah bentonya mau dihangatkan?"
+      }
+    },
+    "w_koohii": {
+      "id": "w_koohii",
+      "surface": "コーヒー",
+      "reading": "こーひー",
+      "romaji": "koohii",
+      "jlpt": "N5",
+      "pos": [
+        "noun"
+      ],
+      "gloss_en": "coffee",
+      "gloss_id": "kopi",
+      "kanji_breakdown": [],
+      "register_note": {
+        "tag": "neutral",
+        "en": "Loanword; ホットコーヒー (hot) / アイスコーヒー (iced).",
+        "id": "Kata serapan; ホット (panas) / アイス (dingin)."
+      },
+      "example": {
+        "ja": "ホットコーヒーを一つください。",
+        "reading": "ほっとこーひーをひとつください。",
+        "romaji": "Hotto koohii o hitotsu kudasai.",
+        "en": "One hot coffee, please.",
+        "id": "Minta kopi panas satu ya."
+      }
+    },
+    "w_hitotsu": {
+      "id": "w_hitotsu",
+      "surface": "一つ",
+      "reading": "ひとつ",
+      "romaji": "hitotsu",
+      "jlpt": "N5",
+      "pos": [
+        "noun"
+      ],
+      "gloss_en": "one (general native counter)",
+      "gloss_id": "satu buah (satuan umum)",
+      "kanji_breakdown": [
+        {
+          "char": "一",
+          "readings_on": [
+            "イチ"
+          ],
+          "readings_kun": [
+            "ひと.つ"
+          ],
+          "meaning_en": "one",
+          "meaning_id": "satu",
+          "strokes": 1,
+          "jlpt": "N5"
+        }
+      ],
+      "register_note": {
+        "tag": "neutral",
+        "en": "Handy all-purpose counter for ordering food/items.",
+        "id": "Satuan serbaguna yang aman saat memesan makanan."
+      },
+      "example": {
+        "ja": "これを一つお願いします。",
+        "reading": "これをひとつおねがいします。",
+        "romaji": "Kore o hitotsu onegai shimasu.",
+        "en": "One of these, please.",
+        "id": "Saya pesan ini satu ya."
+      }
+    },
+    "w_onegai_shimasu": {
+      "id": "w_onegai_shimasu",
+      "surface": "お願いします",
+      "reading": "おねがいします",
+      "romaji": "onegai shimasu",
+      "jlpt": "N5",
+      "pos": [
+        "expr"
+      ],
+      "gloss_en": "please (when requesting or ordering)",
+      "gloss_id": "tolong; saya pesan ~ (permintaan sopan)",
+      "kanji_breakdown": [
+        {
+          "char": "願",
+          "readings_on": [
+            "ガン"
+          ],
+          "readings_kun": [
+            "ねが.う"
+          ],
+          "meaning_en": "wish; request",
+          "meaning_id": "harapan; mohon",
+          "strokes": 19,
+          "jlpt": "N3"
+        }
+      ],
+      "register_note": {
+        "tag": "polite",
+        "en": "Gold-standard polite request. Avoid anime 'choudai' with staff.",
+        "id": "Standar sopan paling aman. Hindari 'choudai' ke kasir."
+      },
+      "example": {
+        "ja": "温めをお願いします。",
+        "reading": "あたためをおねがいします。",
+        "romaji": "Atatame o onegai shimasu.",
+        "en": "Please heat it up.",
+        "id": "Tolong dihangatkan ya."
+      }
+    },
+    "w_daijoubu": {
+      "id": "w_daijoubu",
+      "surface": "大丈夫",
+      "reading": "だいじょうぶ",
+      "romaji": "daijoubu",
+      "jlpt": "N5",
+      "pos": [
+        "adj-na"
+      ],
+      "gloss_en": "all right; fine; no thank you (polite refusal)",
+      "gloss_id": "tidak apa-apa; aman; tidak usah (penolakan halus)",
+      "kanji_breakdown": [
+        {
+          "char": "大",
+          "readings_on": [
+            "ダイ",
+            "タイ"
+          ],
+          "readings_kun": [
+            "おお.きい"
+          ],
+          "meaning_en": "big",
+          "meaning_id": "besar",
+          "strokes": 3,
+          "jlpt": "N5"
+        },
+        {
+          "char": "丈",
+          "readings_on": [
+            "ジョウ"
+          ],
+          "readings_kun": [
+            "たけ"
+          ],
+          "meaning_en": "length; sturdy",
+          "meaning_id": "ukuran; kuat",
+          "strokes": 3,
+          "jlpt": "N2"
+        },
+        {
+          "char": "夫",
+          "readings_on": [
+            "フ",
+            "フウ"
+          ],
+          "readings_kun": [
+            "おっと"
+          ],
+          "meaning_en": "husband; man",
+          "meaning_id": "suami; pria",
+          "strokes": 4,
+          "jlpt": "N4"
+        }
+      ],
+      "register_note": {
+        "tag": "polite",
+        "en": "Context tip: As a reply to offers (bag, receipt), 大丈夫です means 'No thanks'.",
+        "id": "Catatan konteks: Sebagai jawaban tawaran kantong/struk, artinya 'Tidak usah, makasih'."
+      },
+      "example": {
+        "ja": "レジ袋は大丈夫です。",
+        "reading": "れじぶくろはだいじょうぶです。",
+        "romaji": "Rejibukuro wa daijoubu desu.",
+        "en": "No bag needed, thanks.",
+        "id": "Kantong plastiknya tidak usah."
+      }
+    },
+    "w_ic_card": {
+      "id": "w_ic_card",
+      "surface": "ICカード",
+      "reading": "あいしーかーど",
+      "romaji": "aishii kaado",
+      "jlpt": "N5",
+      "pos": [
+        "noun"
+      ],
+      "gloss_en": "transit IC smart card (Suica, PASMO, ICOCA)",
+      "gloss_id": "kartu uang elektronik transportasi (Suica, PASMO, ICOCA)",
+      "kanji_breakdown": [],
+      "register_note": {
+        "tag": "neutral",
+        "en": "Accepted at almost all Japanese konbini and trains.",
+        "id": "Diterima di hampir semua konbini dan stasiun Jepang."
+      },
+      "example": {
+        "ja": "ICカードで払えますか。",
+        "reading": "あいしーかーどではらえますか。",
+        "romaji": "Aishii kaado de haraemasu ka.",
+        "en": "Can I pay by IC card?",
+        "id": "Bisa bayar pakai kartu IC?"
+      }
+    },
+    "w_harau": {
+      "id": "w_harau",
+      "surface": "払う",
+      "reading": "はらう",
+      "romaji": "harau",
+      "jlpt": "N4",
+      "pos": [
+        "v5u"
+      ],
+      "gloss_en": "to pay (potential: 払える / 払えます)",
+      "gloss_id": "membayar (potensial: bisa membayar)",
+      "kanji_breakdown": [
+        {
+          "char": "払",
+          "readings_on": [
+            "フツ"
+          ],
+          "readings_kun": [
+            "はら.う"
+          ],
+          "meaning_en": "pay; clear out",
+          "meaning_id": "bayar; menyapu",
+          "strokes": 5,
+          "jlpt": "N3"
+        }
+      ],
+      "register_note": {
+        "tag": "neutral",
+        "en": "Use 〜で払えますか to check accepted payment methods.",
+        "id": "Gunakan 〜で払えますか untuk menanyakan metode bayar."
+      },
+      "example": {
+        "ja": "カードで払えますか。",
+        "reading": "かーどではらえますか。",
+        "romaji": "Kaado de haraemasu ka.",
+        "en": "Can I pay by card?",
+        "id": "Bisa bayar pakai kartu?"
+      }
+    },
+    "w_ore": {
+      "id": "w_ore",
+      "surface": "俺",
+      "reading": "おれ",
+      "romaji": "ore",
+      "jlpt": "N4",
+      "pos": [
+        "pn"
+      ],
+      "gloss_en": "I; me (masculine casual pronoun)",
+      "gloss_id": "gue / aku (laki-laki kasual)",
+      "kanji_breakdown": [
+        {
+          "char": "俺",
+          "readings_on": [
+            "エン"
+          ],
+          "readings_kun": [
+            "おれ"
+          ],
+          "meaning_en": "I (male casual)",
+          "meaning_id": "aku (pria kasual)",
+          "strokes": 10,
+          "jlpt": "N2"
+        }
+      ],
+      "register_note": {
+        "tag": "anime-caution",
+        "en": "Anime staple, but ONLY use with close friends. Never use with strangers, bosses, or clerks.",
+        "id": "Sering muncul di anime, tapi HANYA untuk teman dekat. Jangan pakai ke orang baru/atasan."
+      },
+      "example": {
+        "ja": "俺はファンタジーが好きだよ。",
+        "reading": "おれはふぁんたじーがすきだよ。",
+        "romaji": "Ore wa fantajii ga suki da yo.",
+        "en": "I like fantasy.",
+        "id": "Aku suka genre fantasi."
+      }
+    },
+    "w_fantajii": {
+      "id": "w_fantajii",
+      "surface": "ファンタジー",
+      "reading": "ふぁんたじー",
+      "romaji": "fantajii",
+      "jlpt": "N5",
+      "pos": [
+        "noun"
+      ],
+      "gloss_en": "fantasy (genre)",
+      "gloss_id": "fantasi (genre)",
+      "kanji_breakdown": [],
+      "register_note": {
+        "tag": "neutral",
+        "en": "Common genre loanword in anime/manga talks.",
+        "id": "Kata serapan genre umum dalam obrolan anime/manga."
+      },
+      "example": {
+        "ja": "新作のファンタジーを見ています。",
+        "reading": "しんさくのふぁんたじーをみています。",
+        "romaji": "Shinsaku no fantajii o mite imasu.",
+        "en": "I'm watching a new fantasy show.",
+        "id": "Saya sedang menonton anime fantasi baru."
+      }
+    },
+    "w_toka": {
+      "id": "w_toka",
+      "surface": "とか",
+      "reading": "とか",
+      "romaji": "toka",
+      "jlpt": "N4",
+      "pos": [
+        "prt"
+      ],
+      "gloss_en": "things like ~; ~ and such (casual listing)",
+      "gloss_id": "seperti ~; ~ dan semacamnya (santai)",
+      "kanji_breakdown": [],
+      "register_note": {
+        "tag": "casual",
+        "en": "Softer, more conversational than や or と when listing hobbies.",
+        "id": "Lebih santai dan natural saat menyebut contoh hobi dibanding と."
+      },
+      "example": {
+        "ja": "ファンタジーとか日常系が好き。",
+        "reading": "ふぁんたじーとかにちじょうけいがすき。",
+        "romaji": "Fantajii toka nichijoukei ga suki.",
+        "en": "I like stuff like fantasy and slice-of-life.",
+        "id": "Aku suka yang kayak fantasi atau slice-of-life."
+      }
+    },
+    "w_nichijoukei": {
+      "id": "w_nichijoukei",
+      "surface": "日常系",
+      "reading": "にちじょうけい",
+      "romaji": "nichijoukei",
+      "jlpt": "N3",
+      "pos": [
+        "noun"
+      ],
+      "gloss_en": "slice-of-life genre",
+      "gloss_id": "genre slice-of-life (keseharian)",
+      "kanji_breakdown": [
+        {
+          "char": "日",
+          "readings_on": [
+            "ニチ",
+            "ジツ"
+          ],
+          "readings_kun": [
+            "ひ"
+          ],
+          "meaning_en": "day; sun",
+          "meaning_id": "hari; matahari",
+          "strokes": 4,
+          "jlpt": "N5"
+        },
+        {
+          "char": "常",
+          "readings_on": [
+            "ジョウ"
+          ],
+          "readings_kun": [
+            "つね"
+          ],
+          "meaning_en": "usual; ordinary",
+          "meaning_id": "biasa; sehari-hari",
+          "strokes": 11,
+          "jlpt": "N3"
+        },
+        {
+          "char": "系",
+          "readings_on": [
+            "ケイ"
+          ],
+          "readings_kun": [],
+          "meaning_en": "system; genre/type",
+          "meaning_id": "aliran; tipe",
+          "strokes": 7,
+          "jlpt": "N2"
+        }
+      ],
+      "register_note": {
+        "tag": "neutral",
+        "en": "Authentic Japanese anime/manga fandom term for cozy everyday stories.",
+        "id": "Istilah otentik Jepang untuk genre cerita keseharian yang santai."
+      },
+      "example": {
+        "ja": "疲れた日は日常系を見ます。",
+        "reading": "つかれたひはにちじょうけいをみます。",
+        "romaji": "Tsukareta hi wa nichijoukei o mimasu.",
+        "en": "On tiring days I watch slice-of-life.",
+        "id": "Kalau lagi capek aku nonton anime slice-of-life."
+      }
+    },
+    "w_suki": {
+      "id": "w_suki",
+      "surface": "好き",
+      "reading": "すき",
+      "romaji": "suki",
+      "jlpt": "N5",
+      "pos": [
+        "adj-na"
+      ],
+      "gloss_en": "liked; favorite; fond of",
+      "gloss_id": "suka; favorit",
+      "kanji_breakdown": [
+        {
+          "char": "好",
+          "readings_on": [
+            "コウ"
+          ],
+          "readings_kun": [
+            "す.き",
+            "この.む"
+          ],
+          "meaning_en": "fond; like",
+          "meaning_id": "suka",
+          "strokes": 6,
+          "jlpt": "N5"
+        }
+      ],
+      "register_note": {
+        "tag": "neutral",
+        "en": "Takes particle が (not を): アニメが好きです.",
+        "id": "Memakai partikel が (bukan を): アニメが好きです."
+      },
+      "example": {
+        "ja": "どんなアニメが好きですか。",
+        "reading": "どんなあにめがすきですか。",
+        "romaji": "Donna anime ga suki desu ka.",
+        "en": "What kind of anime do you like?",
+        "id": "Suka anime jenis apa?"
+      }
+    },
+    "w_saikin": {
+      "id": "w_saikin",
+      "surface": "最近",
+      "reading": "さいきん",
+      "romaji": "saikin",
+      "jlpt": "N4",
+      "pos": [
+        "noun",
+        "adv"
+      ],
+      "gloss_en": "recently; lately",
+      "gloss_id": "akhir-akhir ini; belakangan ini",
+      "kanji_breakdown": [
+        {
+          "char": "最",
+          "readings_on": [
+            "サイ"
+          ],
+          "readings_kun": [
+            "もっと.も"
+          ],
+          "meaning_en": "most",
+          "meaning_id": "paling",
+          "strokes": 12,
+          "jlpt": "N3"
+        },
+        {
+          "char": "近",
+          "readings_on": [
+            "キン"
+          ],
+          "readings_kun": [
+            "ちか.い"
+          ],
+          "meaning_en": "near",
+          "meaning_id": "dekat",
+          "strokes": 7,
+          "jlpt": "N4"
+        }
+      ],
+      "register_note": {
+        "tag": "neutral",
+        "en": "Great conversation starter across all levels.",
+        "id": "Kata pembuka obrolan yang sangat alami di semua level."
+      },
+      "example": {
+        "ja": "最近は毎日練習しています。",
+        "reading": "さいきんはまいにちれんしゅうしています。",
+        "romaji": "Saikin wa mainichi renshuu shite imasu.",
+        "en": "Lately I practice every day.",
+        "id": "Belakangan ini saya latihan setiap hari."
+      }
+    },
+    "w_shinsaku": {
+      "id": "w_shinsaku",
+      "surface": "新作",
+      "reading": "しんさく",
+      "romaji": "shinsaku",
+      "jlpt": "N3",
+      "pos": [
+        "noun"
+      ],
+      "gloss_en": "new work; new release (anime, game, film)",
+      "gloss_id": "karya baru; rilis terbaru",
+      "kanji_breakdown": [
+        {
+          "char": "新",
+          "readings_on": [
+            "シン"
+          ],
+          "readings_kun": [
+            "あたら.しい"
+          ],
+          "meaning_en": "new",
+          "meaning_id": "baru",
+          "strokes": 13,
+          "jlpt": "N5"
+        },
+        {
+          "char": "作",
+          "readings_on": [
+            "サク"
+          ],
+          "readings_kun": [
+            "つく.る"
+          ],
+          "meaning_en": "make; work",
+          "meaning_id": "buat; karya",
+          "strokes": 7,
+          "jlpt": "N5"
+        }
+      ],
+      "register_note": {
+        "tag": "neutral",
+        "en": "Commonly used for seasonal anime, movies, and games.",
+        "id": "Lazim dipakai untuk anime musiman, film, dan game baru."
+      },
+      "example": {
+        "ja": "新作のアニメを見ましたか。",
+        "reading": "しんさくのあにめをみましたか。",
+        "romaji": "Shinsaku no anime o mimashita ka.",
+        "en": "Did you watch the new anime?",
+        "id": "Sudah nonton anime yang baru rilis?"
+      }
+    },
+    "w_miru": {
+      "id": "w_miru",
+      "surface": "見る",
+      "reading": "みる",
+      "romaji": "miru",
+      "jlpt": "N5",
+      "pos": [
+        "v1"
+      ],
+      "gloss_en": "to watch; to see; to look over",
+      "gloss_id": "menonton; melihat; mengecek",
+      "kanji_breakdown": [
+        {
+          "char": "見",
+          "readings_on": [
+            "ケン"
+          ],
+          "readings_kun": [
+            "み.る"
+          ],
+          "meaning_en": "see; watch",
+          "meaning_id": "lihat",
+          "strokes": 7,
+          "jlpt": "N5"
+        }
+      ],
+      "register_note": {
+        "tag": "neutral",
+        "en": "Progressive 見ています contracts to 見てる in casual speech.",
+        "id": "Bentuk sedang 見ています memendek jadi 見てる saat kasual."
+      },
+      "example": {
+        "ja": "新作のファンタジーを見てるんだ。",
+        "reading": "しんさくのふぁんたじーをみてるんだ。",
+        "romaji": "Shinsaku no fantajii o miteru nda.",
+        "en": "I'm watching a new fantasy show.",
+        "id": "Aku lagi nonton anime fantasi baru nih."
+      }
+    },
+    "w_iie": {
+      "id": "w_iie",
+      "surface": "いいえ",
+      "reading": "いいえ",
+      "romaji": "iie",
+      "jlpt": "N5",
+      "pos": [
+        "int"
+      ],
+      "gloss_en": "no; not at all",
+      "gloss_id": "tidak; belum; bukan",
+      "kanji_breakdown": [],
+      "register_note": {
+        "tag": "polite",
+        "en": "Polite 'no'. Casual equivalent is ううん (uun, long dip-rise pitch).",
+        "id": "Bentuk sopan 'tidak'. Padanan kasualnya ううん (panjang)."
+      },
+      "example": {
+        "ja": "いいえ、まだ少し難しいです。",
+        "reading": "いいえ、まだすこしむずかしいです。",
+        "romaji": "Iie, mada sukoshi muzukashii desu.",
+        "en": "No, it's still a bit hard.",
+        "id": "Belum, masih agak susah."
+      }
+    },
+    "w_mada": {
+      "id": "w_mada",
+      "surface": "まだ",
+      "reading": "まだ",
+      "romaji": "mada",
+      "jlpt": "N5",
+      "pos": [
+        "adv"
+      ],
+      "gloss_en": "still; not yet",
+      "gloss_id": "masih; belum",
+      "kanji_breakdown": [],
+      "register_note": {
+        "tag": "neutral",
+        "en": "With positive verb/adj = 'still'; with negative = 'not yet'.",
+        "id": "Dengan bentuk positif = 'masih'; dengan negatif = 'belum'."
+      },
+      "example": {
+        "ja": "日本語はまだ勉強中です。",
+        "reading": "にほんごはまだべんきょうちゅうです。",
+        "romaji": "Nihongo wa mada benkyouchuu desu.",
+        "en": "I'm still studying Japanese.",
+        "id": "Bahasa Jepang saya masih belajar."
+      }
+    },
+    "w_sukoshi": {
+      "id": "w_sukoshi",
+      "surface": "少し",
+      "reading": "すこし",
+      "romaji": "sukoshi",
+      "jlpt": "N5",
+      "pos": [
+        "adv"
+      ],
+      "gloss_en": "a little; slightly; a moment",
+      "gloss_id": "sedikit; agak; sebentar",
+      "kanji_breakdown": [
+        {
+          "char": "少",
+          "readings_on": [
+            "ショウ"
+          ],
+          "readings_kun": [
+            "すく.ない",
+            "すこ.し"
+          ],
+          "meaning_en": "few; little",
+          "meaning_id": "sedikit",
+          "strokes": 4,
+          "jlpt": "N5"
+        }
+      ],
+      "register_note": {
+        "tag": "polite",
+        "en": "Slightly neater than casual ちょっと in formal/polite sentences.",
+        "id": "Sedikit lebih rapi daripada ちょっと pada kalimat sopan."
+      },
+      "example": {
+        "ja": "今少しよろしいでしょうか。",
+        "reading": "いますこしよろしいでしょうか。",
+        "romaji": "Ima sukoshi yoroshii deshou ka.",
+        "en": "Do you have a quick moment?",
+        "id": "Boleh ganggu sebentar?"
+      }
+    },
+    "w_muzukashii": {
+      "id": "w_muzukashii",
+      "surface": "難しい",
+      "reading": "むずかしい",
+      "romaji": "muzukashii",
+      "jlpt": "N5",
+      "pos": [
+        "adj-i"
+      ],
+      "gloss_en": "difficult; hard; tricky",
+      "gloss_id": "sulit; susah",
+      "kanji_breakdown": [
+        {
+          "char": "難",
+          "readings_on": [
+            "ナン"
+          ],
+          "readings_kun": [
+            "むずか.しい",
+            "かた.い"
+          ],
+          "meaning_en": "difficult",
+          "meaning_id": "sulit",
+          "strokes": 18,
+          "jlpt": "N3"
+        }
+      ],
+      "register_note": {
+        "tag": "neutral",
+        "en": "Also used politely to decline impossible schedules (ちょっと難しいです).",
+        "id": "Juga sering dipakai sebagai penolakan halus jadwal ('agak susah nih')."
+      },
+      "example": {
+        "ja": "字幕なしはまだ少し難しいです。",
+        "reading": "じまくなしはまだすこしむずかしいです。",
+        "romaji": "Jimaku nashi wa mada sukoshi muzukashii desu.",
+        "en": "Without subtitles is still a bit hard.",
+        "id": "Tanpa subtitel masih agak susah."
+      }
+    },
+    "w_mainichi": {
+      "id": "w_mainichi",
+      "surface": "毎日",
+      "reading": "まいにち",
+      "romaji": "mainichi",
+      "jlpt": "N5",
+      "pos": [
+        "noun",
+        "adv"
+      ],
+      "gloss_en": "every day",
+      "gloss_id": "setiap hari",
+      "kanji_breakdown": [
+        {
+          "char": "毎",
+          "readings_on": [
+            "マイ"
+          ],
+          "readings_kun": [],
+          "meaning_en": "every",
+          "meaning_id": "setiap",
+          "strokes": 6,
+          "jlpt": "N5"
+        },
+        {
+          "char": "日",
+          "readings_on": [
+            "ニチ"
+          ],
+          "readings_kun": [
+            "ひ"
+          ],
+          "meaning_en": "day",
+          "meaning_id": "hari",
+          "strokes": 4,
+          "jlpt": "N5"
+        }
+      ],
+      "register_note": {
+        "tag": "neutral",
+        "en": "No particle に needed after 毎日.",
+        "id": "Tidak perlu menambahkan partikel に setelah 毎日."
+      },
+      "example": {
+        "ja": "毎日聞く練習をしています。",
+        "reading": "まいにちきくれんしゅうをしています。",
+        "romaji": "Mainichi kiku renshuu o shite imasu.",
+        "en": "I practice listening every day.",
+        "id": "Saya latihan mendengar setiap hari."
+      }
+    },
+    "w_kiku": {
+      "id": "w_kiku",
+      "surface": "聞く",
+      "reading": "きく",
+      "romaji": "kiku",
+      "jlpt": "N5",
+      "pos": [
+        "v5k"
+      ],
+      "gloss_en": "to listen; to hear; to ask",
+      "gloss_id": "mendengarkan; bertanya",
+      "kanji_breakdown": [
+        {
+          "char": "聞",
+          "readings_on": [
+            "ブン",
+            "モン"
+          ],
+          "readings_kun": [
+            "き.く"
+          ],
+          "meaning_en": "hear; ask",
+          "meaning_id": "dengar; tanya",
+          "strokes": 14,
+          "jlpt": "N5"
+        }
+      ],
+      "register_note": {
+        "tag": "neutral",
+        "en": "Can mean both 'listen' and 'ask someone (~に聞く)'.",
+        "id": "Bisa berarti 'mendengarkan' sekaligus 'bertanya ke (~に聞く)'."
+      },
+      "example": {
+        "ja": "おすすめを聞きたいです。",
+        "reading": "おすすめをききたいです。",
+        "romaji": "Osusume o kikitai desu.",
+        "en": "I want to hear your recommendations.",
+        "id": "Saya ingin dengar rekomendasimu."
+      }
+    },
+    "w_renshuu": {
+      "id": "w_renshuu",
+      "surface": "練習",
+      "reading": "れんしゅう",
+      "romaji": "renshuu",
+      "jlpt": "N5",
+      "pos": [
+        "noun",
+        "vs"
+      ],
+      "gloss_en": "practice; training",
+      "gloss_id": "latihan",
+      "kanji_breakdown": [
+        {
+          "char": "練",
+          "readings_on": [
+            "レン"
+          ],
+          "readings_kun": [
+            "ね.る"
+          ],
+          "meaning_en": "practice; refine",
+          "meaning_id": "latih; olah",
+          "strokes": 14,
+          "jlpt": "N3"
+        },
+        {
+          "char": "習",
+          "readings_on": [
+            "シュウ"
+          ],
+          "readings_kun": [
+            "なら.う"
+          ],
+          "meaning_en": "learn",
+          "meaning_id": "belajar",
+          "strokes": 11,
+          "jlpt": "N4"
+        }
+      ],
+      "register_note": {
+        "tag": "neutral",
+        "en": "Pairs naturally with する (練習する = to practice).",
+        "id": "Dipakai bersama する (練習する = berlatih)."
+      },
+      "example": {
+        "ja": "話す練習をしています。",
+        "reading": "はなすれんしゅうをしています。",
+        "romaji": "Hanasu renshuu o shite imasu.",
+        "en": "I'm practicing speaking.",
+        "id": "Saya sedang latihan berbicara."
+      }
+    },
+    "w_senpai": {
+      "id": "w_senpai",
+      "surface": "先輩",
+      "reading": "せんぱい",
+      "romaji": "senpai",
+      "jlpt": "N4",
+      "pos": [
+        "noun"
+      ],
+      "gloss_en": "senior (at school, club, or workplace)",
+      "gloss_id": "senior; kakak tingkat / rekan senior",
+      "kanji_breakdown": [
+        {
+          "char": "先",
+          "readings_on": [
+            "セン"
+          ],
+          "readings_kun": [
+            "さき"
+          ],
+          "meaning_en": "ahead; previous",
+          "meaning_id": "duluan; depan",
+          "strokes": 6,
+          "jlpt": "N5"
+        },
+        {
+          "char": "輩",
+          "readings_on": [
+            "ハイ"
+          ],
+          "readings_kun": [],
+          "meaning_en": "comrade; peer",
+          "meaning_id": "rekan; sejawat",
+          "strokes": 15,
+          "jlpt": "N2"
+        }
+      ],
+      "register_note": {
+        "tag": "polite",
+        "en": "Keep calling older club/work seniors 〜先輩 even after switching to casual grammar.",
+        "id": "Tetap jaga panggilan 〜先輩 walau sudah dipersilakan berbicara santai."
+      },
+      "example": {
+        "ja": "高橋先輩、少しよろしいでしょうか。",
+        "reading": "たかはしせんぱい、すこしよろしいでしょうか。",
+        "romaji": "Takahashi-senpai, sukoshi yoroshii deshou ka.",
+        "en": "Takahashi-senpai, do you have a moment?",
+        "id": "Kak Takahashi, boleh ganggu sebentar?"
+      }
+    },
+    "w_ima": {
+      "id": "w_ima",
+      "surface": "今",
+      "reading": "いま",
+      "romaji": "ima",
+      "jlpt": "N5",
+      "pos": [
+        "noun",
+        "adv"
+      ],
+      "gloss_en": "now; right now",
+      "gloss_id": "sekarang",
+      "kanji_breakdown": [
+        {
+          "char": "今",
+          "readings_on": [
+            "コン",
+            "キン"
+          ],
+          "readings_kun": [
+            "いま"
+          ],
+          "meaning_en": "now",
+          "meaning_id": "sekarang",
+          "strokes": 4,
+          "jlpt": "N5"
+        }
+      ],
+      "register_note": {
+        "tag": "neutral",
+        "en": "Formal business equivalent for 'right now': ただいま.",
+        "id": "Padanan formal kantor untuk 'saat ini': ただいま."
+      },
+      "example": {
+        "ja": "今ちょっと大丈夫？",
+        "reading": "いまちょっとだいじょうぶ？",
+        "romaji": "Ima chotto daijoubu?",
+        "en": "Are you free right now?",
+        "id": "Sekarang lagi sempat nggak?"
+      }
+    },
+    "w_yoroshii": {
+      "id": "w_yoroshii",
+      "surface": "よろしいでしょうか",
+      "reading": "よろしいでしょうか",
+      "romaji": "yoroshii deshou ka",
+      "jlpt": "N4",
+      "pos": [
+        "expr"
+      ],
+      "gloss_en": "would it be alright?; may I? (polite form of いいですか)",
+      "gloss_id": "apakah berkenan?; bolehkah? (bentuk sopan dari いいですか)",
+      "kanji_breakdown": [],
+      "register_note": {
+        "tag": "keigo",
+        "en": "Polite upgrade of いいですか for seniors, professors, and office staff.",
+        "id": "Bentuk lebih sopan dari いいですか untuk senior, dosen, dan kantor."
+      },
+      "example": {
+        "ja": "今少しよろしいでしょうか。",
+        "reading": "いますこしよろしいでしょうか。",
+        "romaji": "Ima sukoshi yoroshii deshou ka.",
+        "en": "Could I have a moment right now?",
+        "id": "Boleh minta waktunya sebentar?"
+      }
+    },
+    "w_happyou": {
+      "id": "w_happyou",
+      "surface": "発表",
+      "reading": "はっぴょう",
+      "romaji": "happyou",
+      "jlpt": "N4",
+      "pos": [
+        "noun",
+        "vs"
+      ],
+      "gloss_en": "presentation; announcement",
+      "gloss_id": "presentasi; pengumuman",
+      "kanji_breakdown": [
+        {
+          "char": "発",
+          "readings_on": [
+            "ハツ",
+            "ホツ"
+          ],
+          "readings_kun": [],
+          "meaning_en": "emit; start",
+          "meaning_id": "muncul; mulai",
+          "strokes": 9,
+          "jlpt": "N4"
+        },
+        {
+          "char": "表",
+          "readings_on": [
+            "ヒョウ"
+          ],
+          "readings_kun": [
+            "おもて",
+            "あらわ.す"
+          ],
+          "meaning_en": "surface; express",
+          "meaning_id": "permukaan; nyatakan",
+          "strokes": 8,
+          "jlpt": "N3"
+        }
+      ],
+      "register_note": {
+        "tag": "neutral",
+        "en": "Used for university class talks and work demos (プレゼン also common).",
+        "id": "Dipakai untuk presentasi kampus maupun demo kerja."
+      },
+      "example": {
+        "ja": "今日の発表、緊張していました。",
+        "reading": "きょうのはっぴょう、きんちょうしていました。",
+        "romaji": "Kyou no happyou, kinchou shite imashita.",
+        "en": "I was nervous about today's presentation.",
+        "id": "Saya tegang soal presentasi hari ini."
+      }
+    },
+    "w_shiryou": {
+      "id": "w_shiryou",
+      "surface": "資料",
+      "reading": "しりょう",
+      "romaji": "shiryou",
+      "jlpt": "N4",
+      "pos": [
+        "noun"
+      ],
+      "gloss_en": "materials; slides; reference documents",
+      "gloss_id": "bahan; materi; dokumen presentasi",
+      "kanji_breakdown": [
+        {
+          "char": "資",
+          "readings_on": [
+            "シ"
+          ],
+          "readings_kun": [],
+          "meaning_en": "resources; data",
+          "meaning_id": "sumber; bahan",
+          "strokes": 13,
+          "jlpt": "N3"
+        },
+        {
+          "char": "料",
+          "readings_on": [
+            "リョウ"
+          ],
+          "readings_kun": [],
+          "meaning_en": "fee; material",
+          "meaning_id": "biaya; materi",
+          "strokes": 10,
+          "jlpt": "N4"
+        }
+      ],
+      "register_note": {
+        "tag": "neutral",
+        "en": "Standard campus & workplace word for slides/handouts.",
+        "id": "Kosakata standar kampus & kantor untuk slide atau dokumen."
+      },
+      "example": {
+        "ja": "発表の資料を確認していただけますか。",
+        "reading": "はっぴょうのしりょうをかくにんしていただけますか。",
+        "romaji": "Happyou no shiryou o kakunin shite itadakemasu ka.",
+        "en": "Could you check the presentation materials?",
+        "id": "Bisa tolong cek bahan presentasi saya?"
+      }
+    },
+    "w_kakunin": {
+      "id": "w_kakunin",
+      "surface": "確認",
+      "reading": "かくにん",
+      "romaji": "kakunin",
+      "jlpt": "N3",
+      "pos": [
+        "noun",
+        "vs"
+      ],
+      "gloss_en": "confirmation; checking; verification",
+      "gloss_id": "konfirmasi; pengecekan",
+      "kanji_breakdown": [
+        {
+          "char": "確",
+          "readings_on": [
+            "カク"
+          ],
+          "readings_kun": [
+            "たし.か"
+          ],
+          "meaning_en": "certain",
+          "meaning_id": "pasti",
+          "strokes": 15,
+          "jlpt": "N3"
+        },
+        {
+          "char": "認",
+          "readings_on": [
+            "ニン"
+          ],
+          "readings_kun": [
+            "みと.める"
+          ],
+          "meaning_en": "recognize; verify",
+          "meaning_id": "akui; pastikan",
+          "strokes": 14,
+          "jlpt": "N3"
+        }
+      ],
+      "register_note": {
+        "tag": "polite",
+        "en": "Takes ご prefix in keigo: ご確認いただけますでしょうか.",
+        "id": "Memakai prefiks ご dalam keigo: ご確認いただけますでしょうか."
+      },
+      "example": {
+        "ja": "ただいま確認しております。",
+        "reading": "ただいまかくにんしております。",
+        "romaji": "Tadaima kakunin shite orimasu.",
+        "en": "I am checking it right now.",
+        "id": "Saat ini sedang saya periksa."
+      }
+    },
+    "w_te_itadakemasu_ka": {
+      "id": "w_te_itadakemasu_ka",
+      "surface": "〜ていただけますか",
+      "reading": "〜ていただけますか",
+      "romaji": "~te itadakemasu ka",
+      "jlpt": "N4",
+      "pos": [
+        "expr"
+      ],
+      "gloss_en": "could you please ~? (polite favor request)",
+      "gloss_id": "bisakah tolong ~? (permintaan sopan)",
+      "kanji_breakdown": [],
+      "register_note": {
+        "tag": "keigo",
+        "en": "Politer than 〜てください. Upgrade to 〜ていただけますでしょうか for clients/bosses.",
+        "id": "Lebih halus dari 〜てください. Tingkatkan ke 〜でしょうか untuk atasan/klien."
+      },
+      "example": {
+        "ja": "資料を確認していただけますか。",
+        "reading": "しりょうをかくにんしていただけますか。",
+        "romaji": "Shiryou o kakunin shite itadakemasu ka.",
+        "en": "Could you please check the slides?",
+        "id": "Bisa tolong cek materinya?"
+      }
+    },
+    "w_dekireba": {
+      "id": "w_dekireba",
+      "surface": "できれば",
+      "reading": "できれば",
+      "romaji": "dekireba",
+      "jlpt": "N4",
+      "pos": [
+        "adv"
+      ],
+      "gloss_en": "if possible; ideally",
+      "gloss_id": "kalau memungkinkan; sebisa mungkin",
+      "kanji_breakdown": [],
+      "register_note": {
+        "tag": "polite",
+        "en": "Softens requests so deadlines feel collaborative rather than demanding.",
+        "id": "Memperhalus permintaan tenggat agar tidak terkesan memaksa."
+      },
+      "example": {
+        "ja": "できれば今日中にお願いします。",
+        "reading": "できればきょうじゅうにおねがいします。",
+        "romaji": "Dekireba kyoujuu ni onegai shimasu.",
+        "en": "If possible, by the end of today please.",
+        "id": "Kalau memungkinkan, sebelum hari ini berakhir ya."
+      }
+    },
+    "w_kyou": {
+      "id": "w_kyou",
+      "surface": "今日",
+      "reading": "きょう",
+      "romaji": "kyou",
+      "jlpt": "N5",
+      "pos": [
+        "noun"
+      ],
+      "gloss_en": "today",
+      "gloss_id": "hari ini",
+      "kanji_breakdown": [
+        {
+          "char": "今",
+          "readings_on": [
+            "コン"
+          ],
+          "readings_kun": [
+            "いま"
+          ],
+          "meaning_en": "now",
+          "meaning_id": "sekarang",
+          "strokes": 4,
+          "jlpt": "N5"
+        },
+        {
+          "char": "日",
+          "readings_on": [
+            "ニチ"
+          ],
+          "readings_kun": [
+            "ひ"
+          ],
+          "meaning_en": "day",
+          "meaning_id": "hari",
+          "strokes": 4,
+          "jlpt": "N5"
+        }
+      ],
+      "register_note": {
+        "tag": "neutral",
+        "en": "Irregular jukujikun reading きょう. Formal business word: 本日 (ほんじつ).",
+        "id": "Bacaan khusus きょう. Versi formal kantor: 本日 (honjitsu)."
+      },
+      "example": {
+        "ja": "今日はありがとうございました。",
+        "reading": "きょうはありがとうございました。",
+        "romaji": "Kyou wa arigatou gozaimashita.",
+        "en": "Thank you for today.",
+        "id": "Terima kasih untuk hari ini."
+      }
+    },
+    "w_yuugata": {
+      "id": "w_yuugata",
+      "surface": "夕方",
+      "reading": "ゆうがた",
+      "romaji": "yuugata",
+      "jlpt": "N5",
+      "pos": [
+        "noun"
+      ],
+      "gloss_en": "late afternoon; early evening (~4–6 PM)",
+      "gloss_id": "sore hari (sekitar jam 4–6 sore)",
+      "kanji_breakdown": [
+        {
+          "char": "夕",
+          "readings_on": [
+            "セキ"
+          ],
+          "readings_kun": [
+            "ゆう"
+          ],
+          "meaning_en": "evening",
+          "meaning_id": "sore; petang",
+          "strokes": 3,
+          "jlpt": "N5"
+        },
+        {
+          "char": "方",
+          "readings_on": [
+            "ホウ"
+          ],
+          "readings_kun": [
+            "かた"
+          ],
+          "meaning_en": "direction; time of",
+          "meaning_id": "arah; menjelang",
+          "strokes": 4,
+          "jlpt": "N5"
+        }
+      ],
+      "register_note": {
+        "tag": "neutral",
+        "en": "Pairs cleanly with clock times: 今日の夕方5時まで.",
+        "id": "Lazim digabung dengan jam: 今日の夕方5時まで."
+      },
+      "example": {
+        "ja": "夕方5時までにお願いしたいです。",
+        "reading": "ゆうがたごじまでにおねがいしたいです。",
+        "romaji": "Yuugata goji made ni onegai shitai desu.",
+        "en": "I'd like it by 5 PM.",
+        "id": "Kalau bisa sebelum jam 5 sore."
+      }
+    },
+    "w_made_ni": {
+      "id": "w_made_ni",
+      "surface": "までに",
+      "reading": "までに",
+      "romaji": "made ni",
+      "jlpt": "N4",
+      "pos": [
+        "prt"
+      ],
+      "gloss_en": "by (a deadline); no later than",
+      "gloss_id": "paling lambat sebelum (tenggat waktu)",
+      "kanji_breakdown": [],
+      "register_note": {
+        "tag": "neutral",
+        "en": "Don't confuse with まで (continuous until). Use までに for deadlines!",
+        "id": "Bedakan dengan まで (berlangsung hingga). Pakai までに untuk tenggat!"
+      },
+      "example": {
+        "ja": "金曜日までに共有していただけますか。",
+        "reading": "きんようびまでにきょうゆうしていただけますか。",
+        "romaji": "Kin'youbi made ni kyouyuu shite itadakemasu ka.",
+        "en": "Could you share it by Friday?",
+        "id": "Bisa dibagikan paling lambat Jumat?"
+      }
+    },
+    "w_kyuu": {
+      "id": "w_kyuu",
+      "surface": "急",
+      "reading": "きゅう",
+      "romaji": "kyuu",
+      "jlpt": "N4",
+      "pos": [
+        "adj-na",
+        "noun"
+      ],
+      "gloss_en": "sudden; urgent; short notice",
+      "gloss_id": "mendadak; mendesak",
+      "kanji_breakdown": [
+        {
+          "char": "急",
+          "readings_on": [
+            "キュウ"
+          ],
+          "readings_kun": [
+            "いそ.ぐ"
+          ],
+          "meaning_en": "hurry; sudden",
+          "meaning_id": "cepat; mendadak",
+          "strokes": 9,
+          "jlpt": "N4"
+        }
+      ],
+      "register_note": {
+        "tag": "neutral",
+        "en": "急ですみません (polite) / 急でごめんね (casual) = sorry for short notice.",
+        "id": "急ですみません (sopan) / 急でごめんね (kasual) = maaf mendadak."
+      },
+      "example": {
+        "ja": "急ですみませんが、確認をお願いします。",
+        "reading": "きゅうですみませんが、かくにんをおねがいします。",
+        "romaji": "Kyuu de sumimasen ga, kakunin o onegai shimasu.",
+        "en": "Sorry for the short notice, please check this.",
+        "id": "Maaf mendadak, tolong dicek ya."
+      }
+    },
+    "w_sonna_koto_nai": {
+      "id": "w_sonna_koto_nai",
+      "surface": "そんなことない",
+      "reading": "そんなことない",
+      "romaji": "sonna koto nai",
+      "jlpt": "N4",
+      "pos": [
+        "expr"
+      ],
+      "gloss_en": "not at all; that's not true (warm reassurance)",
+      "gloss_id": "nggak gitu kok; sama sekali tidak",
+      "kanji_breakdown": [],
+      "register_note": {
+        "tag": "neutral",
+        "en": "Add ですよ for polite speech; よ for casual warmth.",
+        "id": "Tambah ですよ untuk sopan; よ untuk akrab hangat."
+      },
+      "example": {
+        "ja": "そんなことないよ、遠慮しないで。",
+        "reading": "そんなことないよ、えんりょしないで。",
+        "romaji": "Sonna koto nai yo, enryo shinai de.",
+        "en": "Not at all, don't hold back.",
+        "id": "Nggak gitu kok, jangan sungkan."
+      }
+    },
+    "w_kafe": {
+      "id": "w_kafe",
+      "surface": "カフェ",
+      "reading": "かふぇ",
+      "romaji": "kafe",
+      "jlpt": "N5",
+      "pos": [
+        "noun"
+      ],
+      "gloss_en": "cafe; coffee shop",
+      "gloss_id": "kafe; kedai kopi",
+      "kanji_breakdown": [],
+      "register_note": {
+        "tag": "neutral",
+        "en": "Modern word for cafe (traditional retro cafe = 喫茶店 kissaten).",
+        "id": "Istilah modern kafe (kedai kopi klasik = 喫茶店)."
+      },
+      "example": {
+        "ja": "カフェで話そうよ。",
+        "reading": "かふぇではなそうよ。",
+        "romaji": "Kafe de hanasou yo.",
+        "en": "Let's chat at a cafe.",
+        "id": "Yuk ngobrol di kafe."
+      }
+    },
+    "w_toki": {
+      "id": "w_toki",
+      "surface": "時",
+      "reading": "とき",
+      "romaji": "toki",
+      "jlpt": "N5",
+      "pos": [
+        "noun"
+      ],
+      "gloss_en": "time; when ~",
+      "gloss_id": "waktu; ketika ~",
+      "kanji_breakdown": [
+        {
+          "char": "時",
+          "readings_on": [
+            "ジ"
+          ],
+          "readings_kun": [
+            "とき"
+          ],
+          "meaning_en": "time; hour",
+          "meaning_id": "waktu; jam",
+          "strokes": 10,
+          "jlpt": "N5"
+        }
+      ],
+      "register_note": {
+        "tag": "neutral",
+        "en": "Read とき for 'when'; じ after numbers (5時 = goji).",
+        "id": "Dibaca とき untuk 'saat'; じ setelah angka jam (5時 = goji)."
+      },
+      "example": {
+        "ja": "カフェにいる時くらい、タメ口で話そう。",
+        "reading": "かふぇにいるときくらい、ためぐちではなそう。",
+        "romaji": "Kafe ni iru toki kurai, tameguchi de hanasou.",
+        "en": "At least when we're at a cafe, let's speak casually.",
+        "id": "Minimal pas lagi di kafe, ngobrol santai aja yuk."
+      }
+    },
+    "w_enryo": {
+      "id": "w_enryo",
+      "surface": "遠慮",
+      "reading": "えんりょ",
+      "romaji": "enryo",
+      "jlpt": "N4",
+      "pos": [
+        "noun",
+        "vs"
+      ],
+      "gloss_en": "restraint; holding back; hesitation",
+      "gloss_id": "sungkan; segan; menahan diri",
+      "kanji_breakdown": [
+        {
+          "char": "遠",
+          "readings_on": [
+            "エン"
+          ],
+          "readings_kun": [
+            "とお.い"
+          ],
+          "meaning_en": "distant",
+          "meaning_id": "jauh",
+          "strokes": 13,
+          "jlpt": "N4"
+        },
+        {
+          "char": "慮",
+          "readings_on": [
+            "リョ"
+          ],
+          "readings_kun": [],
+          "meaning_en": "consider; thought",
+          "meaning_id": "pertimbangan",
+          "strokes": 15,
+          "jlpt": "N2"
+        }
+      ],
+      "register_note": {
+        "tag": "neutral",
+        "en": "遠慮しないで (don't be shy/hold back) is a core Japanese social phrase.",
+        "id": "遠慮しないで (jangan sungkan) adalah ungkapan sosial inti di Jepang."
+      },
+      "example": {
+        "ja": "遠慮しないで食べてくださいね。",
+        "reading": "えんりょしないでたべてくださいね。",
+        "romaji": "Enryo shinai de tabete kudasai ne.",
+        "en": "Please don't hold back, go ahead and eat.",
+        "id": "Jangan sungkan, silakan dimakan ya."
+      }
+    },
+    "w_tameguchi": {
+      "id": "w_tameguchi",
+      "surface": "タメ口",
+      "reading": "ためぐち",
+      "romaji": "tameguchi",
+      "jlpt": "N3",
+      "pos": [
+        "noun"
+      ],
+      "gloss_en": "casual peer-level speech (without keigo)",
+      "gloss_id": "bahasa santai sebaya (tanpa keigo)",
+      "kanji_breakdown": [
+        {
+          "char": "口",
+          "readings_on": [
+            "コウ"
+          ],
+          "readings_kun": [
+            "くち"
+          ],
+          "meaning_en": "mouth; speech",
+          "meaning_id": "mulut; tutur",
+          "strokes": 3,
+          "jlpt": "N5"
+        }
+      ],
+      "register_note": {
+        "tag": "anime-caution",
+        "en": "Never start tameguchi with an older person or senpai unless they explicitly invite you!",
+        "id": "Jangan mulai pakai tameguchi ke orang lebih tua/senpai sebelum mereka mempersilakan!"
+      },
+      "example": {
+        "ja": "少しずつタメ口にしてみてもいい？",
+        "reading": "すこしずつためぐちにしてみてもいい？",
+        "romaji": "Sukoshi zutsu tameguchi ni shite mite mo ii?",
+        "en": "Can I switch to casual speech little by little?",
+        "id": "Boleh aku coba pakai bahasa santai pelan-pelan?"
+      }
+    },
+    "w_hanasu": {
+      "id": "w_hanasu",
+      "surface": "話す",
+      "reading": "はなす",
+      "romaji": "hanasu",
+      "jlpt": "N5",
+      "pos": [
+        "v5s"
+      ],
+      "gloss_en": "to speak; to talk; to chat",
+      "gloss_id": "berbicara; mengobrol",
+      "kanji_breakdown": [
+        {
+          "char": "話",
+          "readings_on": [
+            "ワ"
+          ],
+          "readings_kun": [
+            "はな.す",
+            "はなし"
+          ],
+          "meaning_en": "talk; story",
+          "meaning_id": "bicara; cerita",
+          "strokes": 13,
+          "jlpt": "N5"
+        }
+      ],
+      "register_note": {
+        "tag": "neutral",
+        "en": "Volitional: 話しましょう (polite) / 話そう (casual).",
+        "id": "Bentuk ajakan: 話しましょう (sopan) / 話そう (kasual)."
+      },
+      "example": {
+        "ja": "ゆっくり話しましょう。",
+        "reading": "ゆっくりはなしましょう。",
+        "romaji": "Yukkuri hanashimashou.",
+        "en": "Let's talk slowly.",
+        "id": "Mari kita bicara pelan-pelan."
+      }
+    },
+    "w_hontou": {
+      "id": "w_hontou",
+      "surface": "本当",
+      "reading": "ほんとう",
+      "romaji": "hontou",
+      "jlpt": "N5",
+      "pos": [
+        "noun",
+        "adj-na"
+      ],
+      "gloss_en": "truth; really",
+      "gloss_id": "sungguh; beneran; sebenarnya",
+      "kanji_breakdown": [
+        {
+          "char": "本",
+          "readings_on": [
+            "ホン"
+          ],
+          "readings_kun": [
+            "もと"
+          ],
+          "meaning_en": "origin; true",
+          "meaning_id": "asal; asli",
+          "strokes": 5,
+          "jlpt": "N5"
+        },
+        {
+          "char": "当",
+          "readings_on": [
+            "トウ"
+          ],
+          "readings_kun": [
+            "あ.たる"
+          ],
+          "meaning_en": "right; true",
+          "meaning_id": "tepat; benar",
+          "strokes": 6,
+          "jlpt": "N4"
+        }
+      ],
+      "register_note": {
+        "tag": "neutral",
+        "en": "Often shortened to ほんと？ in casual speech.",
+        "id": "Sering disingkat jadi ほんと？ di obrolan santai."
+      },
+      "example": {
+        "ja": "本当ですか。嬉しいです！",
+        "reading": "ほんとうですか。うれしいです！",
+        "romaji": "Hontou desu ka. Ureshii desu!",
+        "en": "Really? I'm so glad!",
+        "id": "Beneran? Senang sekali!"
+      }
+    },
+    "w_sukoshi_zutsu": {
+      "id": "w_sukoshi_zutsu",
+      "surface": "少しずつ",
+      "reading": "すこしずつ",
+      "romaji": "sukoshi zutsu",
+      "jlpt": "N4",
+      "pos": [
+        "adv"
+      ],
+      "gloss_en": "little by little; gradually",
+      "gloss_id": "sedikit demi sedikit; pelan-pelan",
+      "kanji_breakdown": [
+        {
+          "char": "少",
+          "readings_on": [
+            "ショウ"
+          ],
+          "readings_kun": [
+            "すこ.し"
+          ],
+          "meaning_en": "little",
+          "meaning_id": "sedikit",
+          "strokes": 4,
+          "jlpt": "N5"
+        }
+      ],
+      "register_note": {
+        "tag": "neutral",
+        "en": "Useful for describing learning progress or gradual register shifts.",
+        "id": "Pas untuk menjelaskan progres belajar atau transisi bertahap."
+      },
+      "example": {
+        "ja": "日本語が少しずつ分かるようになりました。",
+        "reading": "にほんごがすこしずつわかるようになりました。",
+        "romaji": "Nihongo ga sukoshi zutsu wakaru you ni narimashita.",
+        "en": "I've gradually come to understand Japanese.",
+        "id": "Bahasa Jepangku pelan-pelan mulai paham."
+      }
+    },
+    "w_nareru": {
+      "id": "w_nareru",
+      "surface": "慣れる",
+      "reading": "なれる",
+      "romaji": "nareru",
+      "jlpt": "N4",
+      "pos": [
+        "v1"
+      ],
+      "gloss_en": "to get used to; to become accustomed",
+      "gloss_id": "terbiasa",
+      "kanji_breakdown": [
+        {
+          "char": "慣",
+          "readings_on": [
+            "カン"
+          ],
+          "readings_kun": [
+            "な.れる"
+          ],
+          "meaning_en": "accustomed",
+          "meaning_id": "terbiasa",
+          "strokes": 14,
+          "jlpt": "N3"
+        }
+      ],
+      "register_note": {
+        "tag": "neutral",
+        "en": "Takes particle に: 日本の生活に慣れる.",
+        "id": "Memakai partikel に: 日本の生活に慣れる (terbiasa dengan hidup di Jepang)."
+      },
+      "example": {
+        "ja": "まだタメ口に慣れないけど頑張るよ。",
+        "reading": "まだためぐちになれないけどがんばるよ。",
+        "romaji": "Mada tameguchi ni narenai kedo ganbaru yo.",
+        "en": "I'm not used to casual speech yet, but I'll try.",
+        "id": "Aku belum terbiasa tameguchi sih, tapi kucoba ya."
+      }
+    },
+    "w_otsukaresama": {
+      "id": "w_otsukaresama",
+      "surface": "お疲れ様です",
+      "reading": "おつかれさまです",
+      "romaji": "otsukaresama desu",
+      "jlpt": "N4",
+      "pos": [
+        "expr"
+      ],
+      "gloss_en": "good work today; hello/thanks among coworkers",
+      "gloss_id": "terima kasih atas kerja kerasnya (sapaan standar rekan kerja/kampus)",
+      "kanji_breakdown": [
+        {
+          "char": "疲",
+          "readings_on": [
+            "ヒ"
+          ],
+          "readings_kun": [
+            "つか.れる"
+          ],
+          "meaning_en": "tired",
+          "meaning_id": "lelah",
+          "strokes": 10,
+          "jlpt": "N3"
+        },
+        {
+          "char": "様",
+          "readings_on": [
+            "ヨウ"
+          ],
+          "readings_kun": [
+            "さま"
+          ],
+          "meaning_en": "appearance; honorific",
+          "meaning_id": "keadaan; gelar hormat",
+          "strokes": 14,
+          "jlpt": "N3"
+        }
+      ],
+      "register_note": {
+        "tag": "keigo",
+        "en": "Universal workplace greeting. Casual: おつかれ！ (peers/after-hours only).",
+        "id": "Sapaan wajib di kantor/klub Jepang. Kasual: おつかれ！ (hanya sebaya/luar kerja)."
+      },
+      "example": {
+        "ja": "今週もお疲れ様でした！",
+        "reading": "こんしゅうもおつかれさまでした！",
+        "romaji": "Konshuu mo otsukaresama deshita!",
+        "en": "Great work this week too!",
+        "id": "Terima kasih atas kerja keras minggu ini!"
+      }
+    },
+    "w_sakihodo": {
+      "id": "w_sakihodo",
+      "surface": "先ほど",
+      "reading": "さきほど",
+      "romaji": "sakihodo",
+      "jlpt": "N3",
+      "pos": [
+        "noun",
+        "adv"
+      ],
+      "gloss_en": "a short while ago; earlier (polite/business)",
+      "gloss_id": "tadi; beberapa saat yang lalu (sopan/kantor)",
+      "kanji_breakdown": [
+        {
+          "char": "先",
+          "readings_on": [
+            "セン"
+          ],
+          "readings_kun": [
+            "さき"
+          ],
+          "meaning_en": "earlier",
+          "meaning_id": "tadi; duluan",
+          "strokes": 6,
+          "jlpt": "N5"
+        }
+      ],
+      "register_note": {
+        "tag": "keigo",
+        "en": "Business upgrade of casual さっき.",
+        "id": "Bentuk profesional dari kata kasual さっき."
+      },
+      "example": {
+        "ja": "先ほどお送りした資料をご確認ください。",
+        "reading": "さきほどおおくりしたしりょうをごかくにんください。",
+        "romaji": "Sakihodo ookuri shita shiryou o gokakunin kudasai.",
+        "en": "Please check the document I sent earlier.",
+        "id": "Mohon periksa dokumen yang saya kirim tadi."
+      }
+    },
+    "w_shiyousho": {
+      "id": "w_shiyousho",
+      "surface": "仕様書",
+      "reading": "しようしょ",
+      "romaji": "shiyousho",
+      "jlpt": "N3",
+      "pos": [
+        "noun"
+      ],
+      "gloss_en": "specification document; spec sheet",
+      "gloss_id": "dokumen spesifikasi",
+      "kanji_breakdown": [
+        {
+          "char": "仕",
+          "readings_on": [
+            "シ"
+          ],
+          "readings_kun": [
+            "つか.える"
+          ],
+          "meaning_en": "serve; do",
+          "meaning_id": "kerjakan",
+          "strokes": 5,
+          "jlpt": "N4"
+        },
+        {
+          "char": "様",
+          "readings_on": [
+            "ヨウ"
+          ],
+          "readings_kun": [
+            "さま"
+          ],
+          "meaning_en": "mode; style",
+          "meaning_id": "bentuk; cara",
+          "strokes": 14,
+          "jlpt": "N3"
+        },
+        {
+          "char": "書",
+          "readings_on": [
+            "ショ"
+          ],
+          "readings_kun": [
+            "か.く"
+          ],
+          "meaning_en": "document; write",
+          "meaning_id": "dokumen; tulis",
+          "strokes": 10,
+          "jlpt": "N5"
+        }
+      ],
+      "register_note": {
+        "tag": "neutral",
+        "en": "High-frequency IT/engineering workplace term in Japan.",
+        "id": "Istilah sangat umum di dunia kerja IT & teknik Jepang."
+      },
+      "example": {
+        "ja": "仕様書の修正点を教えてください。",
+        "reading": "しようしょのしゅうせいてんをおしえてください。",
+        "romaji": "Shiyousho no shuuseiten o oshiete kudasai.",
+        "en": "Please let me know what needs revising in the spec.",
+        "id": "Tolong beri tahu bagian revisi dokumen spesifikasinya."
+      }
+    },
+    "w_kanpai": {
+      "id": "w_kanpai",
+      "surface": "乾杯",
+      "reading": "かんぱい",
+      "romaji": "kanpai",
+      "jlpt": "N3",
+      "pos": [
+        "noun",
+        "vs"
+      ],
+      "gloss_en": "cheers!; toast",
+      "gloss_id": "bersulang!; tos minuman",
+      "kanji_breakdown": [
+        {
+          "char": "乾",
+          "readings_on": [
+            "カン"
+          ],
+          "readings_kun": [
+            "かわ.く"
+          ],
+          "meaning_en": "dry",
+          "meaning_id": "kering",
+          "strokes": 11,
+          "jlpt": "N3"
+        },
+        {
+          "char": "杯",
+          "readings_on": [
+            "ハイ"
+          ],
+          "readings_kun": [
+            "さかずき"
+          ],
+          "meaning_en": "cup; glass",
+          "meaning_id": "gelas; cawan",
+          "strokes": 8,
+          "jlpt": "N3"
+        }
+      ],
+      "register_note": {
+        "tag": "neutral",
+        "en": "Works equally for non-alcoholic drinks (oolong tea / ginger ale) at izakaya!",
+        "id": "Berlaku juga untuk minuman non-alkohol (teh oolong / jus) saat kumpul di izakaya!"
+      },
+      "example": {
+        "ja": "お疲れ様でした、乾杯！",
+        "reading": "おつかれさまでした、かんぱい！",
+        "romaji": "Otsukaresama deshita, kanpai!",
+        "en": "Great work everyone, cheers!",
+        "id": "Kerja bagus semuanya, kanpai!"
+      }
+    },
+    "w_jitsu_wa": {
+      "id": "w_jitsu_wa",
+      "surface": "実は",
+      "reading": "じつは",
+      "romaji": "jitsu wa",
+      "jlpt": "N3",
+      "pos": [
+        "adv"
+      ],
+      "gloss_en": "actually; to be honest",
+      "gloss_id": "sebenarnya; jujur saja",
+      "kanji_breakdown": [
+        {
+          "char": "実",
+          "readings_on": [
+            "ジツ"
+          ],
+          "readings_kun": [
+            "み",
+            "みの.る"
+          ],
+          "meaning_en": "truth; reality",
+          "meaning_id": "nyata; kebenaran",
+          "strokes": 8,
+          "jlpt": "N3"
+        }
+      ],
+      "register_note": {
+        "tag": "neutral",
+        "en": "Often paired with 〜んです to share personal feelings or context smoothly.",
+        "id": "Sering dipasangkan dengan 〜んです untuk membuka curhat atau penjelasan."
+      },
+      "example": {
+        "ja": "実はかなり緊張していたんです。",
+        "reading": "じつはかなりきんちょうしていたんです。",
+        "romaji": "Jitsu wa kanari kinchou shite ita ndesu.",
+        "en": "Honestly, I was really nervous.",
+        "id": "Jujur, tadi saya tegang banget."
+      }
+    },
+    "w_mechakucha": {
+      "id": "w_mechakucha",
+      "surface": "めちゃくちゃ",
+      "reading": "めちゃくちゃ",
+      "romaji": "mechakucha",
+      "jlpt": "N3",
+      "pos": [
+        "adv",
+        "adj-na"
+      ],
+      "gloss_en": "super; insanely; really (emphatic casual)",
+      "gloss_id": "banget; parah (penekanan kasual)",
+      "kanji_breakdown": [],
+      "register_note": {
+        "tag": "casual",
+        "en": "Great at izakaya/with friends; replace with とても or かなり in formal meetings.",
+        "id": "Cocok di izakaya/antar teman; ganti dengan とても atau かなり saat rapat formal."
+      },
+      "example": {
+        "ja": "めちゃくちゃ分かりやすかったよ！",
+        "reading": "めちゃくちゃわかりやすかったよ！",
+        "romaji": "Mechakucha wakariyasukatta yo!",
+        "en": "It was super easy to understand!",
+        "id": "Jelas banget penjelasannya!"
+      }
+    },
+    "w_kinchou": {
+      "id": "w_kinchou",
+      "surface": "緊張",
+      "reading": "きんちょう",
+      "romaji": "kinchou",
+      "jlpt": "N3",
+      "pos": [
+        "noun",
+        "vs"
+      ],
+      "gloss_en": "nervousness; tension",
+      "gloss_id": "gugup; tegang",
+      "kanji_breakdown": [
+        {
+          "char": "緊",
+          "readings_on": [
+            "キン"
+          ],
+          "readings_kun": [],
+          "meaning_en": "tense; tight",
+          "meaning_id": "tegang; erat",
+          "strokes": 15,
+          "jlpt": "N2"
+        },
+        {
+          "char": "張",
+          "readings_on": [
+            "チョウ"
+          ],
+          "readings_kun": [
+            "は.る"
+          ],
+          "meaning_en": "stretch",
+          "meaning_id": "bentang; tegang",
+          "strokes": 11,
+          "jlpt": "N3"
+        }
+      ],
+      "register_note": {
+        "tag": "neutral",
+        "en": "Pairs with する: 緊張している (feeling nervous).",
+        "id": "Dipakai bersama する: 緊張している (sedang gugup)."
+      },
+      "example": {
+        "ja": "発表の前はいつも緊張します。",
+        "reading": "はっぴょうのまえはいつもきんちょうします。",
+        "romaji": "Happyou no mae wa itsumo kinchou shimasu.",
+        "en": "I always get nervous before presenting.",
+        "id": "Sebelum presentasi saya selalu gugup."
+      }
+    },
+    "w_moushiwake": {
+      "id": "w_moushiwake",
+      "surface": "申し訳ありません",
+      "reading": "もうしわけありません",
+      "romaji": "moushiwake arimasen",
+      "jlpt": "N3",
+      "pos": [
+        "expr"
+      ],
+      "gloss_en": "I sincerely apologize; I am truly sorry",
+      "gloss_id": "mohon maaf sebesar-besarnya",
+      "kanji_breakdown": [
+        {
+          "char": "申",
+          "readings_on": [
+            "シン"
+          ],
+          "readings_kun": [
+            "もう.す"
+          ],
+          "meaning_en": "say humbly",
+          "meaning_id": "berkata (merendah)",
+          "strokes": 5,
+          "jlpt": "N3"
+        },
+        {
+          "char": "訳",
+          "readings_on": [
+            "ヤク"
+          ],
+          "readings_kun": [
+            "わけ"
+          ],
+          "meaning_en": "reason; excuse",
+          "meaning_id": "alasan",
+          "strokes": 11,
+          "jlpt": "N3"
+        }
+      ],
+      "register_note": {
+        "tag": "keigo",
+        "en": "Standard workplace apology (stronger than すみません). Even more formal: 申し訳ございません.",
+        "id": "Permintaan maaf profesional (lebih kuat dari すみません)."
+      },
+      "example": {
+        "ja": "誤解させてしまい、申し訳ありません。",
+        "reading": "ごかいさせてしまい、もうしわけありません。",
+        "romaji": "Gokai sasete shimai, moushiwake arimasen.",
+        "en": "I sincerely apologize for causing a misunderstanding.",
+        "id": "Mohon maaf karena telah menimbulkan salah paham."
+      }
+    },
+    "w_watashi": {
+      "id": "w_watashi",
+      "surface": "私",
+      "reading": "わたし",
+      "romaji": "watashi",
+      "jlpt": "N5",
+      "pos": [
+        "pn"
+      ],
+      "gloss_en": "I; me (gender-neutral polite/standard)",
+      "gloss_id": "saya (netral & sopan)",
+      "kanji_breakdown": [
+        {
+          "char": "私",
+          "readings_on": [
+            "シ"
+          ],
+          "readings_kun": [
+            "わたし",
+            "わたくし"
+          ],
+          "meaning_en": "I; private",
+          "meaning_id": "saya; pribadi",
+          "strokes": 7,
+          "jlpt": "N5"
+        }
+      ],
+      "register_note": {
+        "tag": "polite",
+        "en": "Safest pronoun for all genders in polite Japanese; very formal reading is わたくし.",
+        "id": "Kata ganti paling aman untuk semua gender; bacaan sangat formal: わたくし."
+      },
+      "example": {
+        "ja": "私の伝え方が悪かったです。",
+        "reading": "わたしのつたえかたがわるかったです。",
+        "romaji": "Watashi no tsutaekata ga warukatta desu.",
+        "en": "My wording was unclear.",
+        "id": "Cara penyampaian saya kurang jelas."
+      }
+    },
+    "w_tsutaekata": {
+      "id": "w_tsutaekata",
+      "surface": "伝え方",
+      "reading": "つたえかた",
+      "romaji": "tsutaekata",
+      "jlpt": "N3",
+      "pos": [
+        "noun"
+      ],
+      "gloss_en": "way of communicating / phrasing",
+      "gloss_id": "cara menyampaikan / menjelaskan",
+      "kanji_breakdown": [
+        {
+          "char": "伝",
+          "readings_on": [
+            "デン"
+          ],
+          "readings_kun": [
+            "つた.える"
+          ],
+          "meaning_en": "convey; transmit",
+          "meaning_id": "sampaikan",
+          "strokes": 6,
+          "jlpt": "N3"
+        },
+        {
+          "char": "方",
+          "readings_on": [
+            "ホウ"
+          ],
+          "readings_kun": [
+            "かた"
+          ],
+          "meaning_en": "way of doing",
+          "meaning_id": "cara",
+          "strokes": 4,
+          "jlpt": "N5"
+        }
+      ],
+      "register_note": {
+        "tag": "polite",
+        "en": "Stem + 方 means 'way of doing'. Great phrase to soften blame during misunderstandings.",
+        "id": "Akar kata kerja + 方 = 'cara melakukan'. Ampuh meredakan konflik tanpa menyalahkan."
+      },
+      "example": {
+        "ja": "私の伝え方が悪かったようです。",
+        "reading": "わたしのつたえかたがわるかったようです。",
+        "romaji": "Watashi no tsutaekata ga warukatta you desu.",
+        "en": "It seems I phrased it poorly.",
+        "id": "Sepertinya cara saya menyampaikannya kurang pas."
+      }
+    },
+    "w_sei_de": {
+      "id": "w_sei_de",
+      "surface": "せいで",
+      "reading": "せいで",
+      "romaji": "sei de",
+      "jlpt": "N3",
+      "pos": [
+        "expr"
+      ],
+      "gloss_en": "because of ~ (negative/undesired result)",
+      "gloss_id": "gara-gara ~; karena ~ (dampak negatif)",
+      "kanji_breakdown": [],
+      "register_note": {
+        "tag": "neutral",
+        "en": "Contrast with おかげで (thanks to, positive outcome).",
+        "id": "Lawan katanya adalah おかげで (berkat ~, hasil positif)."
+      },
+      "example": {
+        "ja": "雨のせいで電車が遅れました。",
+        "reading": "あめのせいででんしゃがおくれました。",
+        "romaji": "Ame no sei de densha ga okuremashita.",
+        "en": "The train was delayed because of the rain.",
+        "id": "Gara-gara hujan, keretanya terlambat."
+      }
+    },
+    "w_gokai": {
+      "id": "w_gokai",
+      "surface": "誤解",
+      "reading": "ごかい",
+      "romaji": "gokai",
+      "jlpt": "N3",
+      "pos": [
+        "noun",
+        "vs"
+      ],
+      "gloss_en": "misunderstanding",
+      "gloss_id": "salah paham; kesalahpahaman",
+      "kanji_breakdown": [
+        {
+          "char": "誤",
+          "readings_on": [
+            "ゴ"
+          ],
+          "readings_kun": [
+            "あやま.る"
+          ],
+          "meaning_en": "mistake; error",
+          "meaning_id": "keliru; salah",
+          "strokes": 14,
+          "jlpt": "N3"
+        },
+        {
+          "char": "解",
+          "readings_on": [
+            "カイ"
+          ],
+          "readings_kun": [
+            "と.く"
+          ],
+          "meaning_en": "untangle; understand",
+          "meaning_id": "urai; paham",
+          "strokes": 13,
+          "jlpt": "N3"
+        }
+      ],
+      "register_note": {
+        "tag": "neutral",
+        "en": "誤解させてしまった (caused someone to misunderstand) is softer than accusing.",
+        "id": "誤解させてしまった (membuat salah paham) jauh lebih diplomatis daripada menuduh."
+      },
+      "example": {
+        "ja": "誤解が解けてよかったです。",
+        "reading": "ごかいがとけてよかったです。",
+        "romaji": "Gokai ga tokete yokatta desu.",
+        "en": "I'm glad the misunderstanding cleared up.",
+        "id": "Syukurlah salah pahamnya sudah beres."
+      }
+    },
+    "w_osoreirimasu": {
+      "id": "w_osoreirimasu",
+      "surface": "恐れ入りますが",
+      "reading": "おそれいりますが",
+      "romaji": "osoreirimasu ga",
+      "jlpt": "N3",
+      "pos": [
+        "expr"
+      ],
+      "gloss_en": "I'm sorry to trouble you, but ~ (formal cushion)",
+      "gloss_id": "mohon maaf merepotkan, tetapi ~ (kalimat bantalan sopan)",
+      "kanji_breakdown": [
+        {
+          "char": "恐",
+          "readings_on": [
+            "キョウ"
+          ],
+          "readings_kun": [
+            "おそ.れる"
+          ],
+          "meaning_en": "awe; fear",
+          "meaning_id": "segan; takut",
+          "strokes": 10,
+          "jlpt": "N3"
+        },
+        {
+          "char": "入",
+          "readings_on": [
+            "ニュウ"
+          ],
+          "readings_kun": [
+            "い.る",
+            "はい.る"
+          ],
+          "meaning_en": "enter",
+          "meaning_id": "masuk",
+          "strokes": 2,
+          "jlpt": "N5"
+        }
+      ],
+      "register_note": {
+        "tag": "keigo",
+        "en": "Classic Japanese kushon kotoba before asking a favor or negotiating.",
+        "id": "Kushon kotoba (kalimat bantalan) klasik sebelum bernegosiasi."
+      },
+      "example": {
+        "ja": "恐れ入りますが、もう一度ご確認いただけますか。",
+        "reading": "おそれいりますが、もういちどごかくにんいただけますか。",
+        "romaji": "Osoreirimasu ga, mou ichido gokakunin itadakemasu ka.",
+        "en": "Sorry to trouble you, could you check once more?",
+        "id": "Maaf merepotkan, bolehkah dicek sekali lagi?"
+      }
+    },
+    "w_shitagaki": {
+      "id": "w_shitagaki",
+      "surface": "下書き",
+      "reading": "したがき",
+      "romaji": "shitagaki",
+      "jlpt": "N3",
+      "pos": [
+        "noun",
+        "vs"
+      ],
+      "gloss_en": "rough draft",
+      "gloss_id": "draf kasar; konsep awal",
+      "kanji_breakdown": [
+        {
+          "char": "下",
+          "readings_on": [
+            "カ",
+            "ゲ"
+          ],
+          "readings_kun": [
+            "した"
+          ],
+          "meaning_en": "under; preliminary",
+          "meaning_id": "bawah; awal",
+          "strokes": 3,
+          "jlpt": "N5"
+        },
+        {
+          "char": "書",
+          "readings_on": [
+            "ショ"
+          ],
+          "readings_kun": [
+            "か.く"
+          ],
+          "meaning_en": "write",
+          "meaning_id": "tulis",
+          "strokes": 10,
+          "jlpt": "N5"
+        }
+      ],
+      "register_note": {
+        "tag": "neutral",
+        "en": "Used for docs, emails, and illustrations (sketch).",
+        "id": "Dipakai untuk draf dokumen, email, maupun sketsa gambar."
+      },
+      "example": {
+        "ja": "下書きだけでも共有していただけますか。",
+        "reading": "したがきだけでもきょうゆうしていただけますか。",
+        "romaji": "Shitagaki dake demo kyouyuu shite itadakemasu ka.",
+        "en": "Could you share even just a rough draft?",
+        "id": "Bisakah bagikan draf kasarnya dulu saja?"
+      }
+    },
+    "w_kyouyuu": {
+      "id": "w_kyouyuu",
+      "surface": "共有",
+      "reading": "きょうゆう",
+      "romaji": "kyouyuu",
+      "jlpt": "N3",
+      "pos": [
+        "noun",
+        "vs"
+      ],
+      "gloss_en": "sharing (files, info, schedule)",
+      "gloss_id": "berbagi / membagikan (file, informasi)",
+      "kanji_breakdown": [
+        {
+          "char": "共",
+          "readings_on": [
+            "キョウ"
+          ],
+          "readings_kun": [
+            "とも"
+          ],
+          "meaning_en": "together",
+          "meaning_id": "bersama",
+          "strokes": 6,
+          "jlpt": "N3"
+        },
+        {
+          "char": "有",
+          "readings_on": [
+            "ユウ"
+          ],
+          "readings_kun": [
+            "あ.る"
+          ],
+          "meaning_en": "possess; have",
+          "meaning_id": "miliki; ada",
+          "strokes": 6,
+          "jlpt": "N3"
+        }
+      ],
+      "register_note": {
+        "tag": "polite",
+        "en": "Everyday team/office word for sharing links/slides (also シェア).",
+        "id": "Kata sehari-hari di tim/kantor Jepang untuk membagikan file/tautan."
+      },
+      "example": {
+        "ja": "会議のメモをチャットで共有しました。",
+        "reading": "かいぎのめもをちゃっとできょうゆうしました。",
+        "romaji": "Kaigi no memo o chatto de kyouyuu shimashita.",
+        "en": "I shared the meeting notes in chat.",
+        "id": "Catatan rapatnya sudah saya bagikan di chat."
+      }
+    },
+    "w_tasukaru": {
+      "id": "w_tasukaru",
+      "surface": "助かる",
+      "reading": "たすかる",
+      "romaji": "tasukaru",
+      "jlpt": "N3",
+      "pos": [
+        "v5r"
+      ],
+      "gloss_en": "to be helped; to be a huge help / lifesaver",
+      "gloss_id": "sangat terbantu; tertolong",
+      "kanji_breakdown": [
+        {
+          "char": "助",
+          "readings_on": [
+            "ジョ"
+          ],
+          "readings_kun": [
+            "たす.ける",
+            "たす.かる"
+          ],
+          "meaning_en": "help; rescue",
+          "meaning_id": "bantu; tolong",
+          "strokes": 7,
+          "jlpt": "N3"
+        }
+      ],
+      "register_note": {
+        "tag": "polite",
+        "en": "〜ていただけると助かります = indirect polite request; 助かりました = 'That saved me!'",
+        "id": "〜ていただけると助かります = permintaan halus; 助かりました = 'Sangat terbantu!'"
+      },
+      "example": {
+        "ja": "手伝ってくれて本当に助かりました！",
+        "reading": "てつだってくれてほんとうにたすかりました！",
+        "romaji": "Tetsudatte kurete hontou ni tasukarimashita!",
+        "en": "Thank you so much for helping—you saved me!",
+        "id": "Terima kasih sudah bantu, saya terbantu banget!"
+      }
+    }
+  }
+}

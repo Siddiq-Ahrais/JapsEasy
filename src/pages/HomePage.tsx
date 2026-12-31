@@ -15,7 +15,9 @@ export function HomePage() {
   const [dismissed, setDismissed] = useState(() => readChoice('onboarding', ['done', 'new'] as const, 'new') === 'done')
   const pick = usePickLevel()
   const active = activeJlpt === 'N1' || activeJlpt === 'N2' ? 'N3' : activeJlpt
-  const { lessons, completed, next } = useTrack(active)
+  const { lessons, completed, next, progress } = useTrack(active)
+  const row = next && progress.get(next.id)
+  const started = row?.listening_done || row?.shadowing_done || row?.roleplay_done
 
   if (!dismissed && !stats?.lessons_completed) return (
     <section className="py-3 sm:py-8">
@@ -57,7 +59,7 @@ export function HomePage() {
         <ProgressBar label={t('finished')} value={completed} max={lessons.length} />
         {next && <h2 className="text-xl font-bold">{next[`title_${lang}`]}</h2>}
         <Link className="action" to={lessonPath((next ?? lessons[0]).id)}>
-          {t(next ? 'resume' : 'review')}<ArrowRight size={17} />
+          {t(!next ? 'review' : started ? 'resume' : 'start')}<ArrowRight size={17} />
         </Link>
       </Card>
       <div className="grid gap-4 sm:grid-cols-2">
