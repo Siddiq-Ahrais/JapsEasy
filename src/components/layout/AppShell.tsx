@@ -1,7 +1,7 @@
 import { useByokProvider } from '../../lib/byok'
 import { useEffect } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
-import { BookOpen, BookText, ChevronDown, Ellipsis, Layers, LogOut, Map, Monitor, Moon, ScrollText, Settings, Sun } from 'lucide-react'
+import { BookOpen, BookText, CalendarCheck, ChevronDown, Ellipsis, Layers, LogOut, Map, Monitor, Moon, PenTool, ScrollText, Settings, Sun } from 'lucide-react'
 import { useI18n } from '../../i18n/useI18n'
 import { useSession } from '../../state/useSession'
 import { saveChoice } from '../../lib/storage'
@@ -15,6 +15,10 @@ const primary = [
   ['/levels', 'levels', 'shortLevels', Map],
   ['/srs', 'srs', 'srs', Layers],
   ['/dictionary', 'dictionary', 'shortDict', BookText],
+] as const
+const studyTools = [
+  ['/writing', 'navWriting', PenTool],
+  ['/daily-drill', 'navDailyDrill', CalendarCheck],
 ] as const
 const utility = [
   ['/settings', 'settings', Settings],
@@ -89,6 +93,11 @@ export function AppShell() {
           {primary.map(([path, name, , Icon]) => (
             <NavLink key={path} to={path} className={railLink}><Icon size={19} />{t(name)}{name === 'srs' && badge}</NavLink>
           ))}
+          <div className="my-2 border-t border-hairline pt-2 space-y-1">
+            {studyTools.map(([path, name, Icon]) => (
+              <NavLink key={path} to={path} className={railLink}><Icon size={18} />{t(name)}</NavLink>
+            ))}
+          </div>
           <div className="mt-auto space-y-1 border-t border-hairline pt-4">
             {user && (
               <p className="truncate px-3 pb-1 text-xs font-semibold text-secondary">

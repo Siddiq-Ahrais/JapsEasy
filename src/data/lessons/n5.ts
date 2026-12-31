@@ -181,20 +181,20 @@ export const N5_LESSONS: LessonModule[] = [
         "id": "Maaf, boleh diulang pelan-pelan? Bahasa Jepang saya masih belajar.",
         "dualRegister": {
           "teineigo": {
-            "text_ja": "すみません、もう一度ゆっくりお願いします。日本語はまだ勉強中です。",
-            "reading_kana": "すみません、もういちどゆっくりおねがいします。にほんごはまだべんきょうちゅうです。",
+            "text_ja": "すみません、もう一度ゆっくりお願いします。まだ日本語を勉強しています。",
+            "reading_kana": "すみません、もういちどゆっくりおねがいします。まだにほんごをべんきょうしています。",
             "ruby_segments": [
               { "base": "すみません、もう" },
               { "base": "一度", "rt": "いちど" },
               { "base": "ゆっくりお" },
               { "base": "願", "rt": "ねが" },
-              { "base": "いします。" },
+              { "base": "いします。まだ" },
               { "base": "日本語", "rt": "にほんご" },
-              { "base": "はまだ" },
-              { "base": "勉強中", "rt": "べんきょうちゅう" },
-              { "base": "です。" }
+              { "base": "を" },
+              { "base": "勉強", "rt": "べんきょう" },
+              { "base": "しています。" }
             ],
-            "romaji": "Sumimasen, mou ichido yukkuri onegai shimasu. Nihongo wa mada benkyouchuu desu.",
+            "romaji": "Sumimasen, mou ichido yukkuri onegai shimasu. Mada nihongo o benkyou shite imasu.",
             "tokens": [
               { "surface": "すみません", "reading": "すみません", "romaji": "sumimasen", "dictId": "w_sumimasen" },
               { "surface": "、", "reading": "、", "romaji": ",", "dictId": null, "isPunctuation": true },
@@ -204,29 +204,29 @@ export const N5_LESSONS: LessonModule[] = [
               { "surface": "お願い", "reading": "おねがい", "romaji": "onegai", "dictId": null, "ruby": [ { "base": "お" }, { "base": "願", "rt": "ねが" }, { "base": "い" } ] },
               { "surface": "します", "reading": "します", "romaji": "shimasu", "dictId": null },
               { "surface": "。", "reading": "。", "romaji": ".", "dictId": null, "isPunctuation": true },
-              { "surface": "日本語", "reading": "にほんご", "romaji": "nihongo", "dictId": null, "ruby": [ { "base": "日本語", "rt": "にほんご" } ] },
-              { "surface": "は", "reading": "は", "romaji": "wa", "dictId": null },
               { "surface": "まだ", "reading": "まだ", "romaji": "mada", "dictId": "w_mada" },
-              { "surface": "勉強中", "reading": "べんきょうちゅう", "romaji": "benkyouchuu", "dictId": null, "ruby": [ { "base": "勉強中", "rt": "べんきょうちゅう" } ] },
-              { "surface": "です", "reading": "です", "romaji": "desu", "dictId": null },
+              { "surface": "日本語", "reading": "にほんご", "romaji": "nihongo", "dictId": null, "ruby": [ { "base": "日本語", "rt": "にほんご" } ] },
+              { "surface": "を", "reading": "を", "romaji": "o", "dictId": null },
+              { "surface": "勉強", "reading": "べんきょう", "romaji": "benkyou", "dictId": null, "ruby": [ { "base": "勉強", "rt": "べんきょう" } ] },
+              { "surface": "しています", "reading": "しています", "romaji": "shite imasu", "dictId": null },
               { "surface": "。", "reading": "。", "romaji": ".", "dictId": null, "isPunctuation": true }
             ]
           },
           "futsuukei": {
-            "text_ja": "ごめん、もう一回ゆっくり言ってくれる？日本語まだ勉強中なんだ。",
-            "reading_kana": "ごめん、もういっかいゆっくりいってくれる？にほんごまだべんきょうちゅうなんだ。",
+            "text_ja": "ごめん、もう一回ゆっくり言ってくれる？まだ日本語を勉強してるんだ。",
+            "reading_kana": "ごめん、もういっかいゆっくりいってくれる？まだにほんごをべんきょうしてるんだ。",
             "ruby_segments": [
               { "base": "ごめん、もう" },
               { "base": "一回", "rt": "いっかい" },
               { "base": "ゆっくり" },
               { "base": "言", "rt": "い" },
-              { "base": "ってくれる？" },
+              { "base": "ってくれる？まだ" },
               { "base": "日本語", "rt": "にほんご" },
-              { "base": "まだ" },
-              { "base": "勉強中", "rt": "べんきょうちゅう" },
-              { "base": "なんだ。" }
+              { "base": "を" },
+              { "base": "勉強", "rt": "べんきょう" },
+              { "base": "してるんだ。" }
             ],
-            "romaji": "Gomen, mou ikkai yukkuri itte kureru? Nihongo mada benkyouchuu nanda.",
+            "romaji": "Gomen, mou ikkai yukkuri itte kureru? Mada nihongo o benkyou shiteru nda.",
             "tokens": [
               { "surface": "ごめん", "reading": "ごめん", "romaji": "gomen", "dictId": null },
               { "surface": "、", "reading": "、", "romaji": ",", "dictId": null, "isPunctuation": true },
@@ -236,10 +236,12 @@ export const N5_LESSONS: LessonModule[] = [
               { "surface": "言って", "reading": "いって", "romaji": "itte", "dictId": null, "ruby": [ { "base": "言", "rt": "い" }, { "base": "って" } ] },
               { "surface": "くれる", "reading": "くれる", "romaji": "kureru", "dictId": null },
               { "surface": "？", "reading": "？", "romaji": "?", "dictId": null, "isPunctuation": true },
-              { "surface": "日本語", "reading": "にほんご", "romaji": "nihongo", "dictId": null, "ruby": [ { "base": "日本語", "rt": "にほんご" } ] },
               { "surface": "まだ", "reading": "まだ", "romaji": "mada", "dictId": "w_mada" },
-              { "surface": "勉強中", "reading": "べんきょうちゅう", "romaji": "benkyouchuu", "dictId": null, "ruby": [ { "base": "勉強中", "rt": "べんきょうちゅう" } ] },
-              { "surface": "なんだ", "reading": "なんだ", "romaji": "nanda", "dictId": null },
+              { "surface": "日本語", "reading": "にほんご", "romaji": "nihongo", "dictId": null, "ruby": [ { "base": "日本語", "rt": "にほんご" } ] },
+              { "surface": "を", "reading": "を", "romaji": "o", "dictId": null },
+              { "surface": "勉強", "reading": "べんきょう", "romaji": "benkyou", "dictId": null, "ruby": [ { "base": "勉強", "rt": "べんきょう" } ] },
+              { "surface": "してる", "reading": "してる", "romaji": "shiteru", "dictId": null },
+              { "surface": "んだ", "reading": "んだ", "romaji": "nda", "dictId": null },
               { "surface": "。", "reading": "。", "romaji": ".", "dictId": null, "isPunctuation": true }
             ]
           },
@@ -424,10 +426,10 @@ export const N5_LESSONS: LessonModule[] = [
             "options": [
               {
                 "id": "n5_01_t2_polite",
-                "userPrompt_ja": "すみません、もう一度ゆっくりお願いします。日本語はまだ勉強中です。",
-                "userPrompt_romaji": "Sumimasen, mou ichido yukkuri onegai shimasu. Nihongo wa mada benkyouchuu desu.",
+                "userPrompt_ja": "すみません、もう一度ゆっくりお願いします。まだ日本語を勉強しています。",
+                "userPrompt_romaji": "Sumimasen, mou ichido yukkuri onegai shimasu. Mada nihongo o benkyou shite imasu.",
                 "userPrompt_en": "Excuse me, one more time slowly please. I'm still studying Japanese.",
-                "userPrompt_id": "Maaf, boleh diulang pelan-pelan? Bahasa Jepang saya masih belajar.",
+                "userPrompt_id": "Maaf, boleh diulang pelan-pelan? Saya masih belajar bahasa Jepang.",
                 "styleTag": "polite",
                 "assistantReply": {
                   "ja": "もちろんです！今、東京に住んでいますか。ゆっくり話しましょう。",
@@ -443,10 +445,10 @@ export const N5_LESSONS: LessonModule[] = [
               },
               {
                 "id": "n5_01_t2_casual",
-                "userPrompt_ja": "ごめん、もう一回ゆっくり言ってくれる？日本語まだ勉強中なんだ。",
-                "userPrompt_romaji": "Gomen, mou ikkai yukkuri itte kureru? Nihongo mada benkyouchuu nanda.",
+                "userPrompt_ja": "ごめん、もう一回ゆっくり言ってくれる？まだ日本語を勉強してるんだ。",
+                "userPrompt_romaji": "Gomen, mou ikkai yukkuri itte kureru? Mada nihongo o benkyou shiteru nda.",
                 "userPrompt_en": "Excuse me, one more time slowly please. I'm still studying Japanese.",
-                "userPrompt_id": "Maaf, boleh diulang pelan-pelan? Bahasa Jepang saya masih belajar.",
+                "userPrompt_id": "Maaf, boleh diulang pelan-pelan? Saya masih belajar bahasa Jepang.",
                 "styleTag": "casual",
                 "assistantReply": {
                   "ja": "もちろんです！今、東京に住んでいますか。ゆっくり話しましょう。",
@@ -454,7 +456,7 @@ export const N5_LESSONS: LessonModule[] = [
                   "romaji": "Mochiron desu! Ima, Toukyou ni sunde imasu ka. Yukkuri hanashimashou.",
                   "en": "Of course! Do you live in Tokyo now? Let's speak slowly.",
                   "id": "Tentu! Sekarang tinggal di Tokyo? Kita ngobrol pelan-pelan saja ya.",
-                  "fix": "Try the polite form here: すみません、もう一度ゆっくりお願いします。日本語はまだ勉強中です。",
+                  "fix": "Try the polite form here: すみません、もう一度ゆっくりお願いします。まだ日本語を勉強しています。",
                   "tip": "Use です and よろしくお願いします at a first meeting. Save だよ for friends.",
                   "next": "Say where you live and close"
                 },
@@ -550,8 +552,8 @@ export const N5_LESSONS: LessonModule[] = [
         "gloss_en": "Once more, slowly please",
         "gloss_id": "Tolong ulangi pelan-pelan",
         "register_note": "Use です and よろしくお願いします at a first meeting. Save だよ for friends.",
-        "example_ja": "すみません、もう一度ゆっくりお願いします。日本語はまだ勉強中です。",
-        "example_id": "Maaf, boleh diulang pelan-pelan? Bahasa Jepang saya masih belajar."
+        "example_ja": "すみません、もう一度ゆっくりお願いします。まだ日本語を勉強しています。",
+        "example_id": "Maaf, boleh diulang pelan-pelan? Saya masih belajar bahasa Jepang."
       }
     ]
   },
@@ -1201,18 +1203,22 @@ export const N5_LESSONS: LessonModule[] = [
         "id": "Baik. Bentonya mau dihangatkan?",
         "dualRegister": {
           "teineigo": {
-            "text_ja": "かしこまりました。お弁当は温めますか。",
-            "reading_kana": "かしこまりました。おべんとうはあたためますか。",
+            "text_ja": "はい、分かりました。お弁当は温めますか。",
+            "reading_kana": "はい、わかりました。おべんとうはあたためますか。",
             "ruby_segments": [
-              { "base": "かしこまりました。お" },
+              { "base": "はい、" },
+              { "base": "分", "rt": "わ" },
+              { "base": "かりました。お" },
               { "base": "弁当", "rt": "べんとう" },
               { "base": "は" },
               { "base": "温", "rt": "あたた" },
               { "base": "めますか。" }
             ],
-            "romaji": "Kashikomarimashita. Obentou wa atatamemasu ka.",
+            "romaji": "Hai, wakarimashita. Obentou wa atatamemasu ka.",
             "tokens": [
-              { "surface": "かしこまりました", "reading": "かしこまりました", "romaji": "kashikomarimashita", "dictId": null },
+              { "surface": "はい", "reading": "はい", "romaji": "hai", "dictId": null },
+              { "surface": "、", "reading": "、", "romaji": ",", "dictId": null, "isPunctuation": true },
+              { "surface": "分かりました", "reading": "わかりました", "romaji": "wakarimashita", "dictId": null, "ruby": [ { "base": "分", "rt": "わ" }, { "base": "かりました" } ] },
               { "surface": "。", "reading": "。", "romaji": ".", "dictId": null, "isPunctuation": true },
               { "surface": "お弁当", "reading": "おべんとう", "romaji": "obentou", "dictId": "w_obentou", "ruby": [ { "base": "お" }, { "base": "弁当", "rt": "べんとう" } ] },
               { "surface": "は", "reading": "は", "romaji": "wa", "dictId": null },
@@ -1243,10 +1249,10 @@ export const N5_LESSONS: LessonModule[] = [
           },
           "safetyLevel": "safe-everywhere",
           "keyTransformations": [
-            "かしこまりました→わかった"
+            "分かりました→わかった"
           ],
           "animeBridgeNote_en": "At a shop, お願いします sounds more considerate than ちょうだい.",
-          "animeBridgeNote_id": "Kamu tidak perlu mengucapkan かしこまりました (bahasa staf), cukup kenali artinya (\"Baik, segera diproses\")."
+          "animeBridgeNote_id": "Di level N5, cukup pakai 分かりました (baik/mengerti). Di toko nyata di Jepang, staf juga sering memakai keigo かしこまりました (akan dibahas di N4–N3)."
         }
       },
       {
@@ -1256,16 +1262,16 @@ export const N5_LESSONS: LessonModule[] = [
         "id": "Ya, tolong. Sama boleh minta sumpit juga?",
         "dualRegister": {
           "teineigo": {
-            "text_ja": "はい、お願いします。あと、お箸もいただけますか。",
-            "reading_kana": "はい、おねがいします。あと、おはしもいただけますか。",
+            "text_ja": "はい、お願いします。あと、お箸もください。",
+            "reading_kana": "はい、おねがいします。あと、おはしもください。",
             "ruby_segments": [
               { "base": "はい、お" },
               { "base": "願", "rt": "ねが" },
               { "base": "いします。あと、お" },
               { "base": "箸", "rt": "はし" },
-              { "base": "もいただけますか。" }
+              { "base": "もください。" }
             ],
-            "romaji": "Hai, onegai shimasu. Ato, ohashi mo itadakemasu ka.",
+            "romaji": "Hai, onegai shimasu. Ato, ohashi mo kudasai.",
             "tokens": [
               { "surface": "はい", "reading": "はい", "romaji": "hai", "dictId": null },
               { "surface": "、", "reading": "、", "romaji": ",", "dictId": null, "isPunctuation": true },
@@ -1276,8 +1282,7 @@ export const N5_LESSONS: LessonModule[] = [
               { "surface": "、", "reading": "、", "romaji": ",", "dictId": null, "isPunctuation": true },
               { "surface": "お箸", "reading": "おはし", "romaji": "ohashi", "dictId": null, "ruby": [ { "base": "お" }, { "base": "箸", "rt": "はし" } ] },
               { "surface": "も", "reading": "も", "romaji": "mo", "dictId": null },
-              { "surface": "いただけます", "reading": "いただけます", "romaji": "itadakemasu", "dictId": null },
-              { "surface": "か", "reading": "か", "romaji": "ka", "dictId": null },
+              { "surface": "ください", "reading": "ください", "romaji": "kudasai", "dictId": null },
               { "surface": "。", "reading": "。", "romaji": ".", "dictId": null, "isPunctuation": true }
             ]
           },
@@ -1305,10 +1310,10 @@ export const N5_LESSONS: LessonModule[] = [
           },
           "safetyLevel": "friends-only",
           "keyTransformations": [
-            "いただけますか→ちょうだい"
+            "ください→ちょうだい"
           ],
           "animeBridgeNote_en": "At a shop, お願いします sounds more considerate than ちょうだい.",
-          "animeBridgeNote_id": "Tambahan prefiks お pada お箸 + いただけますか terdengar jauh lebih sopan daripada 箸ちょうだい."
+          "animeBridgeNote_id": "Di N5, gunakan pola 〜をください / 〜もください saat meminta barang ke kasir — jauh lebih sopan daripada ちょうだい."
         }
       },
       {
@@ -1318,18 +1323,16 @@ export const N5_LESSONS: LessonModule[] = [
         "id": "Baik, sumpit ya. Perlu kantong plastik?",
         "dualRegister": {
           "teineigo": {
-            "text_ja": "はい、お箸ですね。レジ袋はご利用ですか。",
-            "reading_kana": "はい、おはしですね。レジぶくろはごりようですか。",
+            "text_ja": "はい、お箸ですね。レジ袋はいりますか。",
+            "reading_kana": "はい、おはしですね。レジぶくろはいりますか。",
             "ruby_segments": [
               { "base": "はい、お" },
               { "base": "箸", "rt": "はし" },
               { "base": "ですね。レジ" },
               { "base": "袋", "rt": "ぶくろ" },
-              { "base": "はご" },
-              { "base": "利用", "rt": "りよう" },
-              { "base": "ですか。" }
+              { "base": "はいりますか。" }
             ],
-            "romaji": "Hai, ohashi desu ne. Rejibukuro wa goriyou desu ka.",
+            "romaji": "Hai, ohashi desu ne. Rejibukuro wa irimasu ka.",
             "tokens": [
               { "surface": "はい", "reading": "はい", "romaji": "hai", "dictId": null },
               { "surface": "、", "reading": "、", "romaji": ",", "dictId": null, "isPunctuation": true },
@@ -1339,8 +1342,7 @@ export const N5_LESSONS: LessonModule[] = [
               { "surface": "。", "reading": "。", "romaji": ".", "dictId": null, "isPunctuation": true },
               { "surface": "レジ袋", "reading": "れじぶくろ", "romaji": "rejibukuro", "dictId": null, "ruby": [ { "base": "レジ" }, { "base": "袋", "rt": "ぶくろ" } ] },
               { "surface": "は", "reading": "は", "romaji": "wa", "dictId": null },
-              { "surface": "ご利用", "reading": "ごりよう", "romaji": "goriyou", "dictId": null, "ruby": [ { "base": "ご" }, { "base": "利用", "rt": "りよう" } ] },
-              { "surface": "です", "reading": "です", "romaji": "desu", "dictId": null },
+              { "surface": "いります", "reading": "いります", "romaji": "irimasu", "dictId": null },
               { "surface": "か", "reading": "か", "romaji": "ka", "dictId": null },
               { "surface": "。", "reading": "。", "romaji": ".", "dictId": null, "isPunctuation": true }
             ]
@@ -1371,10 +1373,10 @@ export const N5_LESSONS: LessonModule[] = [
           },
           "safetyLevel": "safe-everywhere",
           "keyTransformations": [
-            "ご利用ですか→いる"
+            "いりますか→いる"
           ],
           "animeBridgeNote_en": "At a shop, お願いします sounds more considerate than ちょうだい.",
-          "animeBridgeNote_id": "Kasir memakai bentuk sopan ご利用ですか (apakah menggunakan); di percakapan santai cukup いる？."
+          "animeBridgeNote_id": "Pola N5 sopan: いりますか (apakah perlu?); bentuk kasualnya cukup いる？."
         }
       },
       {
@@ -1384,44 +1386,46 @@ export const N5_LESSONS: LessonModule[] = [
         "id": "Tidak usah, makasih. Bisa bayar pakai kartu IC?",
         "dualRegister": {
           "teineigo": {
-            "text_ja": "大丈夫です。ICカードで払えますか。",
-            "reading_kana": "だいじょうぶです。あいしーカードではらえますか。",
+            "text_ja": "大丈夫です。ICカードで払うことができますか。",
+            "reading_kana": "だいじょうぶです。あいしーカードではらうことができますか。",
             "ruby_segments": [
               { "base": "大丈夫", "rt": "だいじょうぶ" },
               { "base": "です。" },
               { "base": "IC", "rt": "あいしー" },
               { "base": "カードで" },
               { "base": "払", "rt": "はら" },
-              { "base": "えますか。" }
+              { "base": "うことができますか。" }
             ],
-            "romaji": "Daijoubu desu. Aishii kaado de haraemasu ka.",
+            "romaji": "Daijoubu desu. Aishii kaado de harau koto ga dekimasu ka.",
             "tokens": [
               { "surface": "大丈夫", "reading": "だいじょうぶ", "romaji": "daijoubu", "dictId": "w_daijoubu", "ruby": [ { "base": "大丈夫", "rt": "だいじょうぶ" } ] },
               { "surface": "です", "reading": "です", "romaji": "desu", "dictId": null },
               { "surface": "。", "reading": "。", "romaji": ".", "dictId": null, "isPunctuation": true },
               { "surface": "ICカード", "reading": "あいしーかーど", "romaji": "aishii kaado", "dictId": "w_ic_card" },
               { "surface": "で", "reading": "で", "romaji": "de", "dictId": null },
-              { "surface": "払えます", "reading": "はらえます", "romaji": "haraemasu", "dictId": "w_harau", "ruby": [ { "base": "払", "rt": "はら" }, { "base": "えます" } ] },
+              { "surface": "払う", "reading": "はらう", "romaji": "harau", "dictId": "w_harau", "ruby": [ { "base": "払", "rt": "はら" }, { "base": "う" } ] },
+              { "surface": "ことができます", "reading": "ことができます", "romaji": "koto ga dekimasu", "dictId": null },
               { "surface": "か", "reading": "か", "romaji": "ka", "dictId": null },
               { "surface": "。", "reading": "。", "romaji": ".", "dictId": null, "isPunctuation": true }
             ]
           },
           "futsuukei": {
-            "text_ja": "いらないよ。カードで払える？",
-            "reading_kana": "いらないよ。カードではらえる？",
+            "text_ja": "いらないよ。カードで払うことができる？",
+            "reading_kana": "いらないよ。カードではらうことができる？",
             "ruby_segments": [
               { "base": "いらないよ。カードで" },
               { "base": "払", "rt": "はら" },
-              { "base": "える？" }
+              { "base": "うことができる？" }
             ],
-            "romaji": "Iranai yo. Kaado de haraeru?",
+            "romaji": "Iranai yo. Kaado de harau koto ga dekiru?",
             "tokens": [
               { "surface": "いらない", "reading": "いらない", "romaji": "iranai", "dictId": null },
               { "surface": "よ", "reading": "よ", "romaji": "yo", "dictId": null },
               { "surface": "。", "reading": "。", "romaji": ".", "dictId": null, "isPunctuation": true },
               { "surface": "カード", "reading": "かーど", "romaji": "kaado", "dictId": null },
               { "surface": "で", "reading": "で", "romaji": "de", "dictId": null },
-              { "surface": "払える", "reading": "はらえる", "romaji": "haraeru", "dictId": "w_harau", "ruby": [ { "base": "払", "rt": "はら" }, { "base": "える" } ] },
+              { "surface": "払う", "reading": "はらう", "romaji": "harau", "dictId": "w_harau", "ruby": [ { "base": "払", "rt": "はら" }, { "base": "う" } ] },
+              { "surface": "ことができる", "reading": "ことができる", "romaji": "koto ga dekiru", "dictId": null },
               { "surface": "？", "reading": "？", "romaji": "?", "dictId": null, "isPunctuation": true }
             ]
           },
@@ -1440,19 +1444,19 @@ export const N5_LESSONS: LessonModule[] = [
         "id": "Ya, totalnya 650 yen. Silakan tempel kartunya di sini ya.",
         "dualRegister": {
           "teineigo": {
-            "text_ja": "はい、全部で650円になります。こちらにタッチをお願いします。",
-            "reading_kana": "はい、ぜんぶでろっぴゃくごじゅうえんになります。こちらにタッチをおねがいします。",
+            "text_ja": "はい、全部で650円です。こちらにタッチをお願いします。",
+            "reading_kana": "はい、ぜんぶでろっぴゃくごじゅうえんです。こちらにタッチをおねがいします。",
             "ruby_segments": [
               { "base": "はい、" },
               { "base": "全部", "rt": "ぜんぶ" },
               { "base": "で" },
               { "base": "650", "rt": "ろっぴゃくごじゅう" },
               { "base": "円", "rt": "えん" },
-              { "base": "になります。こちらにタッチをお" },
+              { "base": "です。こちらにタッチをお" },
               { "base": "願", "rt": "ねが" },
               { "base": "いします。" }
             ],
-            "romaji": "Hai, zenbu de roppyaku gojuu en ni narimasu. Kochira ni tacchi o onegai shimasu.",
+            "romaji": "Hai, zenbu de roppyaku gojuu en desu. Kochira ni tacchi o onegai shimasu.",
             "tokens": [
               { "surface": "はい", "reading": "はい", "romaji": "hai", "dictId": null },
               { "surface": "、", "reading": "、", "romaji": ",", "dictId": null, "isPunctuation": true },
@@ -1460,8 +1464,7 @@ export const N5_LESSONS: LessonModule[] = [
               { "surface": "で", "reading": "で", "romaji": "de", "dictId": null },
               { "surface": "650", "reading": "ろっぴゃくごじゅう", "romaji": "roppyakugojuu", "dictId": null, "ruby": [ { "base": "650", "rt": "ろっぴゃくごじゅう" } ] },
               { "surface": "円", "reading": "えん", "romaji": "en", "dictId": null, "ruby": [ { "base": "円", "rt": "えん" } ] },
-              { "surface": "に", "reading": "に", "romaji": "ni", "dictId": null },
-              { "surface": "なります", "reading": "なります", "romaji": "narimasu", "dictId": null },
+              { "surface": "です", "reading": "です", "romaji": "desu", "dictId": null },
               { "surface": "。", "reading": "。", "romaji": ".", "dictId": null, "isPunctuation": true },
               { "surface": "こちら", "reading": "こちら", "romaji": "kochira", "dictId": null },
               { "surface": "に", "reading": "に", "romaji": "ni", "dictId": null },
@@ -1504,10 +1507,10 @@ export const N5_LESSONS: LessonModule[] = [
           },
           "safetyLevel": "safe-everywhere",
           "keyTransformations": [
-            "になります→だよ"
+            "です→だよ"
           ],
           "animeBridgeNote_en": "At a shop, お願いします sounds more considerate than ちょうだい.",
-          "animeBridgeNote_id": "Pelafalan: 600 dibaca ろっぴゃく (roppyaku, bukan rokuhyaku). 〜になります adalah pola standar total belanja."
+          "animeBridgeNote_id": "Pelafalan: 600 dibaca ろっぴゃく (roppyaku, bukan rokuhyaku). Pola N5 全部で〜円です menyatakan total belanja."
         }
       }
     ],
@@ -1609,19 +1612,19 @@ export const N5_LESSONS: LessonModule[] = [
             "options": [
               {
                 "id": "t2_yes_chopsticks",
-                "userPrompt_ja": "はい、お願いします。お箸もいただけますか。",
-                "userPrompt_romaji": "Hai, onegai shimasu. Ohashi mo itadakemasu ka.",
+                "userPrompt_ja": "はい、お願いします。お箸もください。",
+                "userPrompt_romaji": "Hai, onegai shimasu. Ohashi mo kudasai.",
                 "userPrompt_en": "Yes, please. Could I get chopsticks too?",
-                "userPrompt_id": "Ya, tolong. Boleh sekalian minta sumpit?",
+                "userPrompt_id": "Ya, tolong. Minta sumpit juga ya.",
                 "styleTag": "polite",
                 "assistantReply": {
-                  "ja": "はい、お箸ですね。レジ袋はご利用ですか。",
-                  "reading_kana": "はい、おはしですね。れじぶくろはごりようですか。",
-                  "romaji": "Hai, ohashi desu ne. Rejibukuro wa goriyou desu ka.",
+                  "ja": "はい、お箸ですね。レジ袋はいりますか。",
+                  "reading_kana": "はい、おはしですね。れじぶくろはいりますか。",
+                  "romaji": "Hai, ohashi desu ne. Rejibukuro wa irimasu ka.",
                   "en": "Sure, chopsticks. Would you like a shopping bag?",
                   "id": "Baik, sumpit ya. Perlu kantong plastik?",
                   "fix": "ok",
-                  "tip": "Great job using 'itadakemasu ka' for polite requests!",
+                  "tip": "Great job using '〜もください' for polite N5 requests!",
                   "next": "Politely decline the bag."
                 },
                 "nextNodeId": "n5_03_t3"
@@ -1655,15 +1658,15 @@ export const N5_LESSONS: LessonModule[] = [
             "options": [
               {
                 "id": "t3_polite_decline",
-                "userPrompt_ja": "大丈夫です。ICカードで払えますか。",
-                "userPrompt_romaji": "Daijoubu desu. Aishii kaado de haraemasu ka.",
+                "userPrompt_ja": "大丈夫です。ICカードで払うことができますか。",
+                "userPrompt_romaji": "Daijoubu desu. Aishii kaado de harau koto ga dekimasu ka.",
                 "userPrompt_en": "No thanks, I'm fine. Can I pay by IC card?",
                 "userPrompt_id": "Tidak usah, makasih. Bisa bayar pakai kartu IC?",
                 "styleTag": "polite",
                 "assistantReply": {
-                  "ja": "はい、全部で650円になります。こちらにタッチをお願いします。",
-                  "reading_kana": "はい、ぜんぶでろっぴゃくごじゅうえんになります。こちらにたっちをおねがいします。",
-                  "romaji": "Hai, zenbu de roppyaku gojuu en ni narimasu. Kochira ni tacchi o onegai shimasu.",
+                  "ja": "はい、全部で650円です。こちらにタッチをお願いします。",
+                  "reading_kana": "はい、ぜんぶでろっぴゃくごじゅうえんです。こちらにたっちをおねがいします。",
+                  "romaji": "Hai, zenbu de roppyaku gojuu en desu. Kochira ni tacchi o onegai shimasu.",
                   "en": "Yes, 650 yen in total. Please tap here.",
                   "id": "Ya, totalnya 650 yen. Silakan tempel di sini.",
                   "fix": "ok",
@@ -1754,26 +1757,26 @@ export const N5_LESSONS: LessonModule[] = [
         "id": "srs-n5-03-03",
         "lesson_id": "n5-03",
         "jlpt_level": "N5",
-        "surface_ja": "〜で払えますか",
-        "reading": "〜ではらえますか",
-        "romaji": "~de haraemasu ka",
+        "surface_ja": "〜で払うことができますか",
+        "reading": "〜ではらうことができますか",
+        "romaji": "~de harau koto ga dekimasu ka",
         "gloss_en": "Can I pay with ~?",
         "gloss_id": "Bisa bayar pakai ~?",
-        "register_note": "Polite potential form of 払う (harau); safe at all shops/cafes.",
-        "example_ja": "ICカードで払えますか。",
+        "register_note": "N5 ability pattern (~koto ga dekimasu) with 払う (harau); safe at all shops.",
+        "example_ja": "ICカードで払うことができますか。",
         "example_id": "Bisa bayar pakai kartu IC?"
       },
       {
         "id": "srs-n5-03-04",
         "lesson_id": "n5-03",
         "jlpt_level": "N5",
-        "surface_ja": "全部で〜円になります",
-        "reading": "ぜんぶで〜えんになります",
-        "romaji": "zenbu de ~en ni narimasu",
+        "surface_ja": "全部で〜円です",
+        "reading": "ぜんぶで〜えんです",
+        "romaji": "zenbu de ~en desu",
         "gloss_en": "That comes to ~ yen in total",
-        "gloss_id": "Total semuanya menjadi ~ yen",
-        "register_note": "Standard Japanese shop register phrase; watch rendaku like 600 = roppyaku.",
-        "example_ja": "全部で650円になります。",
+        "gloss_id": "Total semuanya ~ yen",
+        "register_note": "Standard N5 total price pattern; watch rendaku like 600 = roppyaku.",
+        "example_ja": "全部で650円です。",
         "example_id": "Total semuanya 650 yen."
       }
     ]
@@ -1961,18 +1964,18 @@ export const N5_LESSONS: LessonModule[] = [
         "id": "Wah seru tuh! Paham tanpa subtitel?",
         "dualRegister": {
           "teineigo": {
-            "text_ja": "へえ、面白いですね！字幕なしで分かりますか。",
-            "reading_kana": "へえ、おもしろいですね！じまくなしでわかりますか。",
+            "text_ja": "へえ、面白いですね！字幕がないですが、分かりますか。",
+            "reading_kana": "へえ、おもしろいですね！じまくがないですが、わかりますか。",
             "ruby_segments": [
               { "base": "へえ、" },
               { "base": "面白", "rt": "おもしろ" },
               { "base": "いですね！" },
               { "base": "字幕", "rt": "じまく" },
-              { "base": "なしで" },
+              { "base": "がないですが、" },
               { "base": "分", "rt": "わ" },
               { "base": "かりますか。" }
             ],
-            "romaji": "Hee, omoshiroi desu ne! Jimaku nashi de wakarimasu ka.",
+            "romaji": "Hee, omoshiroi desu ne! Jimaku ga nai desu ga, wakarimasu ka.",
             "tokens": [
               { "surface": "へえ", "reading": "へえ", "romaji": "hee", "dictId": null },
               { "surface": "、", "reading": "、", "romaji": ",", "dictId": null, "isPunctuation": true },
@@ -1981,26 +1984,29 @@ export const N5_LESSONS: LessonModule[] = [
               { "surface": "ね", "reading": "ね", "romaji": "ne", "dictId": null },
               { "surface": "！", "reading": "！", "romaji": "!", "dictId": null, "isPunctuation": true },
               { "surface": "字幕", "reading": "じまく", "romaji": "jimaku", "dictId": null, "ruby": [ { "base": "字幕", "rt": "じまく" } ] },
-              { "surface": "なし", "reading": "なし", "romaji": "nashi", "dictId": null },
-              { "surface": "で", "reading": "で", "romaji": "de", "dictId": null },
+              { "surface": "が", "reading": "が", "romaji": "ga", "dictId": null },
+              { "surface": "ない", "reading": "ない", "romaji": "nai", "dictId": null },
+              { "surface": "です", "reading": "です", "romaji": "desu", "dictId": null },
+              { "surface": "が", "reading": "が", "romaji": "ga", "dictId": null },
+              { "surface": "、", "reading": "、", "romaji": ",", "dictId": null, "isPunctuation": true },
               { "surface": "分かります", "reading": "わかります", "romaji": "wakarimasu", "dictId": null, "ruby": [ { "base": "分", "rt": "わ" }, { "base": "かります" } ] },
               { "surface": "か", "reading": "か", "romaji": "ka", "dictId": null },
               { "surface": "。", "reading": "。", "romaji": ".", "dictId": null, "isPunctuation": true }
             ]
           },
           "futsuukei": {
-            "text_ja": "へえ、面白いよね！字幕なしで分かる？",
-            "reading_kana": "へえ、おもしろいよね！じまくなしでわかる？",
+            "text_ja": "へえ、面白いよね！字幕がないけど分かる？",
+            "reading_kana": "へえ、おもしろいよね！じまくがないけどわかる？",
             "ruby_segments": [
               { "base": "へえ、" },
               { "base": "面白", "rt": "おもしろ" },
               { "base": "いよね！" },
               { "base": "字幕", "rt": "じまく" },
-              { "base": "なしで" },
+              { "base": "がないけど" },
               { "base": "分", "rt": "わ" },
               { "base": "かる？" }
             ],
-            "romaji": "Hee, omoshiroi yo ne! Jimaku nashi de wakaru?",
+            "romaji": "Hee, omoshiroi yo ne! Jimaku ga nai kedo wakaru?",
             "tokens": [
               { "surface": "へえ", "reading": "へえ", "romaji": "hee", "dictId": null },
               { "surface": "、", "reading": "、", "romaji": ",", "dictId": null, "isPunctuation": true },
@@ -2009,8 +2015,9 @@ export const N5_LESSONS: LessonModule[] = [
               { "surface": "ね", "reading": "ね", "romaji": "ne", "dictId": null },
               { "surface": "！", "reading": "！", "romaji": "!", "dictId": null, "isPunctuation": true },
               { "surface": "字幕", "reading": "じまく", "romaji": "jimaku", "dictId": null, "ruby": [ { "base": "字幕", "rt": "じまく" } ] },
-              { "surface": "なし", "reading": "なし", "romaji": "nashi", "dictId": null },
-              { "surface": "で", "reading": "で", "romaji": "de", "dictId": null },
+              { "surface": "が", "reading": "が", "romaji": "ga", "dictId": null },
+              { "surface": "ない", "reading": "ない", "romaji": "nai", "dictId": null },
+              { "surface": "けど", "reading": "けど", "romaji": "kedo", "dictId": null },
               { "surface": "分かる", "reading": "わかる", "romaji": "wakaru", "dictId": null, "ruby": [ { "base": "分", "rt": "わ" }, { "base": "かる" } ] },
               { "surface": "？", "reading": "？", "romaji": "?", "dictId": null, "isPunctuation": true }
             ]
@@ -2020,7 +2027,7 @@ export const N5_LESSONS: LessonModule[] = [
             "分かりますか→分かる"
           ],
           "animeBridgeNote_en": "Listen for 見てる in place of 見ています. Use 俺 only when it suits your relationship.",
-          "animeBridgeNote_id": "よね membangun kesan sepakat akrab (\"seru kan ya!\"). 〜なしで = tanpa ~."
+          "animeBridgeNote_id": "よね membangun kesan sepakat akrab (\"seru kan ya!\"). Pola N5 〜がないですが = tidak ada ~, tetapi ..."
         }
       },
       {
@@ -2285,9 +2292,9 @@ export const N5_LESSONS: LessonModule[] = [
                 "userPrompt_id": "Aku suka fantasi sama slice-of-life. Lagi nonton yang baru nih.",
                 "styleTag": "casual",
                 "assistantReply": {
-                  "ja": "へえ、面白いよね！字幕なしで分かる？",
-                  "reading_kana": "へえ、おもしろいよね！じまくなしでわかる？",
-                  "romaji": "Hee, omoshiroi yo ne! Jimaku nashi de wakaru?",
+                  "ja": "へえ、面白いよね！字幕がないけど分かる？",
+                  "reading_kana": "へえ、おもしろいよね！じまくがないけどわかる？",
+                  "romaji": "Hee, omoshiroi yo ne! Jimaku ga nai kedo wakaru?",
                   "en": "Oh nice, fun stuff! Can you understand without subtitles?",
                   "id": "Wah seru tuh! Paham tanpa subtitel?",
                   "fix": "ok",
@@ -2304,11 +2311,11 @@ export const N5_LESSONS: LessonModule[] = [
                 "userPrompt_id": "Saya suka fantasi. Belakangan ini sedang menonton seri baru.",
                 "styleTag": "polite",
                 "assistantReply": {
-                  "ja": "いいですね！日本語の字幕なしで分かりますか。",
-                  "reading_kana": "いいですね！にほんごのじまくなしでわかりますか。",
-                  "romaji": "Ii desu ne! Nihongo no jimaku nashi de wakarimasu ka.",
-                  "en": "Nice! Can you understand without Japanese subtitles?",
-                  "id": "Asyik! Sudah paham tanpa subtitel bahasa Jepang?",
+                  "ja": "いいですね！字幕がないですが、分かりますか。",
+                  "reading_kana": "いいですね！じまくがないですが、わかりますか。",
+                  "romaji": "Ii desu ne! Jimaku ga nai desu ga, wakarimasu ka.",
+                  "en": "Nice! Can you understand without subtitles?",
+                  "id": "Asyik! Sudah paham tanpa subtitel?",
                   "fix": "ok",
                   "tip": "Clean teineigo! Safe when you first meet someone.",
                   "next": "Tell Kenji how listening practice is going."
@@ -2592,8 +2599,8 @@ export const N5_LESSONS: LessonModule[] = [
             ]
           },
           "futsuukei": {
-            "text_ja": "この道を真っすぐ行くと、右側にあるよ。",
-            "reading_kana": "このみちをまっすぐいくと、みぎがわにあるよ。",
+            "text_ja": "この道を真っすぐ行って、右側にあるよ。",
+            "reading_kana": "このみちをまっすぐいって、みぎがわにあるよ。",
             "ruby_segments": [
               { "base": "この" },
               { "base": "道", "rt": "みち" },
@@ -2601,18 +2608,17 @@ export const N5_LESSONS: LessonModule[] = [
               { "base": "真", "rt": "ま" },
               { "base": "っすぐ" },
               { "base": "行", "rt": "い" },
-              { "base": "くと、" },
+              { "base": "って、" },
               { "base": "右側", "rt": "みぎがわ" },
               { "base": "にあるよ。" }
             ],
-            "romaji": "Kono michi o massugu iku to, migigawa ni aru yo.",
+            "romaji": "Kono michi o massugu itte, migigawa ni aru yo.",
             "tokens": [
               { "surface": "この", "reading": "この", "romaji": "kono", "dictId": "w_kono" },
               { "surface": "道", "reading": "みち", "romaji": "michi", "dictId": null, "ruby": [ { "base": "道", "rt": "みち" } ] },
               { "surface": "を", "reading": "を", "romaji": "o", "dictId": null },
               { "surface": "真っすぐ", "reading": "まっすぐ", "romaji": "massugu", "dictId": null, "ruby": [ { "base": "真", "rt": "ま" }, { "base": "っすぐ" } ] },
-              { "surface": "行く", "reading": "いく", "romaji": "iku", "dictId": null, "ruby": [ { "base": "行", "rt": "い" }, { "base": "く" } ] },
-              { "surface": "と", "reading": "と", "romaji": "to", "dictId": null },
+              { "surface": "行って", "reading": "いって", "romaji": "itte", "dictId": null, "ruby": [ { "base": "行", "rt": "い" }, { "base": "って" } ] },
               { "surface": "、", "reading": "、", "romaji": ",", "dictId": null, "isPunctuation": true },
               { "surface": "右側", "reading": "みぎがわ", "romaji": "migigawa", "dictId": null, "ruby": [ { "base": "右側", "rt": "みぎがわ" } ] },
               { "surface": "に", "reading": "に", "romaji": "ni", "dictId": null },
@@ -2702,8 +2708,8 @@ export const N5_LESSONS: LessonModule[] = [
         "id": "Ya, lewat kok. Sekitar 10 menit tanpa transit.",
         "dualRegister": {
           "teineigo": {
-            "text_ja": "はい、行きますよ。乗り換えなしで10分ぐらいです。",
-            "reading_kana": "はい、いきますよ。のりかえなしでじゅっぷんぐらいです。",
+            "text_ja": "はい、行きますよ。乗り換えはありません。10分ぐらいです。",
+            "reading_kana": "はい、いきますよ。のりかえはありません。じゅっぷんぐらいです。",
             "ruby_segments": [
               { "base": "はい、" },
               { "base": "行", "rt": "い" },
@@ -2711,12 +2717,12 @@ export const N5_LESSONS: LessonModule[] = [
               { "base": "乗", "rt": "の" },
               { "base": "り" },
               { "base": "換", "rt": "か" },
-              { "base": "えなしで" },
+              { "base": "えはありません。" },
               { "base": "10", "rt": "じゅっ" },
               { "base": "分", "rt": "ぷん" },
               { "base": "ぐらいです。" }
             ],
-            "romaji": "Hai, ikimasu yo. Norikae nashi de juppun gurai desu.",
+            "romaji": "Hai, ikimasu yo. Norikae wa arimasen. Juppun gurai desu.",
             "tokens": [
               { "surface": "はい", "reading": "はい", "romaji": "hai", "dictId": null },
               { "surface": "、", "reading": "、", "romaji": ",", "dictId": null, "isPunctuation": true },
@@ -2724,8 +2730,9 @@ export const N5_LESSONS: LessonModule[] = [
               { "surface": "よ", "reading": "よ", "romaji": "yo", "dictId": null },
               { "surface": "。", "reading": "。", "romaji": ".", "dictId": null, "isPunctuation": true },
               { "surface": "乗り換え", "reading": "のりかえ", "romaji": "norikae", "dictId": null, "ruby": [ { "base": "乗", "rt": "の" }, { "base": "り" }, { "base": "換", "rt": "か" }, { "base": "え" } ] },
-              { "surface": "なし", "reading": "なし", "romaji": "nashi", "dictId": null },
-              { "surface": "で", "reading": "で", "romaji": "de", "dictId": null },
+              { "surface": "は", "reading": "は", "romaji": "wa", "dictId": null },
+              { "surface": "ありません", "reading": "ありません", "romaji": "arimasen", "dictId": null },
+              { "surface": "。", "reading": "。", "romaji": ".", "dictId": null, "isPunctuation": true },
               { "surface": "10分", "reading": "じゅっぷん", "romaji": "juppun", "dictId": null, "ruby": [ { "base": "10", "rt": "じゅっ" }, { "base": "分", "rt": "ぷん" } ] },
               { "surface": "ぐらい", "reading": "ぐらい", "romaji": "gurai", "dictId": null },
               { "surface": "です", "reading": "です", "romaji": "desu", "dictId": null },
@@ -2733,8 +2740,8 @@ export const N5_LESSONS: LessonModule[] = [
             ]
           },
           "futsuukei": {
-            "text_ja": "うん、行くよ！乗り換えなしで10分くらい。",
-            "reading_kana": "うん、いくよ！のりかえなしでじゅっぷんくらい。",
+            "text_ja": "うん、行くよ！乗り換えはないよ。10分くらい。",
+            "reading_kana": "うん、いくよ！のりかえはないよ。じゅっぷんくらい。",
             "ruby_segments": [
               { "base": "うん、" },
               { "base": "行", "rt": "い" },
@@ -2742,12 +2749,12 @@ export const N5_LESSONS: LessonModule[] = [
               { "base": "乗", "rt": "の" },
               { "base": "り" },
               { "base": "換", "rt": "か" },
-              { "base": "えなしで" },
+              { "base": "えはないよ。" },
               { "base": "10", "rt": "じゅっ" },
               { "base": "分", "rt": "ぷん" },
               { "base": "くらい。" }
             ],
-            "romaji": "Un, iku yo! Norikae nashi de juppun kurai.",
+            "romaji": "Un, iku yo! Norikae wa nai yo. Juppun kurai.",
             "tokens": [
               { "surface": "うん", "reading": "うん", "romaji": "un", "dictId": null },
               { "surface": "、", "reading": "、", "romaji": ",", "dictId": null, "isPunctuation": true },
@@ -2755,8 +2762,10 @@ export const N5_LESSONS: LessonModule[] = [
               { "surface": "よ", "reading": "よ", "romaji": "yo", "dictId": null },
               { "surface": "！", "reading": "！", "romaji": "!", "dictId": null, "isPunctuation": true },
               { "surface": "乗り換え", "reading": "のりかえ", "romaji": "norikae", "dictId": null, "ruby": [ { "base": "乗", "rt": "の" }, { "base": "り" }, { "base": "換", "rt": "か" }, { "base": "え" } ] },
-              { "surface": "なし", "reading": "なし", "romaji": "nashi", "dictId": null },
-              { "surface": "で", "reading": "で", "romaji": "de", "dictId": null },
+              { "surface": "は", "reading": "は", "romaji": "wa", "dictId": null },
+              { "surface": "ない", "reading": "ない", "romaji": "nai", "dictId": null },
+              { "surface": "よ", "reading": "よ", "romaji": "yo", "dictId": null },
+              { "surface": "。", "reading": "。", "romaji": ".", "dictId": null, "isPunctuation": true },
               { "surface": "10分", "reading": "じゅっぷん", "romaji": "juppun", "dictId": null, "ruby": [ { "base": "10", "rt": "じゅっ" }, { "base": "分", "rt": "ぷん" } ] },
               { "surface": "くらい", "reading": "くらい", "romaji": "kurai", "dictId": null },
               { "surface": "。", "reading": "。", "romaji": ".", "dictId": null, "isPunctuation": true }
@@ -2987,14 +2996,14 @@ export const N5_LESSONS: LessonModule[] = [
         "id": "srs-n5-05-03",
         "lesson_id": "n5-05",
         "jlpt_level": "N5",
-        "surface_ja": "乗り換えなし",
-        "reading": "のりかえなし",
-        "romaji": "norikae nashi",
-        "gloss_en": "No transfers",
-        "gloss_id": "Tanpa transit",
+        "surface_ja": "乗り換えはありません",
+        "reading": "のりかえはありません",
+        "romaji": "norikae wa arimasen",
+        "gloss_en": "There are no transfers",
+        "gloss_id": "Tidak ada transit",
         "register_note": "Open with すみません and ask どちらですか when approaching a stranger.",
-        "example_ja": "はい、行きますよ。乗り換えなしで10分ぐらいです。",
-        "example_id": "Ya, lewat kok. Sekitar 10 menit tanpa transit."
+        "example_ja": "はい、行きますよ。乗り換えはありません。10分ぐらいです。",
+        "example_id": "Ya, lewat kok. Tidak ada transit. Sekitar 10 menit."
       }
     ]
   },
@@ -3077,7 +3086,7 @@ export const N5_LESSONS: LessonModule[] = [
             "しましたか→してたの"
           ],
           "animeBridgeNote_en": "A trailing ちょっと… signals a conflict. Offer a different day to keep the invitation open.",
-          "animeBridgeNote_id": "Di Jepang, menolak ajakan dengan いいえ、行けません terdengar terlalu dingin. Gunakan 〜はちょっと用事があって… (menggantung) lalu langsung tawarkan hari alternatif (日曜日なら大丈夫です)!"
+          "animeBridgeNote_id": "Di Jepang, menolak ajakan dengan いいえ、行けません terdengar terlalu dingin. Gunakan 〜はちょっと用事があります… lalu langsung tawarkan hari alternatif (日曜日は大丈夫です)!"
         }
       },
       {
@@ -3156,7 +3165,7 @@ export const N5_LESSONS: LessonModule[] = [
             "行きました→行ったよ"
           ],
           "animeBridgeNote_en": "A trailing ちょっと… signals a conflict. Offer a different day to keep the invitation open.",
-          "animeBridgeNote_id": "Di Jepang, menolak ajakan dengan いいえ、行けません terdengar terlalu dingin. Gunakan 〜はちょっと用事があって… (menggantung) lalu langsung tawarkan hari alternatif (日曜日なら大丈夫です)!"
+          "animeBridgeNote_id": "Di Jepang, menolak ajakan dengan いいえ、行けません terdengar terlalu dingin. Gunakan 〜はちょっと用事があります… lalu langsung tawarkan hari alternatif (日曜日は大丈夫です)!"
         }
       },
       {
@@ -3236,7 +3245,7 @@ export const N5_LESSONS: LessonModule[] = [
             "行きませんか→行かない"
           ],
           "animeBridgeNote_en": "A trailing ちょっと… signals a conflict. Offer a different day to keep the invitation open.",
-          "animeBridgeNote_id": "Di Jepang, menolak ajakan dengan いいえ、行けません terdengar terlalu dingin. Gunakan 〜はちょっと用事があって… (menggantung) lalu langsung tawarkan hari alternatif (日曜日なら大丈夫です)!"
+          "animeBridgeNote_id": "Di Jepang, menolak ajakan dengan いいえ、行けません terdengar terlalu dingin. Gunakan 〜はちょっと用事があります… lalu langsung tawarkan hari alternatif (日曜日は大丈夫です)!"
         }
       },
       {
@@ -3246,20 +3255,20 @@ export const N5_LESSONS: LessonModule[] = [
         "id": "Maaf, Sabtu agak ada urusan nih... Kalau Minggu aku bisa!",
         "dualRegister": {
           "teineigo": {
-            "text_ja": "すみません、土曜日はちょっと用事があって…。日曜日なら大丈夫です！",
-            "reading_kana": "すみません、どようびはちょっとようじがあって…。にちようびならだいじょうぶです！",
+            "text_ja": "すみません、土曜日はちょっと用事があります…。日曜日は大丈夫です！",
+            "reading_kana": "すみません、どようびはちょっとようじがあります…。にちようびはだいじょうぶです！",
             "ruby_segments": [
               { "base": "すみません、" },
               { "base": "土曜日", "rt": "どようび" },
               { "base": "はちょっと" },
               { "base": "用事", "rt": "ようじ" },
-              { "base": "があって…。" },
+              { "base": "があります…。" },
               { "base": "日曜日", "rt": "にちようび" },
-              { "base": "なら" },
+              { "base": "は" },
               { "base": "大丈夫", "rt": "だいじょうぶ" },
               { "base": "です！" }
             ],
-            "romaji": "Sumimasen, doyoubi wa chotto youji ga atte... Nichiyoubi nara daijoubu desu!",
+            "romaji": "Sumimasen, doyoubi wa chotto youji ga arimasu... Nichiyoubi wa daijoubu desu!",
             "tokens": [
               { "surface": "すみません", "reading": "すみません", "romaji": "sumimasen", "dictId": "w_sumimasen" },
               { "surface": "、", "reading": "、", "romaji": ",", "dictId": null, "isPunctuation": true },
@@ -3268,31 +3277,31 @@ export const N5_LESSONS: LessonModule[] = [
               { "surface": "ちょっと", "reading": "ちょっと", "romaji": "chotto", "dictId": null },
               { "surface": "用事", "reading": "ようじ", "romaji": "youji", "dictId": null, "ruby": [ { "base": "用事", "rt": "ようじ" } ] },
               { "surface": "が", "reading": "が", "romaji": "ga", "dictId": null },
-              { "surface": "あって", "reading": "あって", "romaji": "atte", "dictId": null },
+              { "surface": "あります", "reading": "あります", "romaji": "arimasu", "dictId": null },
               { "surface": "…", "reading": "…", "romaji": "...", "dictId": null, "isPunctuation": true },
               { "surface": "。", "reading": "。", "romaji": ".", "dictId": null, "isPunctuation": true },
               { "surface": "日曜日", "reading": "にちようび", "romaji": "nichiyoubi", "dictId": null, "ruby": [ { "base": "日曜日", "rt": "にちようび" } ] },
-              { "surface": "なら", "reading": "なら", "romaji": "nara", "dictId": null },
+              { "surface": "は", "reading": "は", "romaji": "wa", "dictId": null },
               { "surface": "大丈夫", "reading": "だいじょうぶ", "romaji": "daijoubu", "dictId": "w_daijoubu", "ruby": [ { "base": "大丈夫", "rt": "だいじょうぶ" } ] },
               { "surface": "です", "reading": "です", "romaji": "desu", "dictId": null },
               { "surface": "！", "reading": "！", "romaji": "!", "dictId": null, "isPunctuation": true }
             ]
           },
           "futsuukei": {
-            "text_ja": "ごめん、土曜はちょっと用事があって…。日曜なら空いてるよ！",
-            "reading_kana": "ごめん、どようはちょっとようじがあって…。にちようならあいてるよ！",
+            "text_ja": "ごめん、土曜はちょっと用事があるんだ…。日曜は大丈夫だよ！",
+            "reading_kana": "ごめん、どようはちょっとようじがあるんだ…。にちようはだいじょうぶだよ！",
             "ruby_segments": [
               { "base": "ごめん、" },
               { "base": "土曜", "rt": "どよう" },
               { "base": "はちょっと" },
               { "base": "用事", "rt": "ようじ" },
-              { "base": "があって…。" },
+              { "base": "があるんだ…。" },
               { "base": "日曜", "rt": "にちよう" },
-              { "base": "なら" },
-              { "base": "空", "rt": "あ" },
-              { "base": "いてるよ！" }
+              { "base": "は" },
+              { "base": "大丈夫", "rt": "だいじょうぶ" },
+              { "base": "だよ！" }
             ],
-            "romaji": "Gomen, doyou wa chotto youji ga atte... Nichiyou nara aiteru yo!",
+            "romaji": "Gomen, doyou wa chotto youji ga aru nda... Nichiyou wa daijoubu da yo!",
             "tokens": [
               { "surface": "ごめん", "reading": "ごめん", "romaji": "gomen", "dictId": null },
               { "surface": "、", "reading": "、", "romaji": ",", "dictId": null, "isPunctuation": true },
@@ -3301,12 +3310,14 @@ export const N5_LESSONS: LessonModule[] = [
               { "surface": "ちょっと", "reading": "ちょっと", "romaji": "chotto", "dictId": null },
               { "surface": "用事", "reading": "ようじ", "romaji": "youji", "dictId": null, "ruby": [ { "base": "用事", "rt": "ようじ" } ] },
               { "surface": "が", "reading": "が", "romaji": "ga", "dictId": null },
-              { "surface": "あって", "reading": "あって", "romaji": "atte", "dictId": null },
+              { "surface": "ある", "reading": "ある", "romaji": "aru", "dictId": null },
+              { "surface": "んだ", "reading": "んだ", "romaji": "nda", "dictId": null },
               { "surface": "…", "reading": "…", "romaji": "...", "dictId": null, "isPunctuation": true },
               { "surface": "。", "reading": "。", "romaji": ".", "dictId": null, "isPunctuation": true },
               { "surface": "日曜", "reading": "にちよう", "romaji": "nichiyou", "dictId": null, "ruby": [ { "base": "日曜", "rt": "にちよう" } ] },
-              { "surface": "なら", "reading": "なら", "romaji": "nara", "dictId": null },
-              { "surface": "空いてる", "reading": "あいてる", "romaji": "aiteru", "dictId": null, "ruby": [ { "base": "空", "rt": "あ" }, { "base": "いてる" } ] },
+              { "surface": "は", "reading": "は", "romaji": "wa", "dictId": null },
+              { "surface": "大丈夫", "reading": "だいじょうぶ", "romaji": "daijoubu", "dictId": "w_daijoubu", "ruby": [ { "base": "大丈夫", "rt": "だいじょうぶ" } ] },
+              { "surface": "だ", "reading": "だ", "romaji": "da", "dictId": null },
               { "surface": "よ", "reading": "よ", "romaji": "yo", "dictId": null },
               { "surface": "！", "reading": "！", "romaji": "!", "dictId": null, "isPunctuation": true }
             ]
@@ -3316,7 +3327,7 @@ export const N5_LESSONS: LessonModule[] = [
             "すみません→ごめん"
           ],
           "animeBridgeNote_en": "A trailing ちょっと… signals a conflict. Offer a different day to keep the invitation open.",
-          "animeBridgeNote_id": "Di Jepang, menolak ajakan dengan いいえ、行けません terdengar terlalu dingin. Gunakan 〜はちょっと用事があって… (menggantung) lalu langsung tawarkan hari alternatif (日曜日なら大丈夫です)!"
+          "animeBridgeNote_id": "Di Jepang, menolak ajakan dengan いいえ、行けません terdengar terlalu dingin. Gunakan 〜はちょっと用事があります… lalu langsung tawarkan hari alternatif (日曜日は大丈夫です)!"
         }
       }
     ],
@@ -3416,19 +3427,19 @@ export const N5_LESSONS: LessonModule[] = [
             "options": [
               {
                 "id": "n5_06_t2_polite",
-                "userPrompt_ja": "土曜日はちょっと用事があって…。",
-                "userPrompt_romaji": "Doyoubi wa chotto youji ga atte...",
+                "userPrompt_ja": "土曜日はちょっと用事があります…。",
+                "userPrompt_romaji": "Doyoubi wa chotto youji ga arimasu...",
                 "userPrompt_en": "I have plans on Saturday.",
                 "userPrompt_id": "Sabtu aku ada urusan.",
                 "styleTag": "polite",
                 "assistantReply": {
-                  "ja": "いつなら大丈夫ですか。",
-                  "reading_kana": "いつならだいじょうぶですか。",
-                  "romaji": "Itsu nara daijoubu desu ka.",
+                  "ja": "いつ大丈夫ですか。",
+                  "reading_kana": "いつだいじょうぶですか。",
+                  "romaji": "Itsu daijoubu desu ka.",
                   "en": "When would work?",
                   "id": "Kapan kamu bisa?",
                   "fix": "ok",
-                  "tip": "A trailing があって… leaves the refusal implicit.",
+                  "tip": "ちょっと softens a refusal politely at N5.",
                   "next": "Suggest Sunday"
                 },
                 "nextNodeId": "n5_06_t3"
@@ -3441,9 +3452,9 @@ export const N5_LESSONS: LessonModule[] = [
                 "userPrompt_id": "Sabtu aku ada urusan.",
                 "styleTag": "casual",
                 "assistantReply": {
-                  "ja": "いつなら大丈夫ですか。",
-                  "reading_kana": "いつならだいじょうぶですか。",
-                  "romaji": "Itsu nara daijoubu desu ka.",
+                  "ja": "いつ大丈夫ですか。",
+                  "reading_kana": "いつだいじょうぶですか。",
+                  "romaji": "Itsu daijoubu desu ka.",
                   "en": "When would work?",
                   "id": "Kapan kamu bisa?",
                   "fix": "ok",
@@ -3462,8 +3473,8 @@ export const N5_LESSONS: LessonModule[] = [
             "options": [
               {
                 "id": "n5_06_t3_polite",
-                "userPrompt_ja": "日曜日なら大丈夫です。",
-                "userPrompt_romaji": "Nichiyoubi nara daijoubu desu.",
+                "userPrompt_ja": "日曜日は大丈夫です。",
+                "userPrompt_romaji": "Nichiyoubi wa daijoubu desu.",
                 "userPrompt_en": "Sunday works for me.",
                 "userPrompt_id": "Kalau Minggu aku bisa.",
                 "styleTag": "polite",
@@ -3474,15 +3485,15 @@ export const N5_LESSONS: LessonModule[] = [
                   "en": "Sunday it is!",
                   "id": "Kalau begitu, hari Minggu ya!",
                   "fix": "ok",
-                  "tip": "なら offers an alternative day.",
+                  "tip": "Use は + 大丈夫です to offer an alternative day cleanly at N5.",
                   "next": "COMPLETE"
                 },
                 "nextNodeId": null
               },
               {
                 "id": "n5_06_t3_casual",
-                "userPrompt_ja": "日曜なら空いてるよ！",
-                "userPrompt_romaji": "Nichiyou nara aiteru yo!",
+                "userPrompt_ja": "日曜は大丈夫だよ！",
+                "userPrompt_romaji": "Nichiyou wa daijoubu da yo!",
                 "userPrompt_en": "Sunday works for me.",
                 "userPrompt_id": "Kalau Minggu aku bisa.",
                 "styleTag": "casual",
@@ -3536,13 +3547,13 @@ export const N5_LESSONS: LessonModule[] = [
         "id": "srs-n5-06-03",
         "lesson_id": "n5-06",
         "jlpt_level": "N5",
-        "surface_ja": "ちょっと用事があって…",
-        "reading": "ちょっとようじがあって…",
-        "romaji": "chotto youji ga atte...",
+        "surface_ja": "ちょっと用事があります…",
+        "reading": "ちょっとようじがあります…",
+        "romaji": "chotto youji ga arimasu...",
         "gloss_en": "I have plans…",
         "gloss_id": "Saya ada urusan…",
         "register_note": "A trailing ちょっと… signals a conflict. Offer a different day to keep the invitation open.",
-        "example_ja": "すみません、土曜日はちょっと用事があって…。日曜日なら大丈夫です！",
+        "example_ja": "すみません、土曜日はちょっと用事があります…。日曜日は大丈夫です！",
         "example_id": "Maaf, Sabtu agak ada urusan nih... Kalau Minggu aku bisa!"
       }
     ]

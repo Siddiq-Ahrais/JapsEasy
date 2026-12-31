@@ -16,6 +16,7 @@
   --color-vermilion: var(--accent-vermilion);
   --color-vermilion-soft: var(--accent-vermilion-soft);
   --color-sage: var(--semantic-sage);
+  --color-sage-soft: var(--semantic-sage-soft);
   --color-ochre: var(--semantic-ochre);
   --color-ochre-soft: var(--semantic-ochre-soft);
   --font-sans: var(--font-ui);

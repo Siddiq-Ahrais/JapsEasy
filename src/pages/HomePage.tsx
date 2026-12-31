@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, ClipboardCheck, Layers } from 'lucide-react'
+import { ArrowRight, CalendarCheck, ClipboardCheck, Layers, PenTool } from 'lucide-react'
 import { useSession } from '../state/useSession'
 import { useI18n } from '../i18n/useI18n'
 import { readChoice, saveChoice } from '../lib/storage'
@@ -40,6 +40,8 @@ export function HomePage() {
       </div>
       <div className="flex flex-wrap items-center gap-5">
         <Link className="action py-3" to="/placement"><ClipboardCheck size={18} />{t('quickCheck')}</Link>
+        <Link className="text-link" to="/writing"><PenTool size={16} />{t('navWriting')}</Link>
+        <Link className="text-link" to="/daily-drill"><CalendarCheck size={16} />{t('navDailyDrill')}</Link>
         <Link className="text-link" to="/levels#roadmap">{t('previewLink')}</Link>
       </div>
       <button className="mt-8 text-sm text-secondary hover:underline" onClick={() => {
@@ -62,6 +64,24 @@ export function HomePage() {
           {t(!next ? 'review' : started ? 'resume' : 'start')}<ArrowRight size={17} />
         </Link>
       </Card>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <Link to="/writing" className="flex items-center gap-3 rounded-[10px] border border-hairline bg-surface p-5 hover:border-indigo">
+          <PenTool size={18} className="text-indigo" />
+          <div className="min-w-0">
+            <strong className="block">{t('navWriting')}</strong>
+            <span className="text-xs text-secondary">{t('homeWritingHint')}</span>
+          </div>
+          <ArrowRight size={16} className="ml-auto shrink-0 text-indigo" />
+        </Link>
+        <Link to="/daily-drill" className="flex items-center gap-3 rounded-[10px] border border-hairline bg-surface p-5 hover:border-indigo">
+          <CalendarCheck size={18} className="text-indigo" />
+          <div className="min-w-0">
+            <strong className="block">{t('navDailyDrill')}</strong>
+            <span className="text-xs text-secondary">{t('homeDailyHint')}</span>
+          </div>
+          <ArrowRight size={16} className="ml-auto shrink-0 text-indigo" />
+        </Link>
+      </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <Link to="/srs" className="flex items-center gap-3 rounded-[10px] border border-hairline bg-surface p-5 hover:border-indigo">
           <Layers size={18} />{t('due')}<strong className="ml-auto tabular-nums">{stats?.srs_due_count ?? '—'}</strong>

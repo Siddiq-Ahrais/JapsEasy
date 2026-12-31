@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react'
 import { SessionProvider } from './state/SessionContext'
 import { BrowserRouter, Link, Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom'
 import { ArrowLeft } from 'lucide-react'
@@ -17,6 +18,14 @@ import { CreditsPage } from './pages/CreditsPage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { LoginPage } from './pages/LoginPage'
 import { useSession } from './state/useSession'
+
+const WritingPage = lazy(() => import('./pages/WritingPage').then(m => ({ default: m.WritingPage })))
+const DailyDrillPage = lazy(() => import('./pages/DailyDrillPage').then(m => ({ default: m.DailyDrillPage })))
+
+function LazyRoute({ children }: { children: React.ReactNode }) {
+  const { t } = useI18n()
+  return <Suspense fallback={<p role="status">{t('loading')}</p>}>{children}</Suspense>
+}
 
 function RequireAuth() {
   const { isAuthenticated, isLoading } = useSession()
@@ -86,6 +95,8 @@ export function App() {
                   <Route path="placement" element={<PlacementPage />} />
                   <Route path="srs" element={<SrsPage />} />
                   <Route path="dictionary" element={<DictionaryPage />} />
+                  <Route path="writing" element={<LazyRoute><WritingPage /></LazyRoute>} />
+                  <Route path="daily-drill" element={<LazyRoute><DailyDrillPage /></LazyRoute>} />
                   <Route path="settings" element={<SettingsPage />} />
                   <Route path="*" element={<NotFoundPage />} />
                 </Route>

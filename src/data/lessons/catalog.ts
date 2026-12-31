@@ -90,9 +90,9 @@ export const catalog = {
     ],
     "grammarFocus": [
       "~o onegai shimasu",
-      "~wa arimasu ka",
+      "~mo kudasai",
       "daijoubu desu (polite no)",
-      "~de haraemasu ka",
+      "~de harau koto ga dekimasu ka",
       "hundreds/rendaku (650円)"
     ],
     "animeBridgeHighlight_en": "At a shop, お願いします sounds more considerate than ちょうだい.",
@@ -124,7 +124,7 @@ export const catalog = {
     "grammarFocus": [
       "donna ~ ga suki",
       "~te imasu → ~teru",
-      "~nashi de",
+      "~ga nai desu ga",
       "~toka",
       "~nda"
     ],

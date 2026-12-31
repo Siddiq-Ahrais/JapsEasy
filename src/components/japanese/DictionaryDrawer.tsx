@@ -15,7 +15,7 @@ import { Button } from '../ui/Button'
 export function DictionaryCredit() {
   const { t } = useI18n()
   return <footer className="border-t border-hairline bg-surface py-3 text-xs leading-5 text-secondary">
-    Data: JMdict / KANJIDIC2 (EDRDG · CC BY-SA 4.0) · <Link className="text-link" to="/credits">{t('creditLink')}</Link>
+    Data: OpenJLPT · JMdict / KANJIDIC2 (EDRDG · CC BY-SA 4.0) · Tatoeba · <Link className="text-link" to="/credits">{t('creditLink')}</Link>
   </footer>
 }
 
@@ -72,14 +72,16 @@ export function DictionaryDetail({ word, entry, contextLessonId = 'dictionary' }
       {entry ? <>
         <div className="space-y-1">
           <p lang="en"><b className="mr-2">EN</b>{entry.gloss_en}</p>
-          <p lang="id"><b className="mr-2">ID</b>{entry.gloss_id}</p>
+          {entry.gloss_id
+            ? <p lang="id"><b className="mr-2">ID</b>{entry.gloss_id}</p>
+            : <p className="text-xs text-secondary">{t('idMeaningPending')}</p>}
         </div>
         {entry.kanji_breakdown.length > 0 && <section>
           <h4 className="eyebrow mb-2">Kanji</h4>
           {entry.kanji_breakdown.map(kanji => (
             <div key={kanji.char} className="flex items-center gap-4 border-t border-hairline py-2">
               <span lang="ja" className="jp-text text-2xl">{kanji.char}</span>
-              <div>{kanji[`meaning_${lang}`]}
+              <div>{kanji[`meaning_${lang}`] || kanji.meaning_en}
                 <p className="text-xs leading-5 text-secondary tabular-nums">
                   <span lang="ja">{[...kanji.readings_on, ...kanji.readings_kun].join(' · ')}</span> · {kanji.strokes} {t('strokes')}
                 </p>
@@ -90,12 +92,17 @@ export function DictionaryDetail({ word, entry, contextLessonId = 'dictionary' }
         <aside className="border-l-2 border-ochre pl-3">
           <strong>{t('usage')}</strong> · {entry.register_note[lang]}
         </aside>
-        <section>
+        {entry.example.ja && <section>
           <h4 className="eyebrow">{t('example')}</h4>
           <p className="jp-text my-1 text-lg" lang="ja">{entry.example.ja}</p>
-          <p lang="en">{entry.example.en}</p>
-          <p lang="id">{entry.example.id}</p>
-        </section>
+          {entry.example.en && <p lang="en">{entry.example.en}</p>}
+          {entry.example.id && <p lang="id">{entry.example.id}</p>}
+          {entry.example.tatoeba_id && (
+            <p className="mt-1 text-xs text-secondary tabular-nums">
+              Tatoeba #{entry.example.tatoeba_id} · CC BY 2.0 FR
+            </p>
+          )}
+        </section>}
         <SaveWord key={entry.id} entry={entry} lessonId={contextLessonId} />
       </> : <p>{t('noEntry')}</p>}
       <div className="sticky bottom-0"><DictionaryCredit /></div>

@@ -1,6 +1,7 @@
-const cacheName = 'japseasy-static-v2'
+const cacheName = 'japseasy-static-v4'
 const shell = [
-  '/', '/index.html', '/manifest.webmanifest', '/mark.svg', '/data/dictionary.json',
+  '/', '/index.html', '/manifest.webmanifest', '/mark.svg',
+  '/data/dictionary.json', '/data/kanji.json', '/data/grammar.json', '/data/strokes.json',
   '/icons/icon-192.png', '/icons/icon-512.png', '/icons/icon-maskable-512.png',
   /* build assets */
 ]

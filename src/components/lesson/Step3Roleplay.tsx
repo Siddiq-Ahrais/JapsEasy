@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowRight, Check, RotateCcw, Send, Square, Volume2 } from 'lucide-react'
+import { ArrowRight, Check, Mic, MicOff, RotateCcw, Send, Square, Volume2 } from 'lucide-react'
 import { useI18n } from '../../i18n/useI18n'
 import { api, ApiFailure } from '../../lib/api'
 import { readByok } from '../../lib/byok'
 import type { ReadingRange } from '../../lib/japaneseScript'
-import { numericAudioRates, readRate, readScriptColors } from '../../lib/storage'
+import { readRate, readScriptColors, numericAudioRates } from '../../lib/storage'
+import { isSttSupported, startJapaneseListening, type ListeningSession, type SttErrorCode } from '../../lib/stt'
 import { speakJapanese, stopSpeaking, useJapaneseVoice } from '../../lib/tts'
 import { useSession } from '../../state/useSession'
 import type { ChatStartResponse, ParsedAssistantTurn } from '../../types/api'
@@ -124,9 +125,14 @@ function Conversation({ lesson, onComplete, register, reset }: Props & {
   const [scriptColors, setScriptColors] = useState(readScriptColors)
   const [speakingId, setSpeakingId] = useState<string | null>(null)
   const [readingRange, setReadingRange] = useState<ReadingRange | null>(null)
+  const [listening, setListening] = useState(false)
+  const [micInterim, setMicInterim] = useState('')
+  const [micError, setMicError] = useState<SttErrorCode | null>(null)
   const mounted = useRef(false)
   const latest = useRef<HTMLDivElement>(null)
   const start = useRef<Promise<ChatStartResponse> | null>(null)
+  const micSession = useRef<ListeningSession | null>(null)
+  const micSupported = isSttSupported()
   const node = nodeId ? tree.nodes[nodeId] : undefined
   const opening = session?.opening_turn ?? roleplay.openingTurn[register]
   const last = turns.at(-1)?.assistant ?? opening
@@ -135,7 +141,12 @@ function Conversation({ lesson, onComplete, register, reset }: Props & {
 
   useEffect(() => {
     mounted.current = true
-    return () => { mounted.current = false; stopSpeaking() }
+    return () => {
+      mounted.current = false
+      stopSpeaking()
+      micSession.current?.abort()
+      micSession.current = null
+    }
   }, [])
 
   useEffect(() => {
@@ -154,6 +165,13 @@ function Conversation({ lesson, onComplete, register, reset }: Props & {
     if (turns.length) latest.current?.scrollIntoView({ block: 'start' })
   }, [turns.length])
 
+  function stopMic() {
+    micSession.current?.abort()
+    micSession.current = null
+    setListening(false)
+    setMicInterim('')
+  }
+
   function stopSpeech() {
     stopSpeaking()
     setSpeakingId(null)
@@ -161,6 +179,7 @@ function Conversation({ lesson, onComplete, register, reset }: Props & {
   }
 
   function playReply(messageId: string, text: string, onFailed: () => void) {
+    stopMic()
     setSpeakingId(messageId)
     setReadingRange(null)
     speakJapanese(text, {
@@ -195,12 +214,51 @@ function Conversation({ lesson, onComplete, register, reset }: Props & {
     } catch { setStorageError(true) }
   }
 
+  function toggleMic() {
+    if (listening) {
+      micSession.current?.stop()
+      return
+    }
+    if (!micSupported) {
+      setMicError('unsupported')
+      return
+    }
+    stopSpeech()
+    setMicError(null)
+    setMicInterim('')
+    micSession.current = startJapaneseListening({
+      onStart: () => {
+        if (!mounted.current) return
+        setListening(true)
+        setMicError(null)
+      },
+      onInterim: text => {
+        if (mounted.current) setMicInterim(text)
+      },
+      onResult: text => {
+        if (!mounted.current) return
+        setMicInterim('')
+        setDraft(prev => (prev.trim() ? `${prev.trim()} ${text}` : text).slice(0, 320))
+      },
+      onError: code => {
+        if (mounted.current) setMicError(code)
+      },
+      onEnd: () => {
+        micSession.current = null
+        if (!mounted.current) return
+        setListening(false)
+        setMicInterim('')
+      },
+    })
+  }
+
   async function send(value: string) {
     const text = value.trim()
     if (busy || complete || !text || text.length > 320) return
     const byok = readByok()
     if (byok && text.includes(byok.apiKey)) { setKeyRejected(true); return }
     stopSpeech()
+    stopMic()
     setBusy(true)
     setKeyRejected(false)
     // A live conversation can outlast the guided tree. If connectivity drops
@@ -257,6 +315,7 @@ function Conversation({ lesson, onComplete, register, reset }: Props & {
 
   async function finish() {
     stopSpeech()
+    stopMic()
     setBusy(true)
     const natural = turns.filter(row => row.assistant.fix.toLowerCase() === 'ok').length
     const score = Math.round(100 * natural / turns.length)
@@ -353,10 +412,47 @@ function Conversation({ lesson, onComplete, register, reset }: Props & {
           <textarea className="jp-text w-full resize-y rounded-lg border border-hairline bg-surface p-3 text-lg"
             aria-label={t('replyJa')} placeholder={t('replyJa')} lang="ja" maxLength={320} rows={2}
             value={draft} onChange={e => setDraft(e.target.value)} disabled={busy} />
-          <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-xs text-secondary tabular-nums">{draft.length} / 320</span>
-            <Button type="submit" disabled={busy || !draft.trim()}>{busy ? t('busyChat') : t('sendReply')}<Send size={15} /></Button>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                aria-pressed={listening}
+                disabled={busy}
+                onClick={toggleMic}
+                className={`inline-flex min-h-10 items-center gap-1.5 rounded-lg border px-3 text-sm font-semibold transition-colors disabled:opacity-50 ${
+                  listening
+                    ? 'border-vermilion bg-vermilion text-surface motion-safe:animate-pulse'
+                    : 'border-hairline bg-surface text-ink hover:border-indigo hover:text-indigo'
+                }`}
+              >
+                {listening ? <MicOff size={15} /> : <Mic size={15} />}
+                {t(listening ? 'micStop' : 'micSpeak')}
+              </button>
+              <Button type="submit" disabled={busy || !draft.trim()}>{busy ? t('busyChat') : t('sendReply')}<Send size={15} /></Button>
+            </div>
           </div>
+          {(listening || micInterim || micError) && (
+            <div role="status" className="rounded-lg border border-hairline bg-subtle px-3 py-2 text-xs">
+              {listening && <p className="font-semibold text-vermilion">{t('micListening')}</p>}
+              {micInterim && <p className="jp-text mt-1 text-sm text-ink" lang="ja">{micInterim}</p>}
+              {micError && (
+                <p className="text-vermilion">
+                  {t(
+                    micError === 'unsupported' ? 'micUnsupported'
+                      : micError === 'not-allowed' ? 'micDenied'
+                        : micError === 'no-speech' ? 'micNoSpeech'
+                          : micError === 'audio-capture' ? 'micAudioError'
+                            : micError === 'network' ? 'micNetworkError'
+                              : 'micError',
+                  )}
+                </p>
+              )}
+            </div>
+          )}
+          {!listening && !micError && micSupported && (
+            <p className="text-xs text-secondary">{t('micDictateHint')}</p>
+          )}
         </form>
       </>}
       <p className="text-xs leading-5 text-secondary">{t('aiNotice')}</p>

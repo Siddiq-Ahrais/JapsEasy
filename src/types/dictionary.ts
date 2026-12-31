@@ -26,10 +26,11 @@ export interface DictionaryExample {
   romaji: string;
   en: string;
   id: string;
+  tatoeba_id?: number;
 }
 
 export interface DictEntry {
-  /** Stable lookup key referenced by TokenSegment.dictId (e.g., "w_obentou") */
+  /** Stable lookup key referenced by TokenSegment.dictId (e.g., "w_obentou" or "oj_ada066edfd") */
   id: string;
   /** Canonical written surface form */
   surface: string;
@@ -40,14 +41,18 @@ export interface DictEntry {
   jlpt: DictJlptLevel;
   /** Compact POS tags (e.g., "noun", "v5u", "v1", "adj-i", "adj-na", "expr", "adv", "prt") */
   pos: string[];
-  /** Concise English gloss (curated from JMdict CC BY-SA 4.0) */
+  /** Concise English gloss (curated from JMdict / OpenJLPT CC BY-SA 4.0) */
   gloss_en: string;
-  /** Original JapsEasy natural Indonesian gloss (never copied from third-party copyrighted ID packs) */
+  /** Indonesian gloss (JapsEasy original, orme-jp/jlpt-kanji, or OMW 1.4 JP-EN-ID bridge) */
   gloss_id: string;
+  /** Optional origin marker distinguishing 61 lesson words from full OpenJLPT N5-N3 dataset */
+  source?: 'japseasy' | 'openjlpt';
+  /** Optional JMdict sequence ID when linked to OpenJLPT / EDRDG */
+  jmdict_id?: number;
   /** Kanji decomposition (empty array for kana-only words) */
   kanji_breakdown: KanjiComponent[];
   register_note: DictionaryRegisterNote;
-  /** Original JapsEasy example sentence */
+  /** Curated lesson example or attributed Tatoeba example */
   example: DictionaryExample;
   /** Optional Tokyo pitch accent downstep integer for P2 Kanjium integration (null in MVP) */
   pitch_accent?: number | null;
@@ -62,4 +67,54 @@ export interface DictionaryFile {
   entries: Record<string, DictEntry>;
 }
 
-export type DictFilter = 'all' | 'N5' | 'N4' | 'N3' | 'casual' | 'polite'
+export type DictFilter = 'all' | 'lesson' | 'N5' | 'N4' | 'N3' | 'casual' | 'polite';
+
+export interface KanjiCatalogEntry {
+  char: string;
+  jlpt: 'N5' | 'N4' | 'N3';
+  strokes: number;
+  grade: number | null;
+  freq: number | null;
+  radical: string;
+  radical_number: number | null;
+  readings_on: string[];
+  readings_kun: string[];
+  meaning_en: string;
+  meaning_id: string;
+  words: string[];
+}
+
+export interface KanjiCatalogFile {
+  schemaVersion: '1.0.0';
+  generatedAt: string;
+  totalEntries: number;
+  licenseRef: '/credits';
+  entries: KanjiCatalogEntry[];
+}
+
+export interface GrammarExample {
+  ja: string;
+  furigana?: string;
+  en: string;
+}
+
+export interface GrammarEntry {
+  id: string;
+  jlpt: 'N5' | 'N4' | 'N3';
+  pattern: string;
+  romaji: string;
+  meaning_en: string;
+  meaning_id: string;
+  formation: string;
+  notes_en: string;
+  tags: string[];
+  examples: GrammarExample[];
+}
+
+export interface GrammarCatalogFile {
+  schemaVersion: '1.0.0';
+  generatedAt: string;
+  totalEntries: number;
+  licenseRef: '/credits';
+  entries: GrammarEntry[];
+}

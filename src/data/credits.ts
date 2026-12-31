@@ -30,6 +30,52 @@ export const CREDITS_DISCLOSURES = {
 
 export const OPEN_DATA_CREDITS: CreditEntry[] = [
   {
+    id: 'openjlpt',
+    name: 'OpenJLPT v0.3.0 (JLPT N5–N3 Vocabulary, Kanji & Grammar)',
+    authorOrOrg: 'OpenJLPT Contributors & Jonathan Waller (tanos.co.uk)',
+    phase: 'MVP (Active)',
+    licenseName: 'CC BY-SA 4.0 (OpenJLPT) / CC BY (Waller)',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+    projectUrl: 'https://github.com/evanclan/OpenJLPT',
+    extraLinks: [
+      {
+        label_en: 'Jonathan Waller JLPT Lists (CC BY)',
+        label_id: 'Daftar JLPT Jonathan Waller (CC BY)',
+        url: 'https://www.tanos.co.uk/jlpt/',
+      },
+    ],
+    attribution_en:
+      'Contains full JLPT N5–N3 vocabulary (2,962 entries), kanji (640 entries), and grammar (280 patterns) data from OpenJLPT v0.3.0 (CC BY-SA 4.0), built upon Jonathan Waller’s JLPT level lists (tanos.co.uk, CC BY), JMdict, KANJIDIC2, and Tatoeba. JLPT level assignments are community estimates and not affiliated with The Japan Foundation or JEES.',
+    attribution_id:
+      'Memuat paket penuh kosakata (2.962 entri), kanji (640 entri), dan tata bahasa (280 pola) JLPT N5–N3 dari OpenJLPT v0.3.0 (CC BY-SA 4.0), yang dibangun di atas daftar level JLPT Jonathan Waller (tanos.co.uk, CC BY), JMdict, KANJIDIC2, dan Tatoeba. Pengelompokan level JLPT bersifat estimasi komunitas dan tidak berafiliasi dengan The Japan Foundation maupun JEES.',
+  },
+  {
+    id: 'orme-jp-kanji',
+    name: 'orme-jp/jlpt-kanji Multilingual Kanji Glosses (ID)',
+    authorOrOrg: 'orme-jp Contributors',
+    phase: 'MVP (Active)',
+    licenseName: 'CC BY-SA 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+    projectUrl: 'https://github.com/orme-jp/jlpt-kanji',
+    attribution_en:
+      'Indonesian kanji glosses and supplemental vocabulary glosses draw from orme-jp/jlpt-kanji (CC BY-SA 4.0), cross-checked against English KANJIDIC2/OpenJLPT meanings.',
+    attribution_id:
+      'Glosa Bahasa Indonesia untuk 640 kanji N5–N3 dan kosakata pelengkap merujuk pada orme-jp/jlpt-kanji (CC BY-SA 4.0) yang diselaraskan dengan makna Inggris KANJIDIC2/OpenJLPT.',
+  },
+  {
+    id: 'omw-wordnet',
+    name: 'Open Multilingual Wordnet 1.4 (Japanese WordNet & Wordnet Bahasa Indonesia)',
+    authorOrOrg: 'NICT (Japanese WordNet) & Nurril Hirfana, Suerya Sapuan, Francis Bond (Wordnet Bahasa)',
+    phase: 'MVP (Active)',
+    licenseName: 'WordNet License & MIT License',
+    licenseUrl: 'https://omwn.org/omw1.html',
+    projectUrl: 'https://omwn.org/',
+    attribution_en:
+      'Disambiguated Japanese–English–Indonesian lexical bridges use Japanese WordNet (NICT, WordNet License) and Wordnet Bahasa Indonesia (MIT License) via Open Multilingual Wordnet 1.4.',
+    attribution_id:
+      'Jembatan leksikal Jepang–Inggris–Indonesia terdisambiguasi menggunakan Japanese WordNet (NICT, Lisensi WordNet) dan Wordnet Bahasa Indonesia (Lisensi MIT) melalui Open Multilingual Wordnet 1.4.',
+  },
+  {
     id: 'edrdg-jmdict',
     name: 'JMdict / EDICT Japanese–English Dictionary',
     authorOrOrg: 'Electronic Dictionary Research and Development Group (EDRDG)',
@@ -45,9 +91,9 @@ export const OPEN_DATA_CREDITS: CreditEntry[] = [
       },
     ],
     attribution_en:
-      'This application uses curated Japanese–English lexical data derived from the JMdict/EDICT dictionary files, which are the property of the Electronic Dictionary Research and Development Group (EDRDG) and are used in conformance with the Group’s licence (CC BY-SA 4.0). Indonesian translations in JapsEasy are independently authored.',
+      'This application uses curated Japanese–English lexical data derived from the JMdict/EDICT dictionary files, which are the property of the Electronic Dictionary Research and Development Group (EDRDG) and are used in conformance with the Group’s licence (CC BY-SA 4.0). Indonesian glosses for the 61 dialog entries and 280 N5–N3 grammar patterns are authored for JapsEasy.',
     attribution_id:
-      'Aplikasi ini menggunakan data leksikal Jepang–Inggris terkurasi yang diturunkan dari berkas kamus JMdict/EDICT milik Electronic Dictionary Research and Development Group (EDRDG) sesuai ketentuan lisensi CC BY-SA 4.0. Glosa Bahasa Indonesia di JapsEasy disusun secara independen.',
+      'Aplikasi ini menggunakan data leksikal Jepang–Inggris terkurasi yang diturunkan dari berkas kamus JMdict/EDICT milik Electronic Dictionary Research and Development Group (EDRDG) sesuai ketentuan lisensi CC BY-SA 4.0. Glosa Bahasa Indonesia untuk 61 entri dialog dan 280 pola tata bahasa N5–N3 disusun untuk JapsEasy.',
   },
   {
     id: 'edrdg-kanjidic2',
@@ -64,16 +110,16 @@ export const OPEN_DATA_CREDITS: CreditEntry[] = [
   },
   {
     id: 'kanjivg',
-    name: 'KanjiVG Stroke Order SVG Data',
+    name: 'KanjiVG Stroke Order SVG Data (r20260714)',
     authorOrOrg: 'Ulrich Apel & KanjiVG Contributors',
-    phase: 'P1 (Planned)',
+    phase: 'MVP (Active)',
     licenseName: 'CC BY-SA 3.0',
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0/',
     projectUrl: 'https://kanjivg.tagaini.net/',
     attribution_en:
-      'Kanji stroke-order vector diagrams (Kanji Stroke Order Viewer) are based on KanjiVG data, copyright © Ulrich Apel, released under the Creative Commons Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0) licence.',
+      'Interactive stroke-order animations and writing practice guides for Hiragana, Katakana, and all 640 JLPT N5–N3 kanji are based on KanjiVG r20260714 data, copyright © Ulrich Apel, released under the Creative Commons Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0) licence.',
     attribution_id:
-      'Diagram vektor urutan guratan kanji (Kanji Stroke Order Viewer) berbasis data KanjiVG hak cipta © Ulrich Apel yang dirilis di bawah lisensi Creative Commons Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0).',
+      'Animasi urutan goresan interaktif dan panduan latihan menulis untuk Hiragana, Katakana, serta seluruh 640 kanji JLPT N5–N3 berbasis data KanjiVG r20260714 hak cipta © Ulrich Apel di bawah lisensi Creative Commons Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0).',
   },
   {
     id: 'tatoeba',
