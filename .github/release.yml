@@ -1,0 +1,32 @@
+changelog:
+  exclude:
+    labels:
+      - ignore-for-release
+    authors:
+      - dependabot
+  categories:
+    - title: Features & Curriculum
+      labels:
+        - enhancement
+        - feature
+        - curriculum
+    - title: Audio, Script & UI Polish
+      labels:
+        - ui
+        - audio
+        - accessibility
+    - title: Security & Authentication
+      labels:
+        - security
+        - auth
+    - title: Bug Fixes
+      labels:
+        - bug
+        - fix
+    - title: Documentation & Maintenance
+      labels:
+        - documentation
+        - chore
+    - title: Other Changes
+      labels:
+        - "*"
