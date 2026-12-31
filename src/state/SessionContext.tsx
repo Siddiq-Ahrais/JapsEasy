@@ -1,6 +1,7 @@
+import { flushProgress, offlineSnapshot, optimisticProgress, pendingProgress, queueProgress, saveSnapshot, subscribeQueue } from '../lib/offlineQueue'
 import { reviewBuffer } from '../lib/reviewBuffer'
 import { subscribeByok } from '../lib/byok'
-import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { api, ApiFailure } from '../lib/api'
 import { readChoice, saveChoice } from '../lib/storage'
 import type { ChatTurnResponse, UserProfile, UpdatePreferencesRequest, UpsertProgressRequest } from '../types/api'
@@ -22,6 +23,12 @@ function defaults() {
 
 export function SessionProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState(initial)
+  const [isSyncing, setSyncing] = useState(false)
+  const account = useRef<string | undefined>(undefined)
+  const id = state.user?.id
+  const pendingProgressCount = useSyncExternalStore(subscribeQueue, () => id ? pendingProgress(id).length : 0)
+  const pendingReviewCount = useSyncExternalStore(subscribeQueue, () => id ? reviewBuffer(id).size : 0)
+  useEffect(() => { if (!state.isLoading) saveSnapshot(state) }, [state])
   const [local, setLocal] = useState<LocalPreferences>(defaults)
   const edits = useRef<Partial<LocalPreferences>>({})
   const started = useRef(false)
@@ -38,31 +45,51 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     return result
   }, [])
 
-  const refreshSession = useCallback(() => {
-    // Only choices made after this refresh began take precedence over the server.
+  const synchronize = useCallback((credentials?: { action: 'upgrade' | 'restore', handle: string, passphrase: string }) => {
     edits.current = {}
     return run(async () => {
+      setSyncing(true)
       try {
-        const me = await api.bootstrap(defaults())
-        // Reconnect can happen after the learner has left the deck.
+        const me = await api.bootstrap(credentials ?? defaults())
+        account.current = me.user.id
+        // Switch identities before any subsequent network operation can fail.
+        const cached = offlineSnapshot(initial)
+        setState(prev => {
+          const localState = prev.user?.id === me.user.id ? prev : cached
+          const base = localState.user?.id === me.user.id ? localState : initial
+          return { ...base, ...me }
+        })
         const buffer = reviewBuffer(me.user.id)
+        await flushProgress(me.user.id)
         if (buffer.size && await buffer.flush()) {
           const { due_count, total_count } = await api.getSrsDue({ limit: 1 })
-          me.stats.srs_due_count = due_count
-          me.stats.srs_total_count = total_count
+          me.stats = { ...me.stats, srs_due_count: due_count, srs_total_count: total_count }
         }
         const [progress, quota] = await Promise.all([api.progress(), api.quota()])
         const { current_jlpt, lang_ui } = me.user
         const choices = { current_jlpt, lang_ui, ...edits.current }
         saveChoice('jlpt', choices.current_jlpt)
         setLocal(choices)
-        setState({ ...me, lessonsProgress: progress.lessons, jlptSummary: progress.jlpt_summary,
+        const stats = { ...me.stats, lessons_completed: progress.lessons.filter(row => row.completed_at).length }
+        setState({ user: me.user, stats, lessonsProgress: progress.lessons, jlptSummary: progress.jlpt_summary,
           quota, isApiOffline: false, isLoading: false })
-      } catch {
-        setState(prev => ({ ...prev, isLoading: false, isApiOffline: true }))
+      } catch (error) {
+        if (credentials) {
+          setState(prev => ({ ...prev, isLoading: false }))
+          throw error
+        }
+        const cached = offlineSnapshot(initial)
+        account.current ??= cached.user?.id
+        setState(prev => ({ ...(prev.user ? prev : cached), isLoading: false, isApiOffline: true }))
+      } finally {
+        setSyncing(false)
       }
     })
   }, [run])
+
+  const refreshSession = useCallback(() => synchronize(), [synchronize])
+  const recover = (action: 'upgrade' | 'restore', handle: string, passphrase: string) =>
+    synchronize({ action, handle, passphrase })
 
   useEffect(() => {
     if (!started.current) {
@@ -122,7 +149,18 @@ export function SessionProvider({ children }: { children: ReactNode }) {
 
   function recordStepProgress(input: UpsertProgressRequest) {
     return run(async () => {
-      const { lesson, jlpt_summary } = await api.record(input)
+      const userId = account.current
+      let result
+      try {
+        if (userId && pendingProgress(userId).length) await flushProgress(userId)
+        result = await api.record(input)
+      } catch (error) {
+        if (!userId || (error instanceof ApiFailure && error.code && error.status < 500)) throw error
+        setState(prev => optimisticProgress({ ...prev, isApiOffline: true }, input))
+        queueProgress(userId, input)
+        return
+      }
+      const { lesson, jlpt_summary } = result
       setState(prev => ({
         ...prev,
         lessonsProgress: [...prev.lessonsProgress.filter(item => item.lesson_id !== lesson.lesson_id), lesson],
@@ -136,7 +174,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const user = state.user && { ...state.user, ...local }
   const activeJlpt = local.current_jlpt
   return (
-    <SessionContext.Provider value={{ ...state, user, activeJlpt, applyChatQuota, refreshSrsStats, refreshSession, updatePreferences, recordStepProgress }}>
+    <SessionContext.Provider value={{ ...state, user, activeJlpt, recover, isSyncing,
+      pendingProgressCount, pendingReviewCount, applyChatQuota, refreshSrsStats, refreshSession, updatePreferences, recordStepProgress }}>
       {children}
     </SessionContext.Provider>
   )

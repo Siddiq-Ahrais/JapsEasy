@@ -1,3 +1,4 @@
+import { readChoice, readFurigana, readRate } from '../../lib/storage'
 import { memo, useCallback, useLayoutEffect, useRef, useState } from 'react'
 import { ArrowRight, ChevronLeft, ChevronRight, Play, Repeat1, Square } from 'lucide-react'
 import { useI18n } from '../../i18n/useI18n'
@@ -81,14 +82,14 @@ export function Step2Shadowing({ lesson, onComplete }: Props) {
   const [register, setRegister] = useState<RegisterMode>('teineigo')
   const [compare, setCompare] = useState(false)
   const [role, setRole] = useState<ShadowRole>('both')
-  const [rate, setRate] = useState(1)
+  const [rate, setRate] = useState(() => readRate())
   const [loop, setLoop] = useState(false)
   const [index, setIndex] = useState(0)
   const [playing, setPlaying] = useState(false)
   const [failed, setFailed] = useState(false)
   const [countdown, setCountdown] = useState<SpeakingWindow | null>(null)
-  const [furigana, setFurigana] = useState(lesson.jlpt_level !== 'N3')
-  const [romaji, setRomaji] = useState(false)
+  const [furigana, setFurigana] = useState(() => readFurigana(lesson.jlpt_level))
+  const [romaji, setRomaji] = useState(() => readChoice('romaji', ['off', 'on'], 'off') === 'on')
   const [token, setToken] = useState<TokenSegment>()
   const [saving, setSaving] = useState(false)
   const controller = useRef<ReturnType<typeof startShadowingSequence> | null>(null)
@@ -192,7 +193,7 @@ export function Step2Shadowing({ lesson, onComplete }: Props) {
             <p aria-live="polite" className="font-semibold tabular-nums">{t('turn')} {index + 1} / {lesson.turns.length} · {turn.speakerId} · {name(turn.speakerId)}</p>
             <select aria-label={t('speed')} value={rate} className="rounded-lg border border-hairline bg-surface px-2 py-1.5 tabular-nums"
               onChange={event => { stop(); setRate(Number(event.target.value)) }}>
-              {[0.75, 0.9, 1, 1.1].map(n => <option key={n} value={n}>{n === 1 ? '1.0' : n}x</option>)}
+              {[0.75, 0.85, 0.9, 0.95, 1, 1.1, 1.15].map(n => <option key={n} value={n}>{n === 1 ? '1.0' : n}x</option>)}
             </select>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-1 sm:gap-3">

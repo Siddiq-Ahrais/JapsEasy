@@ -27,6 +27,7 @@ function remember(token: string | null) {
 }
 
 async function request<T>(path: string, method = 'GET', body?: unknown): Promise<T> {
+  if (!navigator.onLine) throw new ApiFailure(0, 'Offline')
   const headers = new Headers({ Accept: 'application/json' })
   const byok = path === 'quota' || path === 'chat/turn' ? readByok() : null
   if (byok) {

@@ -1,4 +1,4 @@
 {
   "extends": ["./tsconfig.node.json", "./tsconfig.app.json"],
-  "include": ["src", "functions", "server", "worker-configuration.d.ts", "vite.config.ts"]
+  "include": ["src", "tests", "functions", "server", "worker-configuration.d.ts", "vite.config.ts"]
 }

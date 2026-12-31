@@ -1,3 +1,4 @@
+import { readChoice, readFurigana, readRate } from '../../lib/storage'
 import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play, RotateCcw, Square } from 'lucide-react'
 import { useI18n } from '../../i18n/useI18n'
@@ -21,11 +22,11 @@ export function Step1Listening({ lesson, onComplete }: Props) {
   const voice = useJapaneseVoice()
   useDictionary()
   const [pass, setPass] = useState<typeof passes[number]>('noText')
-  const [furigana, setFurigana] = useState(lesson.jlpt_level !== 'N3')
-  const [romaji, setRomaji] = useState(false)
+  const [furigana, setFurigana] = useState(() => readFurigana(lesson.jlpt_level))
+  const [romaji, setRomaji] = useState(() => readChoice('romaji', ['off', 'on'], 'off') === 'on')
   const [token, setToken] = useState<TokenSegment>()
   const [line, setLine] = useState(0)
-  const [rate, setRate] = useState(rates[lesson.jlpt_level])
+  const [rate, setRate] = useState(() => readRate(rates[lesson.jlpt_level]))
   const [state, setState] = useState<'idle' | 'playing' | 'paused' | 'failed'>('idle')
   const [saving, setSaving] = useState(false)
   const mounted = useRef(false)
