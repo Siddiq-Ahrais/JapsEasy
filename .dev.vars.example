@@ -1,0 +1,16 @@
+# .dev.vars (LOCAL DEVELOPMENT ONLY — MUST BE IN .gitignore! NEVER COMMIT!)
+# Optional: if all AI keys are left blank, JapsEasy automatically runs Tier-5 Guided Fallback (0 tokens).
+
+SESSION_PEPPER=dev-local-pepper-replace-with-32-byte-random-hex
+
+# Tier 1A — Cerebras Free (1M TPD)
+CEREBRAS_API_KEY=
+
+# Tier 1B — Google Gemini API Free Tier
+GEMINI_API_KEY=
+
+# Tier 2 — Groq Free Tier (qwen3.8-27b -> gpt-oss-120b -> gpt-oss-20b)
+GROQ_API_KEY=
+
+# Tier 4 — OpenRouter :free Spillover
+OPENROUTER_API_KEY=

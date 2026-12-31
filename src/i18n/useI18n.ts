@@ -1,3 +1,4 @@
+import { useSession } from '../state/useSession'
 import { createContext, createElement, useContext, useLayoutEffect, useState, type ReactNode } from 'react'
 import { readChoice, saveChoice } from '../lib/storage'
 import { messages, type Language, type MessageKey } from './messages'
@@ -8,7 +9,16 @@ const LanguageContext = createContext<{
 } | null>(null)
 
 export function I18nProvider({ children }: { children: ReactNode }) {
-  const [lang, setLang] = useState(() => readChoice<Language>('lang_ui', ['id', 'en'], 'id'))
+  const { user, updatePreferences } = useSession()
+  const [choice, setChoice] = useState<Language>()
+  const [local] = useState(() => readChoice<Language>('lang_ui', ['id', 'en'], 'id'))
+  const lang = choice ?? user?.lang_ui ?? local
+  function setLang(value: Language) {
+    setChoice(value)
+    void updatePreferences({ lang_ui: value }).then(() => {
+      setChoice(current => current === value ? undefined : current)
+    }, () => { /* Keep the local choice while offline. */ })
+  }
   useLayoutEffect(() => {
     document.documentElement.lang = lang
     saveChoice('lang_ui', lang)

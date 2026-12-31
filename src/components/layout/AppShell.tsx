@@ -1,8 +1,8 @@
-import { useEffect, useState } from 'react'
-import { Link, NavLink, Outlet, useLocation, useMatch, useNavigate } from 'react-router-dom'
+import { useEffect } from 'react'
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { BookOpen, BookText, ChevronDown, Ellipsis, Layers, Map, Monitor, Moon, ScrollText, Settings, Sun } from 'lucide-react'
 import { useI18n } from '../../i18n/useI18n'
-import { readChoice, saveChoice } from '../../lib/storage'
+import { useSession } from '../../state/useSession'
 import { useTheme, themes } from '../../state/useTheme'
 import { JlptSeal } from '../ui/JlptSeal'
 import { LanguageSwitch } from './LanguageSwitch'
@@ -31,10 +31,13 @@ function Brand() {
 function Tools() {
   const { t } = useI18n()
   const { theme, setTheme } = useTheme()
+  const { quota, isApiOffline, isLoading } = useSession()
+  const remaining = quota && !isApiOffline && !isLoading
+    ? `${quota.ai_turns_remaining}/${quota.ai_turns_limit}` : '—'
   const Icon = { system: Monitor, dark: Moon, light: Sun }[theme]
   return (
     <div className="flex items-center gap-2 lg:gap-4">
-      <span title={t('quota')} aria-label={t('quota')} className="rounded-full border border-hairline px-2 py-1 text-xs font-semibold text-secondary tabular-nums">AI —</span>
+      <span title={remaining === '—' ? t('quota') : undefined} className="rounded-full border border-hairline px-2 py-1 text-xs font-semibold text-secondary tabular-nums">AI {remaining}</span>
       <LanguageSwitch />
       <label className="relative grid size-9 place-items-center rounded-lg hover:bg-subtle focus-within:outline">
         <Icon size={19} />
@@ -52,12 +55,16 @@ export function AppShell() {
   const { t } = useI18n()
   const navigate = useNavigate()
   const { pathname } = useLocation()
-  const param = useMatch('/levels/:jlpt')?.params.jlpt
-  const selected = levels.find(level => level.toLowerCase() === param)
-  const [saved, setSaved] = useState(() => readChoice('jlpt', levels, 'N5'))
-  if (selected && selected !== saved) setSaved(selected)
-  const active = selected ?? saved
-  useEffect(() => { saveChoice('jlpt', active) }, [active])
+  const { activeJlpt: active, stats, updatePreferences } = useSession()
+  const due = stats?.srs_due_count ?? 0
+  const badge = due > 0 && <span className="rounded-full bg-indigo px-1.5 text-xs text-surface tabular-nums">{due}</span>
+
+  function switchLevel(level: string) {
+    if (level === 'N5' || level === 'N4' || level === 'N3') {
+      void updatePreferences({ current_jlpt: level }).catch(() => { /* Keep the local level. */ })
+    }
+    navigate('/levels/' + level.toLowerCase())
+  }
   useEffect(() => { window.scrollTo(0, 0) }, [pathname])
 
   const railLink = 'flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm font-semibold text-secondary hover:bg-subtle aria-[current=page]:bg-indigo-soft aria-[current=page]:text-indigo'
@@ -68,7 +75,7 @@ export function AppShell() {
         <div className="flex items-center justify-between px-2 py-6"><Brand /><JlptSeal level={active} /></div>
         <nav aria-label={t('nav')} className="flex flex-1 flex-col gap-1 py-4">
           {primary.map(([path, name, , Icon]) => (
-            <NavLink key={path} to={path} className={railLink}><Icon size={19} />{t(name)}</NavLink>
+            <NavLink key={path} to={path} className={railLink}><Icon size={19} />{t(name)}{name === 'srs' && badge}</NavLink>
           ))}
           <div className="mt-auto space-y-1 border-t border-hairline pt-4">
             {utility.map(([path, name, Icon]) => (
@@ -82,7 +89,7 @@ export function AppShell() {
           <div className="lg:hidden"><Brand /></div>
           <label className="relative hidden items-center gap-2 rounded-lg px-2 py-2 text-sm font-semibold hover:bg-subtle focus-within:outline lg:flex">
             JLPT {active}<ChevronDown size={16} />
-            <select aria-label={t('choose')} value={active} onChange={e => navigate('/levels/' + e.target.value.toLowerCase())}
+            <select aria-label={t('choose')} value={active} onChange={e => switchLevel(e.target.value)}
               className="absolute inset-0 w-full opacity-0">
               {levels.map(level => <option key={level} value={level}>{level}{(level === 'N2' || level === 'N1') && ' · ' + t('roadmap')}</option>)}
             </select>
@@ -97,7 +104,7 @@ export function AppShell() {
       </div>
       <nav aria-label={t('nav')} className="fixed inset-x-0 bottom-0 z-10 grid grid-cols-5 grid-rows-[64px] border-t border-hairline bg-surface pb-[env(safe-area-inset-bottom)] lg:hidden">
         {primary.map(([path, , name, Icon]) => (
-          <NavLink key={path} to={path} className={tab}><Icon size={21} />{name === 'srs' ? 'SRS' : t(name)}</NavLink>
+          <NavLink key={path} to={path} className={tab}><span className="relative"><Icon size={21} />{name === 'srs' && <span className="absolute -top-2 left-4">{badge}</span>}</span>{name === 'srs' ? 'SRS' : t(name)}</NavLink>
         ))}
         <NavLink to="/settings" className={tab}><Ellipsis size={21} />{t('more')}</NavLink>
       </nav>

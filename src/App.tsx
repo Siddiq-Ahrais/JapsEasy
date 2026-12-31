@@ -1,3 +1,5 @@
+import { SessionProvider } from './state/SessionContext'
+import { useSession } from './state/useSession'
 import { BrowserRouter, Link, Navigate, Route, Routes, useParams } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import { I18nProvider, useI18n } from './i18n/useI18n'
@@ -16,6 +18,7 @@ const tracks = [
 
 function StudyIndex({ map = false }: { map?: boolean }) {
   const { t } = useI18n()
+  const { updatePreferences } = useSession()
   return (
     <section className="mx-auto max-w-3xl">
       <header className="space-y-3 pb-8 pt-3 sm:pt-8">
@@ -32,6 +35,11 @@ function StudyIndex({ map = false }: { map?: boolean }) {
       <Card className="divide-y divide-hairline">
         {tracks.map(([level, name]) => (
           <Link key={level} to={'/levels/' + level.toLowerCase()}
+            onClick={() => {
+              if (level !== 'N2' && level !== 'N1') {
+                void updatePreferences({ current_jlpt: level }).catch(() => { /* Keep the local level. */ })
+              }
+            }}
             className="group flex items-center gap-4 px-4 py-4 first:rounded-t-[10px] last:rounded-b-[10px] hover:bg-indigo-soft sm:px-6 sm:py-5">
             <JlptSeal level={level} />
             <span className="flex flex-1 flex-wrap items-center justify-between gap-1">
@@ -73,24 +81,26 @@ function Placeholder({ page }: { page: Section }) {
 export function App() {
   return (
     <ThemeProvider>
-      <I18nProvider>
-        <BrowserRouter>
-          <Routes>
-            <Route element={<AppShell />}>
-              <Route index element={<StudyIndex />} />
-              <Route path="levels" element={<StudyIndex map />} />
-              <Route path="levels/:jlpt" element={<Placeholder page="levels" />} />
-              <Route path="placement" element={<Placeholder page="placement" />} />
-              <Route path="srs" element={<Placeholder page="srs" />} />
-              <Route path="dictionary" element={<Placeholder page="dictionary" />} />
-              <Route path="settings" element={<Placeholder page="settings" />} />
-              <Route path="credits" element={<CreditsPage />} />
-              <Route path="*" element={<NotFoundPage />} />
-            </Route>
-            <Route path="lessons/:lessonId" element={<LessonShell />} />
-          </Routes>
-        </BrowserRouter>
-      </I18nProvider>
+      <SessionProvider>
+        <I18nProvider>
+          <BrowserRouter>
+            <Routes>
+              <Route element={<AppShell />}>
+                <Route index element={<StudyIndex />} />
+                <Route path="levels" element={<StudyIndex map />} />
+                <Route path="levels/:jlpt" element={<Placeholder page="levels" />} />
+                <Route path="placement" element={<Placeholder page="placement" />} />
+                <Route path="srs" element={<Placeholder page="srs" />} />
+                <Route path="dictionary" element={<Placeholder page="dictionary" />} />
+                <Route path="settings" element={<Placeholder page="settings" />} />
+                <Route path="credits" element={<CreditsPage />} />
+                <Route path="*" element={<NotFoundPage />} />
+              </Route>
+              <Route path="lessons/:lessonId" element={<LessonShell />} />
+            </Routes>
+          </BrowserRouter>
+        </I18nProvider>
+      </SessionProvider>
     </ThemeProvider>
   )
 }
