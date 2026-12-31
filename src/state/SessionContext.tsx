@@ -230,13 +230,13 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     })
   }
 
-  const user = state.user && { ...state.user, ...local }
+  const user = state.user && state.user.username ? { ...state.user, ...local } : null
   const activeJlpt = local.current_jlpt
   return (
     <SessionContext.Provider value={{
       ...state,
       user,
-      isAuthenticated: Boolean(user),
+      isAuthenticated: Boolean(user?.username),
       activeJlpt,
       login,
       register,

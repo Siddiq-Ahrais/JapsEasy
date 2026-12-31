@@ -1,4 +1,4 @@
-const cacheName = 'japseasy-static-v1'
+const cacheName = 'japseasy-static-v2'
 const shell = [
   '/', '/index.html', '/manifest.webmanifest', '/mark.svg', '/data/dictionary.json',
   '/icons/icon-192.png', '/icons/icon-512.png', '/icons/icon-maskable-512.png',
@@ -6,8 +6,11 @@ const shell = [
 ]
 
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(cacheName).then(cache =>
-    cache.addAll(shell.map(path => new Request(path, { cache: 'reload', credentials: 'omit' })))))
+  event.waitUntil(
+    caches.open(cacheName)
+      .then(cache => cache.addAll(shell.map(path => new Request(path, { cache: 'reload', credentials: 'omit' }))))
+      .then(() => self.skipWaiting()),
+  )
 })
 
 // Let an update wait until existing tabs close so lessons in progress are uninterrupted.

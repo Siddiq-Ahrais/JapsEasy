@@ -81,7 +81,11 @@ export async function lookupSession(c: ApiContext) {
     const db = c.env.DB
     const now = Date.now()
     const row = await db.prepare(`SELECT ${fields}, s.expires_at FROM sessions s
-      JOIN users u ON u.id = s.user_id WHERE s.token_hash = ? AND s.expires_at > ?`)
+      JOIN users u ON u.id = s.user_id
+      WHERE s.token_hash = ?
+        AND s.expires_at > ?
+        AND u.username_lower IS NOT NULL
+        AND u.password_hash IS NOT NULL`)
       .bind(hash, now).first<ProfileRow & { expires_at: number }>()
     if (!row) continue
     if (row.expires_at - now < REFRESH_WINDOW_MS) {
@@ -109,7 +113,10 @@ export async function revokeSession(c: ApiContext) {
 
 export const authenticated: MiddlewareHandler<AppEnv> = async (c, next) => {
   const session = await lookupSession(c)
-  if (!session) return unauthorized(c)
+  if (!session) {
+    if (getCookie(c, COOKIE_NAME)) clearSessionCookie(c)
+    return unauthorized(c)
+  }
   c.set('user', session.user)
   await next()
 }
@@ -117,6 +124,9 @@ export const authenticated: MiddlewareHandler<AppEnv> = async (c, next) => {
 // Strict no-guest mode: checks an existing authenticated session only.
 export async function bootstrap(c: ApiContext) {
   const session = await lookupSession(c)
-  if (!session) return unauthorized(c)
+  if (!session) {
+    if (getCookie(c, COOKIE_NAME)) clearSessionCookie(c)
+    return unauthorized(c)
+  }
   return success(c, { ...session, restored: true, fallback_token: null })
 }
