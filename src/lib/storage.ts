@@ -1,4 +1,4 @@
-type Preference = 'theme' | 'lang_ui' | 'jlpt'
+type Preference = 'theme' | 'lang_ui' | 'jlpt' | 'onboarding' | 'roadmap_N2' | 'roadmap_N1'
 
 export function readChoice<T extends string>(key: Preference, choices: readonly T[], fallback: T): T {
   try {
