@@ -4,7 +4,8 @@ import { ArrowRight } from 'lucide-react'
 import { I18nProvider, useI18n } from './i18n/useI18n'
 import { ThemeProvider } from './state/ThemeContext'
 import { AppShell } from './components/layout/AppShell'
-import { LessonShell } from './components/layout/LessonShell'
+import { LessonWorkspacePage } from './pages/LessonWorkspacePage'
+import { DictionaryPage } from './pages/DictionaryPage'
 import { HomePage } from './pages/HomePage'
 import { PlacementPage } from './pages/PlacementPage'
 import { LevelsPage } from './pages/LevelsPage'
@@ -12,9 +13,9 @@ import { LevelDetailPage } from './pages/LevelDetailPage'
 import { CreditsPage } from './pages/CreditsPage'
 import { NotFoundPage } from './pages/NotFoundPage'
 
-function Placeholder({ page }: { page: 'srs' | 'dictionary' | 'settings' }) {
+function Placeholder({ page }: { page: 'srs' | 'settings' }) {
   const { t } = useI18n()
-  const reference = page === 'dictionary' || page === 'settings'
+  const reference = page === 'settings'
   return (
     <section className="max-w-xl space-y-5 py-10">
       <h1 className="page-title flex items-center gap-3">
@@ -43,12 +44,12 @@ export function App() {
                 <Route path="levels/:jlpt" element={<LevelDetailPage />} />
                 <Route path="placement" element={<PlacementPage />} />
                 <Route path="srs" element={<Placeholder page="srs" />} />
-                <Route path="dictionary" element={<Placeholder page="dictionary" />} />
+                <Route path="dictionary" element={<DictionaryPage />} />
                 <Route path="settings" element={<Placeholder page="settings" />} />
                 <Route path="credits" element={<CreditsPage />} />
                 <Route path="*" element={<NotFoundPage />} />
               </Route>
-              <Route path="lessons/:lessonId" element={<LessonShell />} />
+              <Route path="lessons/:lessonId" element={<LessonWorkspacePage />} />
             </Routes>
           </BrowserRouter>
         </I18nProvider>

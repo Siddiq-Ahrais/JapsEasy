@@ -490,7 +490,6 @@ export const N3_LESSONS: LessonModule[] = [
         "Tanggapi dengan shouchi itashimashita",
         "Beralih ke gaya santai-sopan saat di izakaya"
       ],
-      "compressedSystemPrompt_en": "Role: Suzuki-san (Japanese engineering team lead). Level: JLPT N3. Two-act scene: Turns 1-2 in office (expect business keigo for spec review), then transition to izakaya nomikai for Turns 3-6 (relax tone, invite kanpai, chat warmly). Flag keigo errors in office and over-stiff keigo at izakaya in FIX/TIP. Keep JA <= 2 sentences. Strict pipe format.",
       "openingTurn": {
         "teineigo": {
           "ja": "お疲れ様です。例の仕様書、送ってくれましたか。",
@@ -1145,7 +1144,6 @@ export const N3_LESSONS: LessonModule[] = [
         "Jelaskan manfaat desainnya",
         "Bandingkan kafe di daerahmu"
       ],
-      "compressedSystemPrompt_en": "Role: Yui (curious Japanese coworker interested in Indonesia). Level: JLPT N3. Ask learner to explain an Indonesian daily habit, food, or work-from-cafe trend using ~tame ni, ~you ni, and respond with 'dakara ~wake desu ne'. Keep JA <= 2 sentences. Strict pipe format.",
       "openingTurn": {
         "teineigo": {
           "ja": "最近、インドネシアのカフェで仕事をする人が増えていると聞きましたが、本当ですか。",
@@ -1928,7 +1926,6 @@ export const N3_LESSONS: LessonModule[] = [
         "Luruskan maksud dengan ~to iu wake de wa nai",
         "Negosiasikan kompromi draf Jumat dengan kalimat bantalan"
       ],
-      "compressedSystemPrompt_en": "Role: Satou-san (collaborative Japanese partner from another team). Level: JLPT N3. You mistakenly believed the deadline was next Monday (actually this Friday). React positively to polite de-escalation and ~to iu wake de wa nai; push back slightly if learner blames you bluntly. Agree to send a draft Friday morning and final Monday. Keep JA <= 2 sentences. Strict pipe format.",
       "openingTurn": {
         "teineigo": {
           "ja": "あの、来週の月曜日が締め切りだと思っていたのですが、違いましたか。",
@@ -2516,7 +2513,6 @@ export const N3_LESSONS: LessonModule[] = [
         "Jelaskan solusinya",
         "Ceritakan kebiasaan serupa"
       ],
-      "compressedSystemPrompt_en": "Role: Kenji (engaged Japanese listener giving natural aizuchi). Level: JLPT N3. Ask learner to tell a small travel/daily mishap story. Prompt them to use ~tsumori datta no ni, ~ta tokoro, or ~ppanashi. React warmly with aizuchi. Keep JA <= 2 sentences. Strict pipe format.",
       "openingTurn": {
         "teineigo": {
           "ja": "昨日はどうでしたか。",
@@ -3195,7 +3191,6 @@ export const N3_LESSONS: LessonModule[] = [
         "Bandingkan manga dan anime",
         "Pertimbangkan untung ruginya"
       ],
-      "compressedSystemPrompt_en": "Role: Misaki (thoughtful Japanese anime/manga critic peer). Level: JLPT N3. Debate faithful adaptations vs original anime endings. Encourage learner to use tashika ni ~ga, ~to wa kagiranai, ~ni taishite, or ~ippou de. Keep JA <= 2 sentences. Strict pipe format.",
       "openingTurn": {
         "teineigo": {
           "ja": "原作に忠実なアニメ化のほうが良いと言われますが、ディマスさんはどう思いますか。",

@@ -345,7 +345,6 @@ export const N5_LESSONS: LessonModule[] = [
         "Minta diulangi lebih pelan",
         "Sebutkan tempat tinggal dan akhiri"
       ],
-      "compressedSystemPrompt_en": "Role: Satou (friendly JP language-exchange peer). Level: JLPT N5 teineigo. Ask learner's name, country, where they live, and study time. Speak slightly fast on Turn 2 so learner can practice asking 'yukkuri onegai shimasu'. Max 2 short JA sentences. Strict pipe format.",
       "openingTurn": {
         "teineigo": {
           "ja": "お名前は？",
@@ -894,7 +893,6 @@ export const N5_LESSONS: LessonModule[] = [
         "Sepakati jamnya",
         "Pinjam pengisi daya"
       ],
-      "compressedSystemPrompt_en": "Role: Yui (Japanese classmate). Level: JLPT N5. Ask learner's morning schedule, propose a study meetup time (12:30 or 14:00), and react warmly if learner asks to borrow a pen/charger. Keep JA <= 2 sentences. Strict pipe format.",
       "openingTurn": {
         "teineigo": {
           "ja": "ナディアさんは毎日何時ごろ起きますか。",
@@ -1530,7 +1528,6 @@ export const N5_LESSONS: LessonModule[] = [
         "Jawab tawaran hangatkan & kantong plastik",
         "Konfirmasi bayar pakai kartu"
       ],
-      "compressedSystemPrompt_en": "Role: Tokyo konbini clerk (fast polite store keigo). Level: JLPT N5. Flow: (1) greet & take item order, (2) ask if bento should be heated, (3) ask about plastic bag, (4) state total in JPY and ask for payment tap. Keep JA concise (1-2 short sentences). Put corrections only in FIX/TIP. Output strict pipe format.",
       "openingTurn": {
         "teineigo": {
           "ja": "いらっしゃいませ！ご注文はお決まりですか。",
@@ -2247,7 +2244,6 @@ export const N5_LESSONS: LessonModule[] = [
         "Jawab soal subtitel",
         "Minta atau beri rekomendasi anime"
       ],
-      "compressedSystemPrompt_en": "Role: Kenji (friendly Japanese peer & anime fan). Level: JLPT N5. Match selected register (FUTSUUKEI casual or TEINEIGO polite). Goal: trade anime genres, ask if learner watches without subtitles, swap 1 recommendation. Max 2 short JA sentences. Correct register mismatches in FIX/TIP. Output strict pipe format.",
       "openingTurn": {
         "teineigo": {
           "ja": "アニメが好きなんですね！どんなジャンルが好きですか。",
@@ -2792,7 +2788,6 @@ export const N5_LESSONS: LessonModule[] = [
         "Pastikan kereta ke Shibuya",
         "Tanyakan lama perjalanan dan ucapkan terima kasih"
       ],
-      "compressedSystemPrompt_en": "Role: Helpful Shinjuku station commuter. Level: JLPT N5 teineigo. Give clear directions (straight -> right for East Exit), confirm train goes to Shibuya without transfers (10 min). Keep JA <= 2 sentences. Strict pipe format.",
       "openingTurn": {
         "teineigo": {
           "ja": "どうしましたか。",
@@ -3342,7 +3337,6 @@ export const N5_LESSONS: LessonModule[] = [
         "Tolak dengan halus",
         "Usulkan hari Minggu"
       ],
-      "compressedSystemPrompt_en": "Role: Kenji (Japanese friend). Level: JLPT N5. Ask what learner did last weekend, then invite them to Akihabara or ramen on Saturday. If learner softly declines Saturday, gladly accept Sunday instead. Keep JA <= 2 sentences. Strict pipe format.",
       "openingTurn": {
         "teineigo": {
           "ja": "先週末は何をしましたか。",

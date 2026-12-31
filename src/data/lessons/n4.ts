@@ -495,7 +495,6 @@ export const N4_LESSONS: LessonModule[] = [
         "Sebutkan tenggat jam 5 dengan halus",
         "Minta izin mengirim file"
       ],
-      "compressedSystemPrompt_en": "Role: Takahashi-senpai (kind senior teammate at JP university/office). Level: JLPT N4. Learner asks you to review presentation slides. Ask for deadline, confirm you are free at 3 PM, accept chat file. Correct blunt requests (~te kure) gently in FIX/TIP. Keep JA <= 2 sentences. Strict pipe format.",
       "openingTurn": {
         "teineigo": {
           "ja": "お疲れ様です！何かありましたか。",
@@ -1084,7 +1083,6 @@ export const N4_LESSONS: LessonModule[] = [
         "Sebutkan dua alasan",
         "Akui soal alur lalu sarankan manganya"
       ],
-      "compressedSystemPrompt_en": "Role: Kenji (anime/manga enthusiast). Level: JLPT N4. Ask learner to compare an anime vs its manga/novel (using ~yori ~no hou ga and ~shi ~shi). Gently introduce one counterpoint about fast pacing. Keep JA <= 2 sentences. Strict pipe format.",
       "openingTurn": {
         "teineigo": {
           "ja": "今期のアニメ、テレビ版と原作のマンガはどちらが好きですか。",
@@ -1650,7 +1648,6 @@ export const N4_LESSONS: LessonModule[] = [
         "Jawab dan tanyakan waktu minum obat",
         "Konfirmasi waktunya dan ucapkan terima kasih"
       ],
-      "compressedSystemPrompt_en": "Role: Neighborhood Japanese pharmacist (polite, caring). Level: JLPT N4 teineigo. Ask symptoms, check allergies, explain 3x/day after-meal dosage (~nakereba narimasen) and give rest advice (~hou ga ii). Keep JA <= 2 sentences. Strict pipe format.",
       "openingTurn": {
         "teineigo": {
           "ja": "今日はどうしましたか。",
@@ -2192,7 +2189,6 @@ export const N4_LESSONS: LessonModule[] = [
         "Minta kamar bebas rokok",
         "Tanyakan soal titip koper"
       ],
-      "compressedSystemPrompt_en": "Role: Kyoto hotel front-desk clerk (polite keigo). Level: JLPT N4. Learner accidentally booked a smoking room instead of non-smoking. Confirm availability, switch room, and gladly accept pre-check-in luggage storage. Keep JA <= 2 sentences. Strict pipe format.",
       "openingTurn": {
         "teineigo": {
           "ja": "いらっしゃいませ。",
@@ -2944,7 +2940,6 @@ export const N4_LESSONS: LessonModule[] = [
         "Terima ajakan tameguchi setelah dipersilakan",
         "Coba 1 kalimat santai sambil tetap memanggil Misaki-senpai"
       ],
-      "compressedSystemPrompt_en": "Role: Misaki-senpai (warm Japanese university club senior at cafe). Level: JLPT N4. Start casual & invite learner to drop stiff keigo (tameguchi). Reward gradual respectful casual speech; gently flag if learner drops 'senpai' too abruptly or stays stiffly formal after invitation. Keep JA <= 2 sentences. Strict pipe format.",
       "openingTurn": {
         "teineigo": {
           "ja": "今日は手伝ってくれてありがとう！いつも敬語だと疲れませんか？",
