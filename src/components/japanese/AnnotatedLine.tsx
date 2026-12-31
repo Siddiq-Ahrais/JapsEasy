@@ -11,12 +11,13 @@ type Props = {
   furigana: boolean
   romaji: boolean
   translations: boolean
+  showTip?: boolean
   canPlay: boolean
   onReplay: () => void
   onLookup: (token: TokenSegment) => void
 }
 
-export function AnnotatedLine({ turn, speaker, register, active, furigana, romaji, translations, canPlay, onReplay, onLookup }: Props) {
+export function AnnotatedLine({ turn, speaker, register, active, furigana, romaji, translations, showTip = true, canPlay, onReplay, onLookup }: Props) {
   const { t, lang } = useI18n()
   const variant = turn.dualRegister[register]
   return (
@@ -35,7 +36,7 @@ export function AnnotatedLine({ turn, speaker, register, active, furigana, romaj
         <p lang="en"><b className="mr-2 text-secondary">EN</b>{turn.en}</p>
         <p lang="id"><b className="mr-2 text-secondary">ID</b>{turn.id}</p>
       </div>}
-      {turn.pronunciationTip && <aside className="border-l-2 border-ochre pl-3 text-sm leading-6 text-secondary">{turn.pronunciationTip[lang]}</aside>}
+      {showTip && turn.pronunciationTip && <aside className="border-l-2 border-ochre pl-3 text-sm leading-6 text-secondary">{turn.pronunciationTip[lang]}</aside>}
     </article>
   )
 }
