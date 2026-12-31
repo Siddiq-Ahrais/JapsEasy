@@ -109,6 +109,91 @@ export const MeResponseSchema = z.object({
   }),
 });
 
+export const SrsItemSchema = z.object({
+  id: z.string().uuid(),
+  lesson_id: LessonIdSchema,
+  jlpt_level: JlptLevelSchema,
+  surface_ja: z.string(),
+  reading: z.string(),
+  romaji: z.string(),
+  gloss_en: z.string(),
+  gloss_id: z.string(),
+  register_note: z.string(),
+  due_at: z.number().int(),
+  interval_d: z.number().int().nonnegative(),
+  ease: z.number(),
+  reps: z.number().int().nonnegative(),
+  lapses: z.number().int().nonnegative(),
+  created_at: z.number().int(),
+  updated_at: z.number().int(),
+});
+
+export const GetSrsDueResponseSchema = z.object({
+  due_items: z.array(SrsItemSchema),
+  due_count: z.number().int().nonnegative(),
+  total_count: z.number().int().nonnegative(),
+  next_due_at: z.number().int().nullable(),
+});
+
+export const SrsItemCreateInputSchema = z.strictObject({
+  surface_ja: z.string().trim().min(1).max(120),
+  reading: z.string().trim().max(160).default(""),
+  romaji: z.string().trim().max(200).default(""),
+  gloss_en: z.string().trim().min(1).max(200),
+  gloss_id: z.string().trim().min(1).max(200),
+  register_note: z.string().trim().max(240).default(""),
+});
+
+export const SaveSrsItemsRequestSchema = z.strictObject({
+  lesson_id: LessonIdSchema.regex(/^(dictionary|n5-0[1-6]|n[34]-0[1-5])$/),
+  jlpt_level: ActiveMvpJlptSchema,
+  items: z.array(SrsItemCreateInputSchema).min(1).max(3), // PRD strict max 3 cards
+}).refine(v => v.lesson_id === "dictionary" || v.lesson_id.startsWith(v.jlpt_level.toLowerCase() + "-"));
+
+export const SaveSrsItemsResponseSchema = z.object({
+  saved_count: z.number().int().min(1).max(3),
+  items: z.array(SrsItemSchema),
+});
+
+export const SrsReviewEntrySchema = z.strictObject({
+  item_id: z.string().uuid(),
+  rating: z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4)]), // 1=Again, 2=Hard, 3=Good, 4=Easy
+});
+
+export const SubmitSrsReviewRequestSchema = z.strictObject({
+  reviews: z.array(SrsReviewEntrySchema).min(1).max(25),
+});
+
+export const SubmitSrsReviewResponseSchema = z.object({
+  updated_count: z.number().int().nonnegative(),
+  results: z.array(
+    z.object({
+      item_id: z.string().uuid(),
+      due_at: z.number().int(),
+      interval_d: z.number().int().nonnegative(),
+      ease: z.number(),
+      reps: z.number().int().nonnegative(),
+      lapses: z.number().int().nonnegative(),
+    }),
+  ),
+  remaining_due_count: z.number().int().nonnegative(),
+});
+
+function srsQuery(initial: number, max: number) {
+  return z.object({
+    jlpt: ActiveMvpJlptSchema.optional(),
+    limit: z.coerce.number().int().transform(n => Math.max(1, Math.min(max, n))).default(initial),
+  });
+}
+
+export const GetSrsDueRequestSchema = srsQuery(20, 50);
+export const GetSrsItemsRequestSchema = srsQuery(200, 200);
+export const GetSrsItemsResponseSchema = GetSrsDueResponseSchema.pick({
+  total_count: true, due_count: true,
+}).extend({ items: z.array(SrsItemSchema) });
+export const DeleteSrsItemRequestSchema = z.object({ id: z.uuid() });
+export const DeleteSrsItemResponseSchema = DeleteSrsItemRequestSchema.extend({ deleted: z.literal(true) });
+
 export const UpdatePreferencesRequestSchema = z
   .strictObject({
     lang_ui: LangUiSchema.optional(),

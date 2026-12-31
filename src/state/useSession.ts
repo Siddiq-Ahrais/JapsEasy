@@ -19,6 +19,7 @@ export interface Session extends SessionState {
   updatePreferences: (input: UpdatePreferencesRequest) => Promise<void>
   recordStepProgress: (input: UpsertProgressRequest) => Promise<void>
   applyChatQuota: (quota: ChatTurnResponse['quota']) => void
+  refreshSrsStats: () => Promise<void>
   refreshSession: () => Promise<void>
 }
 

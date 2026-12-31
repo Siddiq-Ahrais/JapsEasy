@@ -508,3 +508,8 @@ export const catalog = {
 } satisfies Record<string, LessonSummary>
 
 export const lessonSummaries: LessonSummary[] = Object.values(catalog)
+
+export function getNextLessonId(id: string): string | null {
+  const index = lessonSummaries.findIndex(lesson => lesson.id === id)
+  return index < 0 ? null : lessonSummaries[index + 1]?.id ?? null
+}

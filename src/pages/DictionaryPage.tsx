@@ -55,7 +55,7 @@ export function DictionaryPage() {
             ))}
           </Card>
           <Card className="hidden min-w-0 p-5 lg:block">
-            <DictionaryDetail key={detail.id} word={detail} entry={detail} />
+            <DictionaryDetail contextLessonId="dictionary" key={detail.id} word={detail} entry={detail} />
           </Card>
           {open && <DictionaryDrawer token={{ ...detail, dictId: detail.id }} onClose={() => setOpen(false)} />}
         </div>}
