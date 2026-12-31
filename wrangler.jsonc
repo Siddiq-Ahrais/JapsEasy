@@ -28,11 +28,13 @@
     {
       "binding": "DB",
       "database_name": "japseasy-db",
-      "database_id": "REPLACE_WITH_D1_DATABASE_ID_FROM_WRANGLER_D1_CREATE",
+      "database_id": "daa3b16d-d664-47ef-86e0-995d2aa1392f",
       "migrations_dir": "migrations"
     }
-  ]
+  ],
 
-  // Optional Tier 3 binding. Enabling it requires remote access even in local development.
-  // , "ai": { "binding": "AI" }
+  // Cloudflare Workers AI binding (Tier 3 free edge fallback: 10K Neurons/day on Workers Free)
+  "ai": {
+    "binding": "AI"
+  }
 }
