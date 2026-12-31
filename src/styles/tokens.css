@@ -1,0 +1,57 @@
+:root {
+  color-scheme: light;
+  --font-jp: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif;
+  --font-ui: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --bg-canvas: #FAF8F5;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F2EDE6;
+  --border-hairline: #E4DDD3;
+  --ink-primary: #1A1D24;
+  --ink-secondary: #525866;
+  --ink-muted: #7A808E;
+  --accent-indigo: #243B6B;
+  --accent-indigo-hover: #1B2D52;
+  --accent-indigo-soft: #EBF0F8;
+  --accent-vermilion: #C83E2B;
+  --accent-vermilion-soft: #FCEEEB;
+  --semantic-sage: #2A6B4B;
+  --semantic-ochre: #A86812;
+  --semantic-ochre-soft: #FBF3E4;
+}
+
+:root.dark {
+  color-scheme: dark;
+  --bg-canvas: #111318;
+  --bg-surface: #181B22;
+  --bg-subtle: #21252F;
+  --border-hairline: #2C323F;
+  --ink-primary: #F2EFE9;
+  --ink-secondary: #A2A8B5;
+  --ink-muted: #767D8C;
+  --accent-indigo: #7DA2EA;
+  --accent-indigo-hover: #99B6F0;
+  --accent-indigo-soft: #1D273B;
+  --accent-vermilion: #E86654;
+  --accent-vermilion-soft: #331B1A;
+  --semantic-sage: #54B987;
+  --semantic-ochre: #E2A23B;
+  --semantic-ochre-soft: #2F2516;
+}
+
+.jp-text, ruby {
+  font-family: var(--font-jp);
+  line-height: 2.05;
+  ruby-position: over;
+}
+
+@media (width < 1024px) {
+  .jp-text, ruby { line-height: 1.95; }
+}
+
+rt {
+  font-size: 0.56em;
+  color: var(--ink-secondary);
+  font-weight: 500;
+  user-select: none;
+}
