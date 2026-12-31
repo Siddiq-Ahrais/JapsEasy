@@ -1,7 +1,7 @@
 import { useByokProvider } from '../../lib/byok'
 import { useEffect } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
-import { BookOpen, BookText, ChevronDown, Ellipsis, Layers, Map, Monitor, Moon, ScrollText, Settings, Sun } from 'lucide-react'
+import { BookOpen, BookText, ChevronDown, Ellipsis, Layers, LogOut, Map, Monitor, Moon, ScrollText, Settings, Sun } from 'lucide-react'
 import { useI18n } from '../../i18n/useI18n'
 import { useSession } from '../../state/useSession'
 import { saveChoice } from '../../lib/storage'
@@ -58,9 +58,14 @@ export function AppShell() {
   const { t } = useI18n()
   const navigate = useNavigate()
   const { pathname, hash } = useLocation()
-  const { activeJlpt: active, stats, updatePreferences } = useSession()
+  const { activeJlpt: active, user, stats, updatePreferences, logout } = useSession()
   const due = stats?.srs_due_count ?? 0
   const badge = due > 0 && <span className="rounded-full bg-indigo px-1.5 text-xs text-surface tabular-nums">{due}</span>
+
+  async function handleLogout() {
+    await logout()
+    navigate('/login', { replace: true })
+  }
 
   function switchLevel(level: string) {
     if (level === 'N5' || level === 'N4' || level === 'N3') {
@@ -85,9 +90,17 @@ export function AppShell() {
             <NavLink key={path} to={path} className={railLink}><Icon size={19} />{t(name)}{name === 'srs' && badge}</NavLink>
           ))}
           <div className="mt-auto space-y-1 border-t border-hairline pt-4">
+            {user && (
+              <p className="truncate px-3 pb-1 text-xs font-semibold text-secondary">
+                @{user.username ?? user.handle}
+              </p>
+            )}
             {utility.map(([path, name, Icon]) => (
               <NavLink key={path} to={path} className={railLink}><Icon size={18} />{t(name)}</NavLink>
             ))}
+            <button type="button" onClick={() => void handleLogout()} className={railLink + ' w-full text-left'}>
+              <LogOut size={18} />{t('logout')}
+            </button>
           </div>
         </nav>
       </aside>

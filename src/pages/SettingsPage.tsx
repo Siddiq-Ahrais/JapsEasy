@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
-import { Link } from 'react-router-dom'
-import { ArrowRight, Download, Volume2 } from 'lucide-react'
+import { Link, useNavigate } from 'react-router-dom'
+import { ArrowRight, Download, LogOut, Volume2 } from 'lucide-react'
 import { ByokForm } from '../components/byok/ByokModal'
 import { Button } from '../components/ui/Button'
 import { Card } from '../components/ui/Card'
@@ -93,70 +93,63 @@ function AudioSettings() {
   </Panel>
 }
 
-function recoveryCode() {
-  const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
-  const bytes = crypto.getRandomValues(new Uint8Array(16))
-  return 'JE' + Array.from(bytes, (byte, index) => (index % 4 ? '' : '-') + alphabet[byte % 32]).join('')
-}
-
 function Account() {
   const { t } = useI18n()
-  const { user, updatePreferences, recover, isSyncing } = useSession()
+  const navigate = useNavigate()
+  const { user, updatePreferences, logout, isSyncing } = useSession()
   const [draft, setDraft] = useState<string>()
-  const [secret, setSecret] = useState('')
-  const [visible, setVisible] = useState(false)
   const [busy, setBusy] = useState(false)
   const [notice, setNotice] = useState<MessageKey>()
   const handle = (draft ?? user?.handle ?? '').trim()
   const disabled = busy || isSyncing || handle.length < 2
-  async function submit(action: 'save' | 'upgrade' | 'restore') {
+
+  async function saveHandle() {
     setBusy(true)
     setNotice(undefined)
     try {
-      if (action === 'save') {
-        await updatePreferences({ handle })
-        setNotice('savedHandle')
-      } else {
-        await recover(action, handle, secret)
-        setSecret('')
-        setVisible(false)
-        setNotice(action === 'restore' ? 'recovered' : 'upgraded')
-      }
+      await updatePreferences({ handle })
+      setNotice('savedHandle')
       setDraft(undefined)
     } catch (error) {
       const status = error instanceof ApiFailure ? error.status : 0
-      setNotice(status === 409 ? 'handleConflict' : status === 401 ? 'badRecovery' :
-        status === 503 && action !== 'save' ? 'recoveryMissing' : status === 400 ? 'badRecovery' : 'saveError')
+      setNotice(status === 409 ? 'handleConflict' : 'saveError')
     } finally {
       setBusy(false)
     }
   }
+
+  async function handleLogout() {
+    setBusy(true)
+    await logout()
+    navigate('/login', { replace: true })
+  }
+
   return <Panel title={t('profile')}>
-    <form className="space-y-3" onSubmit={e => { e.preventDefault(); if (!disabled) void submit('save') }}>
+    {user && (
+      <div className="rounded-lg border border-hairline bg-subtle px-3 py-2.5 text-sm">
+        <p className="text-xs text-secondary">{t('loggedInAs')}</p>
+        <p className="font-semibold text-ink">@{user.username ?? user.handle}</p>
+      </div>
+    )}
+    <p className="text-xs leading-5 text-secondary">{t('accountSyncNote')}</p>
+    <form className="space-y-3" onSubmit={e => { e.preventDefault(); if (!disabled) void saveHandle() }}>
       <label className="block font-semibold">{t('handle')}
-        <input name="handle" autoComplete="username" className={field} required minLength={2} maxLength={32}
+        <input name="handle" autoComplete="nickname" className={field} required minLength={2} maxLength={32}
           value={draft ?? user?.handle ?? ''} onChange={e => { setDraft(e.target.value); setNotice(undefined) }} />
       </label>
       <Button type="submit" disabled={disabled || !user || user.handle === handle}>{t('saveHandle')}</Button>
     </form>
-    <h3 className="border-t border-hairline pt-4 font-bold">{t('recovery')}</h3>
-    <p className="text-secondary">{t('recoveryHelp')}</p>
-    <label className="block font-semibold">{t('passphrase')}
-      <input name="recovery" className={field} autoComplete="off" spellCheck={false} type={visible ? 'text' : 'password'}
-        minLength={12} maxLength={128} value={secret} onChange={e => setSecret(e.target.value)} />
-    </label>
-    <div className={row}>
-      <button className="text-link" onClick={() => { setVisible(true); setSecret(recoveryCode()) }}>{t('generate')}</button>
-      <button className="text-link" aria-pressed={visible} onClick={() => setVisible(!visible)}>{t(visible ? 'hide' : 'show')}</button>
-    </div>
-    <div className={row}>
-      <Button disabled={disabled || !user || secret.length < 12} onClick={() => void submit('upgrade')}>
-        {t(user?.has_recovery_upgrade ? 'renew' : 'upgrade')}
-      </Button>
-      <button className="text-link disabled:opacity-50" disabled={disabled || secret.length < 12}
-        onClick={() => void submit('restore')}>{t('restore')}</button>
-    </div>
     {notice && <p role="status" className="font-medium">{t(notice)}</p>}
+    <div className="border-t border-hairline pt-4">
+      <button
+        type="button"
+        disabled={busy}
+        onClick={() => void handleLogout()}
+        className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-hairline bg-canvas px-4 py-2 text-sm font-semibold text-vermilion hover:bg-vermilion-soft disabled:opacity-50"
+      >
+        <LogOut size={16} />{t('logout')}
+      </button>
+    </div>
   </Panel>
 }
 

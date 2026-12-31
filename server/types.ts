@@ -2,6 +2,7 @@
 // All AI provider keys are optional: with zero keys configured, Tier-5 Guided Fallback runs cleanly.
 export interface SecretBindings {
   SESSION_PEPPER?: string;
+  TURNSTILE_SECRET?: string;
   CEREBRAS_API_KEY?: string;
   GEMINI_API_KEY?: string;
   GROQ_API_KEY?: string;
@@ -13,6 +14,7 @@ export type AppBindings = Env & SecretBindings & { AI?: Ai };
 
 export interface AuthUser {
   id: string;
+  username: string | null;
   handle: string;
   email_optional: string | null;
   lang_ui: "id" | "en";
