@@ -1,7 +1,8 @@
+import { subscribeByok } from '../lib/byok'
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { api, ApiFailure } from '../lib/api'
 import { readChoice, saveChoice } from '../lib/storage'
-import type { UserProfile, UpdatePreferencesRequest, UpsertProgressRequest } from '../types/api'
+import type { ChatTurnResponse, UserProfile, UpdatePreferencesRequest, UpsertProgressRequest } from '../types/api'
 import { SessionContext, type SessionState } from './useSession'
 
 const initial: SessionState = {
@@ -69,6 +70,18 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     }
   }, [refreshSession])
 
+  useEffect(() => subscribeByok(() => {
+    if (!navigator.onLine) return
+    void run(async () => {
+      const quota = await api.quota()
+      setState(prev => ({ ...prev, quota }))
+    }).catch(() => { /* The local provider indicator remains available. */ })
+  }), [run])
+
+  function applyChatQuota(quota: ChatTurnResponse['quota']) {
+    setState(prev => ({ ...prev, quota: prev.quota && { ...prev.quota, ...quota } }))
+  }
+
   function updatePreferences(input: UpdatePreferencesRequest) {
     const changes: Partial<LocalPreferences> = {}
     if (input.current_jlpt) {
@@ -108,7 +121,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const user = state.user && { ...state.user, ...local }
   const activeJlpt = local.current_jlpt
   return (
-    <SessionContext.Provider value={{ ...state, user, activeJlpt, refreshSession, updatePreferences, recordStepProgress }}>
+    <SessionContext.Provider value={{ ...state, user, activeJlpt, applyChatQuota, refreshSession, updatePreferences, recordStepProgress }}>
       {children}
     </SessionContext.Provider>
   )
