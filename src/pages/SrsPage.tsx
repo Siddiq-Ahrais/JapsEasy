@@ -5,7 +5,7 @@ import { useI18n } from '../i18n/useI18n'
 import { useSession } from '../state/useSession'
 import { api } from '../lib/api'
 import { intervalPreview } from '../lib/sm2'
-import { reviewBuffer } from '../lib/reviewBuffer'
+import { cacheDue, cachedDue, discardDue, reviewBuffer } from '../lib/reviewBuffer'
 import { speakJapanese, stopSpeaking, useJapaneseVoice } from '../lib/tts'
 import type { GetSrsDueResponse, SrsItem, SrsReviewEntry } from '../types/api'
 import { lessonPath } from '../data/tracks'
@@ -127,11 +127,16 @@ function Queue({ userId }: { userId: string }) {
     }
     void fetchPage().then(rows => {
       if (live.current) {
+        cacheDue(buffer.userId, rows)
         setPage(rows)
         setFailed(false)
       }
     }, () => {
-      if (live.current) setFailed(true)
+      if (live.current) {
+        const cached = cachedDue(buffer.userId)
+        if (cached) setPage(cached)
+        setFailed(!cached || buffer.size > 0)
+      }
     }).finally(() => {
       lock.current = false
       if (live.current) setSyncing(false)
@@ -224,6 +229,7 @@ function Phrasebook({ userId }: { userId: string }) {
     setRemoving(id)
     try {
       await api.deleteSrsItem(id)
+      discardDue(userId, id)
       setItems(prev => prev?.filter(item => item.id !== id))
       setError(undefined)
       void refreshSrsStats()

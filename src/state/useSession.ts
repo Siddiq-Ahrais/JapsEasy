@@ -15,6 +15,10 @@ export interface SessionState {
 }
 
 export interface Session extends SessionState {
+  pendingProgressCount: number
+  pendingReviewCount: number
+  isSyncing: boolean
+  recover: (action: 'upgrade' | 'restore', handle: string, passphrase: string) => Promise<void>
   activeJlpt: UserProfile['current_jlpt']
   updatePreferences: (input: UpdatePreferencesRequest) => Promise<void>
   recordStepProgress: (input: UpsertProgressRequest) => Promise<void>

@@ -1,3 +1,4 @@
+import { readRate, readVoice } from './storage'
 import { useSyncExternalStore } from 'react'
 import type { LessonModule, RegisterMode } from '../types/curriculum'
 
@@ -60,7 +61,8 @@ export function pauseSpeaking(paused: boolean) {
 export function speakJapanese(text: string, options: SpeechOptions = {}) {
   stopSpeaking()
   const voices = getJapaneseVoices()
-  const voice = voices.find(v => v.voiceURI === options.voiceURI) ??
+  const preferred = options.voiceURI ?? readVoice()
+  const voice = voices.find(v => v.voiceURI === preferred) ??
     voices.find(v => v.localService) ?? voices[0]
   if (!voice) return options.onError?.()
   try {
@@ -68,7 +70,7 @@ export function speakJapanese(text: string, options: SpeechOptions = {}) {
     current = utterance
     utterance.lang = 'ja-JP'
     utterance.voice = voice
-    utterance.rate = options.rate ?? 1
+    utterance.rate = options.rate ?? readRate()
     utterance.pitch = options.pitch ?? 1
     utterance.onstart = () => { if (current === utterance) options.onStart?.() }
     utterance.onend = () => {
