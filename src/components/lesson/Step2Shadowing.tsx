@@ -1,0 +1,246 @@
+import { memo, useCallback, useLayoutEffect, useRef, useState } from 'react'
+import { ArrowRight, ChevronLeft, ChevronRight, Play, Repeat1, Square } from 'lucide-react'
+import { useI18n } from '../../i18n/useI18n'
+import { useSession } from '../../state/useSession'
+import { useDictionary } from '../../lib/dictionary'
+import { startShadowingSequence, useJapaneseVoice, type ShadowRole, type SpeakingWindow } from '../../lib/tts'
+import type { LessonModule, RegisterMode, TokenSegment } from '../../types/curriculum'
+import { AnnotatedLine } from '../japanese/AnnotatedLine'
+import { DictionaryDrawer } from '../japanese/DictionaryDrawer'
+import { RubyToken } from '../japanese/RubyToken'
+import { Button } from '../ui/Button'
+import { Card } from '../ui/Card'
+import { SegmentedControl } from '../ui/SegmentedControl'
+
+const registers = [
+  { value: 'teineigo', label: 'Teineigo' },
+  { value: 'futsuukei', label: 'Futsuukei' },
+] as const
+type View = RegisterMode | 'pair'
+type ComparisonProps = {
+  lesson: LessonModule
+  view: View
+  index: number
+  register: RegisterMode
+  furigana: boolean
+  romaji: boolean
+  canPlay: boolean
+  onReplay: (index: number, register: RegisterMode) => void
+  onLookup: (word: TokenSegment) => void
+}
+
+// Keep countdown ticks independent of the full annotated script.
+const Comparison = memo(function Comparison({
+  lesson, view, index, register, furigana, romaji, canPlay, onReplay, onLookup,
+}: ComparisonProps) {
+  const { lang, t } = useI18n()
+  return (
+    <ol className="space-y-7">
+      {lesson.turns.map((turn, i) => {
+        const pair = turn.dualRegister
+        const speaker = lesson.speakers.find(s => s.id === turn.speakerId)!
+        return (
+          <li key={turn.turnNo} className="space-y-3 [overflow-wrap:anywhere]">
+            <div className="grid gap-3 lg:grid-cols-2">
+              {registers.map(({ value, label }) => (
+                <Card key={value} className={`min-w-0 overflow-hidden ${view === 'pair' || view === value ? '' : 'hidden lg:block'}`}>
+                  <h3 className={`border-t-2 px-4 pt-4 text-sm font-bold sm:px-6 ${value === 'teineigo' ? 'border-indigo text-indigo' : 'border-ochre text-ochre'}`}>
+                    {label} · {t(value)}
+                  </h3>
+                  <AnnotatedLine turn={turn} speaker={speaker.name_romaji} register={value}
+                    active={i === index && value === register} furigana={furigana} romaji={romaji}
+                    translations={false} showTip={false} canPlay={canPlay}
+                    onReplay={() => onReplay(i, value)} onLookup={onLookup} />
+                </Card>
+              ))}
+            </div>
+            <aside className="space-y-2 border-l-2 border-ochre bg-ochre-soft px-4 py-3 text-sm leading-6">
+              <strong>{t('bridge')} · {t(pair.safetyLevel)}</strong>
+              <div className="flex flex-wrap gap-2">
+                {pair.keyTransformations.map(change => (
+                  <span key={change} lang="ja" className="jp-text rounded border border-hairline bg-surface px-2">{change}</span>
+                ))}
+              </div>
+              <p>{pair[`animeBridgeNote_${lang}`]}</p>
+              {turn.pronunciationTip && <p><b>{t('soundTip')}</b> · {turn.pronunciationTip[lang]}</p>}
+            </aside>
+          </li>
+        )
+      })}
+    </ol>
+  )
+})
+
+type Props = { lesson: LessonModule, onComplete: (saved: boolean) => void }
+
+export function Step2Shadowing({ lesson, onComplete }: Props) {
+  const { t } = useI18n()
+  const { recordStepProgress } = useSession()
+  const voice = useJapaneseVoice()
+  useDictionary()
+  const [register, setRegister] = useState<RegisterMode>('teineigo')
+  const [compare, setCompare] = useState(false)
+  const [role, setRole] = useState<ShadowRole>('both')
+  const [rate, setRate] = useState(1)
+  const [loop, setLoop] = useState(false)
+  const [index, setIndex] = useState(0)
+  const [playing, setPlaying] = useState(false)
+  const [failed, setFailed] = useState(false)
+  const [countdown, setCountdown] = useState<SpeakingWindow | null>(null)
+  const [furigana, setFurigana] = useState(lesson.jlpt_level !== 'N3')
+  const [romaji, setRomaji] = useState(false)
+  const [token, setToken] = useState<TokenSegment>()
+  const [saving, setSaving] = useState(false)
+  const controller = useRef<ReturnType<typeof startShadowingSequence> | null>(null)
+  const mounted = useRef(false)
+  const deck = useRef<HTMLDivElement>(null)
+  const turn = lesson.turns[index]
+  const line = turn.dualRegister[register]
+  const name = (id: 'A' | 'B') => lesson.speakers.find(s => s.id === id)!.name_romaji
+
+  useLayoutEffect(() => {
+    mounted.current = true
+    return () => {
+      mounted.current = false
+      controller.current?.stop()
+    }
+  }, [])
+
+  const speaking = countdown !== null
+  useLayoutEffect(() => {
+    // Measure after the prompt and countdown have taken their final space.
+    if (speaking) deck.current?.scrollIntoView({ block: 'nearest' })
+  }, [speaking, index])
+
+  const stop = useCallback(() => {
+    controller.current?.stop()
+    controller.current = null
+    setCountdown(null)
+    setPlaying(false)
+  }, [])
+
+  const start = useCallback((startIndex: number, track?: RegisterMode) => {
+    controller.current?.stop()
+    setPlaying(true)
+    setFailed(false)
+    if (track) setRegister(track)
+    controller.current = startShadowingSequence({
+      lesson, register: track ?? register, role, rate, loop, startIndex, single: !!track,
+      onTurn: setIndex, onWindow: setCountdown,
+      onAudioError: () => setFailed(true),
+      onEnd: () => {
+        controller.current = null
+        setPlaying(false)
+        if (!track) setIndex(0)
+      },
+    })
+
+  }, [lesson, register, role, rate, loop])
+
+  const lookup = useCallback((word: TokenSegment) => {
+    stop()
+    setToken(word)
+  }, [stop])
+
+  function move(direction: 1 | -1) {
+    setLoop(false)
+    if (controller.current) controller.current.move(direction)
+    else setIndex(index + direction)
+  }
+
+  function changeTrack(value: RegisterMode) {
+    if (register !== value) {
+      stop()
+      setRegister(value)
+    }
+  }
+
+  async function finish() {
+    stop()
+    setSaving(true)
+    const saved = await recordStepProgress({
+      lesson_id: lesson.id, jlpt_level: lesson.jlpt_level, shadowing_done: true,
+    }).then(() => true, () => false)
+    if (mounted.current) onComplete(saved)
+  }
+
+  return (
+    <section className="space-y-5">
+      <Card className="space-y-4 p-4 sm:p-6">
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <h2 className="eyebrow mb-2">{t('trackRegister')}</h2>
+            <SegmentedControl label={t('trackRegister')} value={register} onChange={changeTrack} options={[...registers]} />
+          </div>
+          <div className="min-w-0">
+            <h2 className="eyebrow mb-2">{t('roleMode')}</h2>
+            <SegmentedControl<ShadowRole> label={t('roleMode')} value={role}
+              onChange={value => { stop(); setRole(value) }}
+              options={[
+                { value: 'both', label: t('both') },
+                ...(['A', 'B'] as const).map(id => ({
+                  value: id === 'A' ? 'mute-a' as const : 'mute-b' as const,
+                  label: <span className="block py-1">{t('myRole', { role: id })}
+                    <span className="mt-1 block font-medium [overflow-wrap:anywhere]">{name(id)}</span>
+                  </span>,
+                })),
+              ]} />
+          </div>
+        </div>
+        <div ref={deck} className="space-y-3 border-t border-hairline pt-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
+            <p aria-live="polite" className="font-semibold tabular-nums">{t('turn')} {index + 1} / {lesson.turns.length} · {turn.speakerId} · {name(turn.speakerId)}</p>
+            <select aria-label={t('speed')} value={rate} className="rounded-lg border border-hairline bg-surface px-2 py-1.5 tabular-nums"
+              onChange={event => { stop(); setRate(Number(event.target.value)) }}>
+              {[0.75, 0.9, 1, 1.1].map(n => <option key={n} value={n}>{n === 1 ? '1.0' : n}x</option>)}
+            </select>
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-1 sm:gap-3">
+            <button className="p-2 disabled:opacity-40" aria-label={t('prev')} disabled={index === 0} onClick={() => move(-1)}><ChevronLeft size={18} /></button>
+            <Button onClick={() => playing ? stop() : start(index)}>
+              {playing ? <Square size={15} /> : <Play size={15} />}{t(playing ? 'stop' : 'play')}
+            </Button>
+            <button className="p-2 disabled:opacity-40" aria-label={t('next')} disabled={index === lesson.turns.length - 1 && !playing} onClick={() => move(1)}><ChevronRight size={18} /></button>
+            <button aria-pressed={loop} className="flex min-h-10 items-center gap-1 rounded-lg px-2 text-xs font-bold text-secondary aria-pressed:bg-indigo-soft aria-pressed:text-indigo"
+              onClick={() => { controller.current?.setLoop(!loop); setLoop(!loop) }}>
+              <Repeat1 size={16} />{t('loopLine')}
+            </button>
+          </div>
+          {playing && <div className="rounded-lg bg-indigo-soft p-3 text-indigo [overflow-wrap:anywhere]">
+            <p className="jp-text text-xl text-balance" lang="ja">
+              {line.tokens.map((word, i) => <RubyToken key={i} token={word} furigana={furigana} onLookup={lookup} />)}
+            </p>
+            {romaji && <p className="mt-1 text-sm" lang="ja-Latn">{line.romaji}</p>}
+          </div>}
+          {countdown && <div className="space-y-2 text-indigo">
+            <div className="flex justify-between gap-2 font-bold">
+              <span role="status">{t('speakAloud')}</span>
+              <span className="shrink-0 tabular-nums">{(countdown.remainingMs / 1000).toFixed(1)} s</span>
+            </div>
+            <progress className="block h-2 w-full appearance-none overflow-hidden rounded bg-hairline accent-indigo [&::-webkit-progress-bar]:bg-hairline [&::-webkit-progress-value]:bg-indigo [&::-moz-progress-bar]:bg-indigo" aria-label={t('speakAloud')} max={1} value={countdown.progress} />
+            <button onClick={() => move(1)} className="text-link min-h-10">{t('doneSpeaking')}<ArrowRight size={16} /></button>
+          </div>}
+          {(!voice || failed) && <p className="text-sm leading-6 text-secondary">{t('shadowSilent')}</p>}
+        </div>
+      </Card>
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div className="lg:hidden">
+          <SegmentedControl<View> label={t('showRegister')} value={compare ? 'pair' : register}
+            options={[...registers, { value: 'pair', label: t('comparePair') }]}
+            onChange={value => {
+              setCompare(value === 'pair')
+              if (value !== 'pair') changeTrack(value)
+            }} />
+        </div>
+        <div className="flex gap-5 text-sm font-semibold">
+          <label><input type="checkbox" checked={furigana} onChange={e => setFurigana(e.target.checked)} /> Furigana</label>
+          <label><input type="checkbox" checked={romaji} onChange={e => setRomaji(e.target.checked)} /> Romaji</label>
+        </div>
+      </div>
+      <Comparison lesson={lesson} view={compare ? 'pair' : register} register={register} index={index}
+        furigana={furigana} romaji={romaji} canPlay={voice} onReplay={start} onLookup={lookup} />
+      <Button onClick={finish} disabled={saving}>{t('completeShadow')}<ArrowRight size={17} /></Button>
+      {token && <DictionaryDrawer token={token} onClose={() => setToken(undefined)} />}
+    </section>
+  )
+}
