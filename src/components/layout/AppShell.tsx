@@ -1,0 +1,106 @@
+import { useEffect, useState } from 'react'
+import { Link, NavLink, Outlet, useLocation, useMatch, useNavigate } from 'react-router-dom'
+import { BookOpen, BookText, ChevronDown, Ellipsis, Layers, Map, Monitor, Moon, ScrollText, Settings, Sun } from 'lucide-react'
+import { useI18n } from '../../i18n/useI18n'
+import { readChoice, saveChoice } from '../../lib/storage'
+import { useTheme, themes } from '../../state/useTheme'
+import { JlptSeal } from '../ui/JlptSeal'
+import { LanguageSwitch } from './LanguageSwitch'
+import { OfflineBanner } from './OfflineBanner'
+
+const primary = [
+  ['/', 'study', 'study', BookOpen],
+  ['/levels', 'levels', 'shortLevels', Map],
+  ['/srs', 'srs', 'srs', Layers],
+  ['/dictionary', 'dictionary', 'shortDict', BookText],
+] as const
+const utility = [
+  ['/settings', 'settings', Settings],
+  ['/credits', 'credits', ScrollText],
+] as const
+const levels = ['N5', 'N4', 'N3', 'N2', 'N1'] as const
+
+function Brand() {
+  return (
+    <Link to="/" className="flex items-center gap-2 text-lg font-bold tracking-tight lg:text-xl">
+      <img src="/mark.svg" alt="" className="size-6 lg:size-7" />JapsEasy
+    </Link>
+  )
+}
+
+function Tools() {
+  const { t } = useI18n()
+  const { theme, setTheme } = useTheme()
+  const Icon = { system: Monitor, dark: Moon, light: Sun }[theme]
+  return (
+    <div className="flex items-center gap-2 lg:gap-4">
+      <span title={t('quota')} aria-label={t('quota')} className="rounded-full border border-hairline px-2 py-1 text-xs font-semibold text-secondary tabular-nums">AI —</span>
+      <LanguageSwitch />
+      <label className="relative grid size-9 place-items-center rounded-lg hover:bg-subtle focus-within:outline">
+        <Icon size={19} />
+        <select aria-label={t('theme')} title={t(theme)} value={theme}
+          onChange={e => setTheme(themes[e.target.selectedIndex])}
+          className="absolute inset-0 w-full opacity-0">
+          {themes.map(mode => <option key={mode} value={mode}>{t(mode)}</option>)}
+        </select>
+      </label>
+    </div>
+  )
+}
+
+export function AppShell() {
+  const { t } = useI18n()
+  const navigate = useNavigate()
+  const { pathname } = useLocation()
+  const param = useMatch('/levels/:jlpt')?.params.jlpt
+  const selected = levels.find(level => level.toLowerCase() === param)
+  const [saved, setSaved] = useState(() => readChoice('jlpt', levels, 'N5'))
+  if (selected && selected !== saved) setSaved(selected)
+  const active = selected ?? saved
+  useEffect(() => { saveChoice('jlpt', active) }, [active])
+  useEffect(() => { window.scrollTo(0, 0) }, [pathname])
+
+  const railLink = 'flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm font-semibold text-secondary hover:bg-subtle aria-[current=page]:bg-indigo-soft aria-[current=page]:text-indigo'
+  const tab = 'flex flex-col items-center justify-center gap-1 text-[11px] font-semibold text-secondary aria-[current=page]:text-indigo aria-[current=page]:bg-indigo-soft'
+  return (
+    <div className="lg:pl-[232px]">
+      <aside className="fixed inset-y-0 left-0 hidden w-[232px] flex-col overflow-y-auto border-r border-hairline px-4 lg:flex">
+        <div className="flex items-center justify-between px-2 py-6"><Brand /><JlptSeal level={active} /></div>
+        <nav aria-label={t('nav')} className="flex flex-1 flex-col gap-1 py-4">
+          {primary.map(([path, name, , Icon]) => (
+            <NavLink key={path} to={path} className={railLink}><Icon size={19} />{t(name)}</NavLink>
+          ))}
+          <div className="mt-auto space-y-1 border-t border-hairline pt-4">
+            {utility.map(([path, name, Icon]) => (
+              <NavLink key={path} to={path} className={railLink}><Icon size={18} />{t(name)}</NavLink>
+            ))}
+          </div>
+        </nav>
+      </aside>
+      <div className="flex min-h-dvh flex-col pb-[calc(4rem+env(safe-area-inset-bottom))] lg:pb-0">
+        <header className="sticky top-0 z-10 flex h-[52px] items-center justify-between border-b border-hairline bg-canvas px-3 lg:h-14 lg:px-8">
+          <div className="lg:hidden"><Brand /></div>
+          <label className="relative hidden items-center gap-2 rounded-lg px-2 py-2 text-sm font-semibold hover:bg-subtle focus-within:outline lg:flex">
+            JLPT {active}<ChevronDown size={16} />
+            <select aria-label={t('choose')} value={active} onChange={e => navigate('/levels/' + e.target.value.toLowerCase())}
+              className="absolute inset-0 w-full opacity-0">
+              {levels.map(level => <option key={level} value={level}>{level}{(level === 'N2' || level === 'N1') && ' · ' + t('roadmap')}</option>)}
+            </select>
+          </label>
+          <Tools />
+        </header>
+        <OfflineBanner />
+        <main className="mx-auto w-full max-w-5xl flex-1 px-5 py-7 lg:px-8"><Outlet /></main>
+        <footer className="mx-auto flex w-full max-w-5xl justify-between gap-3 border-t border-hairline px-5 py-5 text-sm text-secondary lg:px-8">
+          JapsEasy<Link className="hover:underline" to="/credits">{t('credits')}</Link>
+        </footer>
+      </div>
+      <nav aria-label={t('nav')} className="fixed inset-x-0 bottom-0 z-10 grid grid-cols-5 grid-rows-[64px] border-t border-hairline bg-surface pb-[env(safe-area-inset-bottom)] lg:hidden">
+        {primary.map(([path, , name, Icon]) => (
+          <NavLink key={path} to={path} className={tab}><Icon size={21} />{name === 'srs' ? 'SRS' : t(name)}</NavLink>
+        ))}
+        <NavLink to="/settings" className={tab}><Ellipsis size={21} />{t('more')}</NavLink>
+      </nav>
+    </div>
+  )
+}
