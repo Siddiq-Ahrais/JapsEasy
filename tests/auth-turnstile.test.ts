@@ -134,3 +134,36 @@ describe('Cloudflare Turnstile server-side siteverify', () => {
     expect(hosts.has('127.0.0.1')).toBe(false)
   })
 })
+
+describe('strict no-guest session regression guards', () => {
+  it('enforces non-null username_lower and password_hash in session lookup SQL', () => {
+    const sqlFile = readFileSync('server/auth/session.ts', 'utf8')
+    expect(sqlFile).toContain('u.username_lower IS NOT NULL')
+    expect(sqlFile).toContain('u.password_hash IS NOT NULL')
+  })
+
+  it('ignores legacy guest snapshots without username in offlineSnapshot', async () => {
+    const store = new Map<string, string>()
+    vi.stubGlobal('localStorage', {
+      getItem: store.get.bind(store),
+      setItem: store.set.bind(store),
+      removeItem: store.delete.bind(store),
+    })
+    try {
+      const { offlineSnapshot } = await import('../src/lib/offlineQueue')
+      const empty = {
+        user: null, stats: null, quota: null, lessonsProgress: [], jlptSummary: [],
+        isLoading: false, isApiOffline: false,
+      }
+      store.set('japseasy_state_cache_v1', JSON.stringify({
+        user: { id: 'legacy-1', username: null, handle: 'Guest-legacy', email_optional: null, has_recovery_upgrade: false, lang_ui: 'id', current_jlpt: 'N5', created_at: 1, updated_at: 1 },
+        stats: { lessons_completed: 0, srs_due_count: 0, srs_total_count: 0 },
+        lessonsProgress: [],
+        jlptSummary: [],
+      }))
+      expect(offlineSnapshot(empty).user).toBeNull()
+    } finally {
+      vi.unstubAllGlobals()
+    }
+  })
+})

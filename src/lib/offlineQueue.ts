@@ -77,7 +77,7 @@ export function optimisticProgress(state: SessionState, input: UpsertProgressReq
 }
 
 export function saveSnapshot({ user, stats, lessonsProgress, jlptSummary }: SessionState) {
-  if (!user) return
+  if (!user || !user.username) return
   try {
     localStorage.setItem(snapshotKey, JSON.stringify({
       user: { ...user, email_optional: null }, stats, lessonsProgress, jlptSummary,
@@ -94,7 +94,13 @@ export function clearSnapshot() {
 export function offlineSnapshot(initial: SessionState): SessionState {
   try {
     const cached = JSON.parse(localStorage.getItem(snapshotKey) ?? 'null')
-    if (cached?.user?.id && Array.isArray(cached.lessonsProgress) && Array.isArray(cached.jlptSummary)) {
+    if (
+      cached?.user?.id &&
+      typeof cached.user.username === 'string' &&
+      cached.user.username.trim().length >= 3 &&
+      Array.isArray(cached.lessonsProgress) &&
+      Array.isArray(cached.jlptSummary)
+    ) {
       return pendingProgress(cached.user.id).reduce(optimisticProgress, {
         ...initial, user: cached.user, stats: cached.stats,
         lessonsProgress: cached.lessonsProgress, jlptSummary: cached.jlptSummary,
