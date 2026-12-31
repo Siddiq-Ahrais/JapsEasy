@@ -1,5 +1,7 @@
 import { readByok } from './byok'
 import type {
+  ActiveMvpJlpt, GetSrsDueResponse, GetSrsItemsResponse, SaveSrsItemsRequest, SaveSrsItemsResponse,
+  SubmitSrsReviewRequest, SubmitSrsReviewResponse, DeleteSrsItemResponse,
   ChatStartRequest, ChatStartResponse, ChatTurnRequest, ChatTurnResponse,
   ApiError, ApiSuccess, SessionBootstrapRequest, SessionBootstrapResponse, MeResponse,
   GetProgressResponse, UpsertProgressRequest, UpsertProgressResponse, QuotaResponse,
@@ -40,6 +42,7 @@ async function request<T>(path: string, method = 'GET', body?: unknown): Promise
   if (fallback) headers.set('Authorization', 'Bearer ' + fallback)
   if (body !== undefined) headers.set('Content-Type', 'application/json')
   const response = await fetch('/api/' + path, {
+    keepalive: path === 'srs/review',
     method, headers, redirect: 'error', credentials: 'include', body: JSON.stringify(body), signal: AbortSignal.timeout(path === 'chat/turn' ? 25000 : 10000),
   })
   const result = await response.json().catch(() => null) as ApiSuccess<T> | ApiError | null
@@ -48,7 +51,21 @@ async function request<T>(path: string, method = 'GET', body?: unknown): Promise
   return result.data
 }
 
+type SrsQuery = { limit?: number, jlpt?: ActiveMvpJlpt }
+
+function srsQuery({ limit, jlpt }: SrsQuery) {
+  const params = new URLSearchParams()
+  if (limit !== undefined) params.set('limit', String(limit))
+  if (jlpt) params.set('jlpt', jlpt)
+  return params.size ? '?' + params.toString() : ''
+}
+
 export const api = {
+  getSrsDue: (query: SrsQuery = {}) => request<GetSrsDueResponse>('srs/due' + srsQuery(query)),
+  getSrsItems: (query: SrsQuery = {}) => request<GetSrsItemsResponse>('srs/items' + srsQuery(query)),
+  saveSrsItems: (body: SaveSrsItemsRequest) => request<SaveSrsItemsResponse>('srs/items', 'POST', body),
+  submitSrsReview: (body: SubmitSrsReviewRequest) => request<SubmitSrsReviewResponse>('srs/review', 'POST', body),
+  deleteSrsItem: (id: string) => request<DeleteSrsItemResponse>('srs/items/' + encodeURIComponent(id), 'DELETE'),
   async bootstrap(body: SessionBootstrapRequest = {}) {
     const session = await request<SessionBootstrapResponse>('session/bootstrap', 'POST', body)
     // Probe cookie persistence before storing or forwarding the fallback.

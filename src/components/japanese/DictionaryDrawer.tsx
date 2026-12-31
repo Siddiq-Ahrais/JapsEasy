@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
-import { Plus, Volume2 } from 'lucide-react'
+import { Link, useParams } from 'react-router-dom'
+import { api } from '../../lib/api'
+import { useSession } from '../../state/useSession'
+import { Check, Plus, Volume2 } from 'lucide-react'
 import { useI18n } from '../../i18n/useI18n'
 import { lookupById, lookupBySurface, useDictionary } from '../../lib/dictionary'
 import { speakJapanese, stopSpeaking, useJapaneseVoice } from '../../lib/tts'
@@ -19,7 +21,38 @@ export function DictionaryCredit() {
 
 type Word = Pick<TokenSegment, 'surface' | 'reading' | 'romaji'>
 
-export function DictionaryDetail({ word, entry }: { word: Word, entry?: DictEntry }) {
+function SaveWord({ entry, lessonId }: { entry: DictEntry, lessonId: string }) {
+  const { t } = useI18n()
+  const { refreshSrsStats, isLoading } = useSession()
+  const [status, setStatus] = useState<'idle' | 'pending' | 'saved' | 'failed'>('idle')
+
+  async function save() {
+    setStatus('pending')
+    const level = lessonId === 'dictionary' ? entry.jlpt : lessonId.slice(0, 2).toUpperCase()
+    try {
+      await api.saveSrsItems({
+        lesson_id: lessonId, jlpt_level: level === 'N5' || level === 'N4' ? level : 'N3',
+        items: [{
+          surface_ja: entry.surface, reading: entry.reading, romaji: entry.romaji,
+          gloss_en: entry.gloss_en, gloss_id: entry.gloss_id, register_note: entry.register_note.en,
+        }],
+      })
+      setStatus('saved')
+      void refreshSrsStats()
+    } catch { setStatus('failed') }
+  }
+
+  return <>
+    <Button onClick={save} disabled={isLoading || status === 'pending' || status === 'saved'}>
+      {status === 'saved' ? <>{t('savedSrs')}<Check size={16} /></> : <><Plus size={16} />{t('saveSrs')}</>}
+    </Button>
+    {status === 'failed' && <p role="status" className="text-ochre">{t('srsFailed')}</p>}
+  </>
+}
+
+export function DictionaryDetail({ word, entry, contextLessonId = 'dictionary' }: {
+  word: Word, entry?: DictEntry, contextLessonId?: string
+}) {
   const { lang, t } = useI18n()
   const voice = useJapaneseVoice()
   const [failed, setFailed] = useState(false)
@@ -63,7 +96,7 @@ export function DictionaryDetail({ word, entry }: { word: Word, entry?: DictEntr
           <p lang="en">{entry.example.en}</p>
           <p lang="id">{entry.example.id}</p>
         </section>
-        <Button disabled><Plus size={16} />{t('saveSrs')} · {t('soon')}</Button>
+        <SaveWord key={entry.id} entry={entry} lessonId={contextLessonId} />
       </> : <p>{t('noEntry')}</p>}
       <div className="sticky bottom-0"><DictionaryCredit /></div>
     </div>
@@ -74,11 +107,12 @@ type Props = { token: TokenSegment, onClose: () => void }
 
 export function DictionaryDrawer({ token, onClose }: Props) {
   const { t } = useI18n()
+  const { lessonId } = useParams()
   const status = useDictionary()
   const entry = (token.dictId && lookupById(token.dictId)) || lookupBySurface(token.surface) || lookupBySurface(token.reading)
   return (
     <Drawer title={t('dictionary')} open onClose={onClose}>
-      {status === 'ready' ? <DictionaryDetail word={entry ?? token} entry={entry} />
+      {status === 'ready' ? <DictionaryDetail contextLessonId={lessonId} word={entry ?? token} entry={entry} />
         : <><p role="status">{t(status === 'failed' ? 'unavailable' : 'loading')}</p><DictionaryCredit /></>}
     </Drawer>
   )

@@ -5,6 +5,7 @@ import { authenticated, bootstrap } from './auth/session'
 import { me, preferences } from './routes/me'
 import { getProgress, postProgress } from './routes/progress'
 import { quota } from './routes/quota'
+import { srsRoutes } from './routes/srs'
 import { chatRoutes } from './routes/chat'
 
 export const app = new Hono<AppEnv>().basePath('/api')
@@ -68,6 +69,7 @@ app.get('/progress', authenticated, getProgress)
 app.post('/progress', authenticated, postProgress)
 app.get('/quota', authenticated, quota)
 app.route('/chat', chatRoutes)
+app.route('/srs', srsRoutes)
 
 app.notFound(c => failure(c, 404, 'NOT_FOUND', 'API route not found.'))
 app.onError((error, c) => {

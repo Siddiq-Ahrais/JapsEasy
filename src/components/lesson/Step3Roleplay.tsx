@@ -209,7 +209,7 @@ function Conversation({ lesson, onComplete, register, reset }: Props & {
           {roleplay[`checklist_${lang}`].map(goal => <li key={goal}>{goal}</li>)}
         </ul>
         <div className="flex flex-wrap items-center justify-between gap-3">
-          {turns.length === 0 && !busy
+          {roleplay.allowRegisterToggle && turns.length === 0 && !busy
             ? <SegmentedControl<RegisterMode> label={t('usage')} value={register} onChange={reset}
               options={[{ value: 'teineigo', label: 'Teineigo' }, { value: 'futsuukei', label: 'Futsuukei' }]} />
             : <span className="font-semibold">{t(register === 'teineigo' ? 'polite' : 'casual')}</span>}

@@ -1,3 +1,4 @@
+import { reviewBuffer } from '../lib/reviewBuffer'
 import { subscribeByok } from '../lib/byok'
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { api, ApiFailure } from '../lib/api'
@@ -43,6 +44,13 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     return run(async () => {
       try {
         const me = await api.bootstrap(defaults())
+        // Reconnect can happen after the learner has left the deck.
+        const buffer = reviewBuffer(me.user.id)
+        if (buffer.size && await buffer.flush()) {
+          const { due_count, total_count } = await api.getSrsDue({ limit: 1 })
+          me.stats.srs_due_count = due_count
+          me.stats.srs_total_count = total_count
+        }
         const [progress, quota] = await Promise.all([api.progress(), api.quota()])
         const { current_jlpt, lang_ui } = me.user
         const choices = { current_jlpt, lang_ui, ...edits.current }
@@ -77,6 +85,13 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       setState(prev => ({ ...prev, quota }))
     }).catch(() => { /* The local provider indicator remains available. */ })
   }), [run])
+
+  const refreshSrsStats = useCallback(() => run(async () => {
+    const { due_count, total_count } = await api.getSrsDue({ limit: 1 })
+    setState(prev => ({
+      ...prev, stats: prev.stats && { ...prev.stats, srs_due_count: due_count, srs_total_count: total_count },
+    }))
+  }).catch(() => { /* A counter refresh failure must not undo an acknowledged write. */ }), [run])
 
   function applyChatQuota(quota: ChatTurnResponse['quota']) {
     setState(prev => ({ ...prev, quota: prev.quota && { ...prev.quota, ...quota } }))
@@ -121,7 +136,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const user = state.user && { ...state.user, ...local }
   const activeJlpt = local.current_jlpt
   return (
-    <SessionContext.Provider value={{ ...state, user, activeJlpt, applyChatQuota, refreshSession, updatePreferences, recordStepProgress }}>
+    <SessionContext.Provider value={{ ...state, user, activeJlpt, applyChatQuota, refreshSrsStats, refreshSession, updatePreferences, recordStepProgress }}>
       {children}
     </SessionContext.Provider>
   )

@@ -7,6 +7,7 @@ import { LessonShell } from '../components/layout/LessonShell'
 import { Step1Listening } from '../components/lesson/Step1Listening'
 import { Step2Shadowing } from '../components/lesson/Step2Shadowing'
 import { Step3Roleplay } from '../components/lesson/Step3Roleplay'
+import { Step4Cards } from '../components/lesson/Step4Cards'
 import { Card } from '../components/ui/Card'
 
 function Workspace({ id }: { id: string }) {
@@ -40,12 +41,7 @@ function Workspace({ id }: { id: string }) {
       {step === 'listen' && <Step1Listening lesson={lesson} onComplete={complete} />}
       {step === 'shadow' && <Step2Shadowing lesson={lesson} onComplete={complete} />}
       {step === 'roleplay' && <Step3Roleplay lesson={lesson} onComplete={complete} />}
-      {step === 'cards' && (
-        <Card className="space-y-4 p-6">
-          <p>{t('soonStep', { number: 7 })}</p>
-          <Link className="text-link" to="?step=listen">{t('listenTitle')}</Link>
-        </Card>
-      )}
+      {step === 'cards' && <Step4Cards lesson={lesson} />}
     </>
   )
 }
