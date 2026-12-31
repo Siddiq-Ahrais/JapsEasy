@@ -85,6 +85,12 @@ export function saveSnapshot({ user, stats, lessonsProgress, jlptSummary }: Sess
   } catch { /* Online use still works without local storage. */ }
 }
 
+export function clearSnapshot() {
+  try {
+    localStorage.removeItem(snapshotKey)
+  } catch { /* Ignore unavailable storage. */ }
+}
+
 export function offlineSnapshot(initial: SessionState): SessionState {
   try {
     const cached = JSON.parse(localStorage.getItem(snapshotKey) ?? 'null')

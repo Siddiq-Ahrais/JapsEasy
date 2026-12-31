@@ -3,7 +3,8 @@ import type {
   ActiveMvpJlpt, GetSrsDueResponse, GetSrsItemsResponse, SaveSrsItemsRequest, SaveSrsItemsResponse,
   SubmitSrsReviewRequest, SubmitSrsReviewResponse, DeleteSrsItemResponse,
   ChatStartRequest, ChatStartResponse, ChatTurnRequest, ChatTurnResponse,
-  ApiError, ApiSuccess, SessionBootstrapRequest, SessionBootstrapResponse, MeResponse,
+  ApiError, ApiSuccess, AuthConfigResponse, AuthLoginRequest, AuthLogoutResponse,
+  AuthRegisterRequest, AuthSessionResponse, MeResponse,
   GetProgressResponse, UpsertProgressRequest, UpsertProgressResponse, QuotaResponse,
   UpdatePreferencesRequest, UpdatePreferencesResponse,
 } from '../types/api'
@@ -61,24 +62,42 @@ function srsQuery({ limit, jlpt }: SrsQuery) {
   return params.size ? '?' + params.toString() : ''
 }
 
+async function persistSession(session: AuthSessionResponse): Promise<MeResponse> {
+  // Probe cookie persistence before storing or forwarding the Bearer fallback.
+  if (session.fallback_token) remember(null)
+  try {
+    return await request<MeResponse>('me')
+  } catch (error) {
+    if (!(error instanceof ApiFailure) || error.status !== 401 || !session.fallback_token) throw error
+    remember(session.fallback_token)
+    return request<MeResponse>('me')
+  }
+}
+
 export const api = {
+  clearFallbackToken: () => remember(null),
+  authConfig: () => request<AuthConfigResponse>('auth/config'),
+  me: () => request<MeResponse>('me'),
+  async login(body: AuthLoginRequest) {
+    const session = await request<AuthSessionResponse>('auth/login', 'POST', body)
+    return persistSession(session)
+  },
+  async register(body: AuthRegisterRequest) {
+    const session = await request<AuthSessionResponse>('auth/register', 'POST', body)
+    return persistSession(session)
+  },
+  async logout() {
+    try {
+      return await request<AuthLogoutResponse>('auth/logout', 'POST', {})
+    } finally {
+      remember(null)
+    }
+  },
   getSrsDue: (query: SrsQuery = {}) => request<GetSrsDueResponse>('srs/due' + srsQuery(query)),
   getSrsItems: (query: SrsQuery = {}) => request<GetSrsItemsResponse>('srs/items' + srsQuery(query)),
   saveSrsItems: (body: SaveSrsItemsRequest) => request<SaveSrsItemsResponse>('srs/items', 'POST', body),
   submitSrsReview: (body: SubmitSrsReviewRequest) => request<SubmitSrsReviewResponse>('srs/review', 'POST', body),
   deleteSrsItem: (id: string) => request<DeleteSrsItemResponse>('srs/items/' + encodeURIComponent(id), 'DELETE'),
-  async bootstrap(body: SessionBootstrapRequest = {}) {
-    const session = await request<SessionBootstrapResponse>('session/bootstrap', 'POST', body)
-    // Probe cookie persistence before storing or forwarding the fallback.
-    if (session.fallback_token) remember(null)
-    try {
-      return await request<MeResponse>('me')
-    } catch (error) {
-      if (!(error instanceof ApiFailure) || error.status !== 401 || !session.fallback_token) throw error
-      remember(session.fallback_token)
-      return request<MeResponse>('me')
-    }
-  },
   preferences: (body: UpdatePreferencesRequest) =>
     request<UpdatePreferencesResponse>('me/preferences', 'PATCH', body),
   progress: () => request<GetProgressResponse>('progress'),

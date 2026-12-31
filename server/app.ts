@@ -2,6 +2,7 @@ import { Hono } from 'hono'
 import type { AppEnv } from './types'
 import { failure, success } from './http'
 import { authenticated, bootstrap } from './auth/session'
+import { authRoutes } from './routes/auth'
 import { me, preferences } from './routes/me'
 import { getProgress, postProgress } from './routes/progress'
 import { quota } from './routes/quota'
@@ -62,6 +63,7 @@ app.get('/health', async c => {
     workers_ai_bound: 'AI' in c.env && Boolean(c.env.AI), timestamp_utc: new Date().toISOString(),
   }, connected ? 200 : 503)
 })
+app.route('/auth', authRoutes)
 app.post('/session/bootstrap', bootstrap)
 app.get('/me', authenticated, me)
 app.patch('/me/preferences', authenticated, preferences)
@@ -73,6 +75,9 @@ app.route('/srs', srsRoutes)
 
 app.notFound(c => failure(c, 404, 'NOT_FOUND', 'API route not found.'))
 app.onError((error, c) => {
+  if (error.message.includes('UNIQUE constraint failed: users.username_lower')) {
+    return failure(c, 409, 'USERNAME_TAKEN', 'Username is already taken.')
+  }
   if (error.message.includes('UNIQUE constraint failed: users.')) {
     return failure(c, 409, 'VALIDATION_ERROR', 'Profile details unavailable.')
   }

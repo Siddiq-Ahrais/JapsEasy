@@ -1,5 +1,6 @@
 import { createContext, useContext } from 'react'
 import type {
+  AuthLoginRequest, AuthRegisterRequest,
   ChatTurnResponse, MeResponse, UserProfile, LessonProgressItem, JlptMasterySummary, QuotaResponse,
   UpdatePreferencesRequest, UpsertProgressRequest,
 } from '../types/api'
@@ -15,10 +16,13 @@ export interface SessionState {
 }
 
 export interface Session extends SessionState {
+  isAuthenticated: boolean
   pendingProgressCount: number
   pendingReviewCount: number
   isSyncing: boolean
-  recover: (action: 'upgrade' | 'restore', handle: string, passphrase: string) => Promise<void>
+  login: (input: AuthLoginRequest) => Promise<void>
+  register: (input: AuthRegisterRequest) => Promise<void>
+  logout: () => Promise<void>
   activeJlpt: UserProfile['current_jlpt']
   updatePreferences: (input: UpdatePreferencesRequest) => Promise<void>
   recordStepProgress: (input: UpsertProgressRequest) => Promise<void>

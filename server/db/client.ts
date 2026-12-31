@@ -2,12 +2,15 @@ import type { z } from 'zod'
 import { JlptLevelSchema, type JlptMasterySummarySchema, type LessonProgressItemSchema, type JlptLevel } from '../schemas/api'
 import type { AuthUser } from '../types'
 
-export const fields = 'u.id, u.handle, u.email_optional, u.lang_ui, u.current_jlpt, u.created_at, u.updated_at, u.guest_token_hash IS NOT NULL AS upgraded'
+export const fields = 'u.id, u.username, u.handle, u.email_optional, u.lang_ui, u.current_jlpt, u.created_at, u.updated_at, u.guest_token_hash IS NOT NULL AS upgraded'
 export type ProfileRow = AuthUser & { upgraded: number }
 
 export function profile(row: ProfileRow) {
-  const { id, handle, email_optional, lang_ui, current_jlpt, created_at, updated_at } = row
-  return { id, handle, email_optional, lang_ui, current_jlpt, created_at, updated_at, has_recovery_upgrade: Boolean(row.upgraded) }
+  const { id, username, handle, email_optional, lang_ui, current_jlpt, created_at, updated_at } = row
+  return {
+    id, username: username ?? null, handle, email_optional, lang_ui, current_jlpt, created_at, updated_at,
+    has_recovery_upgrade: Boolean(row.upgraded),
+  }
 }
 
 export function getUser(db: D1Database, id: string) {

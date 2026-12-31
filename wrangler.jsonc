@@ -20,7 +20,9 @@
     "GEMINI_MODEL_PRIMARY": "gemini-3.8-flash",
     "GEMINI_MODEL_LITE": "gemini-3.8-flash-lite",
     "GROQ_MODELS_CSV": "qwen/qwen3.8-27b,openai/gpt-oss-120b,openai/gpt-oss-20b",
-    "OPENROUTER_MODEL": "openrouter/free"
+    "OPENROUTER_MODEL": "openrouter/free",
+    "TURNSTILE_SITEKEY": "0x4AAAAAAHK1-QJOVyCEsLdA",
+    "TURNSTILE_HOSTNAMES": "japseasy.pages.dev"
   },
 
   // Cloudflare D1 Serverless SQLite Database

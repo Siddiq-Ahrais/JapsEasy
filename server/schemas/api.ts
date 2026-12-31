@@ -30,6 +30,24 @@ export const HandleSchema = z
   .max(32)
   .regex(/^[\p{L}\p{N}_ .-]+$/u, "Handle contains unsupported characters");
 
+export const UsernameSchema = z
+  .string()
+  .trim()
+  .min(3)
+  .max(24)
+  .regex(/^[a-zA-Z0-9][a-zA-Z0-9_.-]{2,23}$/, "Username must be 3-24 characters using letters, numbers, _, ., or -");
+
+export const PasswordSchema = z
+  .string()
+  .min(8)
+  .max(128);
+
+export const TurnstileTokenSchema = z
+  .string()
+  .trim()
+  .min(1)
+  .max(2048);
+
 export const ApiErrorSchema = z.object({
   ok: z.literal(false),
   error: z.object({
@@ -37,6 +55,8 @@ export const ApiErrorSchema = z.object({
       "BAD_REQUEST",
       "VALIDATION_ERROR",
       "UNAUTHORIZED",
+      "CAPTCHA_FAILED",
+      "USERNAME_TAKEN",
       "FORBIDDEN_ORIGIN",
       "NOT_FOUND",
       "PAYLOAD_TOO_LARGE",
@@ -84,6 +104,7 @@ export const SessionBootstrapRequestSchema = z
 
 export const UserProfileSchema = z.object({
   id: z.string().uuid(),
+  username: z.string().nullable(),
   handle: z.string(),
   email_optional: z.string().nullable(),
   has_recovery_upgrade: z.boolean(),
@@ -91,6 +112,29 @@ export const UserProfileSchema = z.object({
   current_jlpt: JlptLevelSchema,
   created_at: z.number().int(),
   updated_at: z.number().int(),
+});
+
+export const AuthConfigResponseSchema = z.object({
+  turnstile_sitekey: z.string(),
+  auth_required: z.literal(true),
+});
+
+export const AuthRegisterRequestSchema = z.strictObject({
+  username: UsernameSchema,
+  password: PasswordSchema,
+  cf_turnstile_response: TurnstileTokenSchema,
+  lang_ui: LangUiSchema.optional(),
+  current_jlpt: ActiveMvpJlptSchema.optional(),
+});
+
+export const AuthLoginRequestSchema = z.strictObject({
+  username: UsernameSchema,
+  password: PasswordSchema,
+  cf_turnstile_response: TurnstileTokenSchema,
+});
+
+export const AuthLogoutResponseSchema = z.object({
+  logged_out: z.literal(true),
 });
 
 export const SessionBootstrapResponseSchema = z.object({
@@ -107,6 +151,13 @@ export const MeResponseSchema = z.object({
     srs_due_count: z.number().int().nonnegative(),
     srs_total_count: z.number().int().nonnegative(),
   }),
+});
+
+export const AuthSessionResponseSchema = z.object({
+  user: UserProfileSchema,
+  stats: MeResponseSchema.shape.stats,
+  expires_at: z.number().int(),
+  fallback_token: z.string().nullable(),
 });
 
 export const SrsItemSchema = z.object({

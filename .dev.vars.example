@@ -1,7 +1,16 @@
 # .dev.vars (LOCAL DEVELOPMENT ONLY — MUST BE IN .gitignore! NEVER COMMIT!)
-# Optional: if all AI keys are left blank, JapsEasy automatically runs Tier-5 Guided Fallback (0 tokens).
+# Optional AI keys: if blank, JapsEasy automatically runs Tier-5 Guided Fallback (0 tokens).
 
 SESSION_PEPPER=dev-local-pepper-replace-with-32-byte-random-hex
+
+# Cloudflare Turnstile (Local Development)
+# For local testing with Cloudflare's official always-pass test widget:
+#   TURNSTILE_SITEKEY=1x00000000000000000000AA
+#   TURNSTILE_SECRET=1x0000000000000000000000000000000AA
+#   TURNSTILE_HOSTNAMES=example.com,localhost,127.0.0.1
+# Production MUST use the real widget secret in Cloudflare Pages Secrets and strictly TURNSTILE_HOSTNAMES=japseasy.pages.dev
+TURNSTILE_SECRET=
+TURNSTILE_HOSTNAMES=localhost,127.0.0.1
 
 # Tier 1A — Cerebras Free (1M TPD)
 CEREBRAS_API_KEY=
