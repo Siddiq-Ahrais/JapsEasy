@@ -1,5 +1,5 @@
 type Preference = 'theme' | 'lang_ui' | 'jlpt' | 'onboarding' | 'roadmap_N2' | 'roadmap_N1'
-  | 'furigana' | 'romaji' | 'tts_rate' | 'tts_voice'
+  | 'furigana' | 'romaji' | 'script_colors' | 'tts_rate' | 'tts_voice'
 
 export function readChoice<T extends string>(key: Preference, choices: readonly T[], fallback: T): T {
   try {
@@ -18,12 +18,17 @@ export function saveChoice(key: Preference, value: string) {
   }
 }
 
-export const audioRates = ['0.75', '0.85', '0.95', '1.0', '1.15'] as const
+export const audioRates = ['0.3', '0.5', '0.75', '0.85', '0.95', '1.0', '1.15'] as const
+export const numericAudioRates = [0.3, 0.5, 0.75, 0.85, 0.95, 1, 1.15] as const
 export const rubyModes = ['auto', 'on', 'off'] as const
 
 export function readFurigana(level: string) {
   const mode = readChoice('furigana', rubyModes, 'auto')
   return mode === 'auto' ? level !== 'N3' : mode === 'on'
+}
+
+export function readScriptColors() {
+  return readChoice('script_colors', ['off', 'on'] as const, 'on') === 'on'
 }
 
 export function readRate(fallback = 1) {

@@ -1,14 +1,16 @@
-import { readChoice, readFurigana, readRate } from '../../lib/storage'
+import { numericAudioRates, readChoice, readFurigana, readRate, readScriptColors } from '../../lib/storage'
 import { memo, useCallback, useLayoutEffect, useRef, useState } from 'react'
 import { ArrowRight, ChevronLeft, ChevronRight, Play, Repeat1, Square } from 'lucide-react'
 import { useI18n } from '../../i18n/useI18n'
 import { useSession } from '../../state/useSession'
 import { useDictionary } from '../../lib/dictionary'
+import type { ReadingRange } from '../../lib/japaneseScript'
 import { startShadowingSequence, useJapaneseVoice, type ShadowRole, type SpeakingWindow } from '../../lib/tts'
 import type { LessonModule, RegisterMode, TokenSegment } from '../../types/curriculum'
 import { AnnotatedLine } from '../japanese/AnnotatedLine'
 import { DictionaryDrawer } from '../japanese/DictionaryDrawer'
-import { RubyToken } from '../japanese/RubyToken'
+import { TokenizedJapanese } from '../japanese/RubyToken'
+import { ScriptLegend } from '../japanese/ScriptText'
 import { Button } from '../ui/Button'
 import { Card } from '../ui/Card'
 import { SegmentedControl } from '../ui/SegmentedControl'
@@ -25,6 +27,8 @@ type ComparisonProps = {
   register: RegisterMode
   furigana: boolean
   romaji: boolean
+  scriptColors: boolean
+  readingRange: ReadingRange | null
   canPlay: boolean
   onReplay: (index: number, register: RegisterMode) => void
   onLookup: (word: TokenSegment) => void
@@ -32,7 +36,7 @@ type ComparisonProps = {
 
 // Keep countdown ticks independent of the full annotated script.
 const Comparison = memo(function Comparison({
-  lesson, view, index, register, furigana, romaji, canPlay, onReplay, onLookup,
+  lesson, view, index, register, furigana, romaji, scriptColors, readingRange, canPlay, onReplay, onLookup,
 }: ComparisonProps) {
   const { lang, t } = useI18n()
   return (
@@ -43,17 +47,21 @@ const Comparison = memo(function Comparison({
         return (
           <li key={turn.turnNo} className="space-y-3 [overflow-wrap:anywhere]">
             <div className="grid gap-3 lg:grid-cols-2">
-              {registers.map(({ value, label }) => (
-                <Card key={value} className={`min-w-0 overflow-hidden ${view === 'pair' || view === value ? '' : 'hidden lg:block'}`}>
-                  <h3 className={`border-t-2 px-4 pt-4 text-sm font-bold sm:px-6 ${value === 'teineigo' ? 'border-indigo text-indigo' : 'border-ochre text-ochre'}`}>
-                    {label} · {t(value)}
-                  </h3>
-                  <AnnotatedLine turn={turn} speaker={speaker.name_romaji} register={value}
-                    active={i === index && value === register} furigana={furigana} romaji={romaji}
-                    translations={false} showTip={false} canPlay={canPlay}
-                    onReplay={() => onReplay(i, value)} onLookup={onLookup} />
-                </Card>
-              ))}
+              {registers.map(({ value, label }) => {
+                const isActiveLine = i === index && value === register
+                return (
+                  <Card key={value} className={`min-w-0 overflow-hidden ${view === 'pair' || view === value ? '' : 'hidden lg:block'}`}>
+                    <h3 className={`border-t-2 px-4 pt-4 text-sm font-bold sm:px-6 ${value === 'teineigo' ? 'border-indigo text-indigo' : 'border-ochre text-ochre'}`}>
+                      {label} · {t(value)}
+                    </h3>
+                    <AnnotatedLine turn={turn} speaker={speaker.name_romaji} register={value}
+                      active={isActiveLine} furigana={furigana} romaji={romaji}
+                      scriptColors={scriptColors} readingRange={isActiveLine ? readingRange : null}
+                      translations={false} showTip={false} canPlay={canPlay}
+                      onReplay={() => onReplay(i, value)} onLookup={onLookup} />
+                  </Card>
+                )
+              })}
             </div>
             <aside className="space-y-2 border-l-2 border-ochre bg-ochre-soft px-4 py-3 text-sm leading-6">
               <strong>{t('bridge')} · {t(pair.safetyLevel)}</strong>
@@ -88,8 +96,10 @@ export function Step2Shadowing({ lesson, onComplete }: Props) {
   const [playing, setPlaying] = useState(false)
   const [failed, setFailed] = useState(false)
   const [countdown, setCountdown] = useState<SpeakingWindow | null>(null)
+  const [readingRange, setReadingRange] = useState<ReadingRange | null>(null)
   const [furigana, setFurigana] = useState(() => readFurigana(lesson.jlpt_level))
   const [romaji, setRomaji] = useState(() => readChoice('romaji', ['off', 'on'], 'off') === 'on')
+  const [scriptColors, setScriptColors] = useState(readScriptColors)
   const [token, setToken] = useState<TokenSegment>()
   const [saving, setSaving] = useState(false)
   const controller = useRef<ReturnType<typeof startShadowingSequence> | null>(null)
@@ -117,6 +127,7 @@ export function Step2Shadowing({ lesson, onComplete }: Props) {
     controller.current?.stop()
     controller.current = null
     setCountdown(null)
+    setReadingRange(null)
     setPlaying(false)
   }, [])
 
@@ -124,18 +135,23 @@ export function Step2Shadowing({ lesson, onComplete }: Props) {
     controller.current?.stop()
     setPlaying(true)
     setFailed(false)
+    setReadingRange(null)
     if (track) setRegister(track)
     controller.current = startShadowingSequence({
       lesson, register: track ?? register, role, rate, loop, startIndex, single: !!track,
-      onTurn: setIndex, onWindow: setCountdown,
+      onTurn: setIndex,
+      onWindow: setCountdown,
+      onProgress: range => {
+        if (mounted.current) setReadingRange(range)
+      },
       onAudioError: () => setFailed(true),
       onEnd: () => {
         controller.current = null
+        setReadingRange(null)
         setPlaying(false)
         if (!track) setIndex(0)
       },
     })
-
   }, [lesson, register, role, rate, loop])
 
   const lookup = useCallback((word: TokenSegment) => {
@@ -193,7 +209,7 @@ export function Step2Shadowing({ lesson, onComplete }: Props) {
             <p aria-live="polite" className="font-semibold tabular-nums">{t('turn')} {index + 1} / {lesson.turns.length} · {turn.speakerId} · {name(turn.speakerId)}</p>
             <select aria-label={t('speed')} value={rate} className="rounded-lg border border-hairline bg-surface px-2 py-1.5 tabular-nums"
               onChange={event => { stop(); setRate(Number(event.target.value)) }}>
-              {[0.75, 0.85, 0.9, 0.95, 1, 1.1, 1.15].map(n => <option key={n} value={n}>{n === 1 ? '1.0' : n}x</option>)}
+              {numericAudioRates.map(n => <option key={n} value={n}>{n === 1 ? '1.0' : n}x</option>)}
             </select>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-1 sm:gap-3">
@@ -207,11 +223,16 @@ export function Step2Shadowing({ lesson, onComplete }: Props) {
               <Repeat1 size={16} />{t('loopLine')}
             </button>
           </div>
-          {playing && <div className="rounded-lg bg-indigo-soft p-3 text-indigo [overflow-wrap:anywhere]">
-            <p className="jp-text text-xl text-balance" lang="ja">
-              {line.tokens.map((word, i) => <RubyToken key={i} token={word} furigana={furigana} onLookup={lookup} />)}
-            </p>
-            {romaji && <p className="mt-1 text-sm" lang="ja-Latn">{line.romaji}</p>}
+          {playing && <div className="rounded-lg bg-indigo-soft p-3 [overflow-wrap:anywhere]">
+            <TokenizedJapanese
+              tokens={line.tokens}
+              furigana={furigana}
+              scriptColors={scriptColors}
+              readingRange={readingRange}
+              className={`text-xl text-balance ${scriptColors ? '' : 'text-indigo'}`}
+              onLookup={lookup}
+            />
+            {romaji && <p className="mt-1 text-sm text-secondary" lang="ja-Latn">{line.romaji}</p>}
           </div>}
           {countdown && <div className="space-y-2 text-indigo">
             <div className="flex justify-between gap-2 font-bold">
@@ -224,22 +245,28 @@ export function Step2Shadowing({ lesson, onComplete }: Props) {
           {(!voice || failed) && <p className="text-sm leading-6 text-secondary">{t('shadowSilent')}</p>}
         </div>
       </Card>
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div className="lg:hidden">
-          <SegmentedControl<View> label={t('showRegister')} value={compare ? 'pair' : register}
-            options={[...registers, { value: 'pair', label: t('comparePair') }]}
-            onChange={value => {
-              setCompare(value === 'pair')
-              if (value !== 'pair') changeTrack(value)
-            }} />
+      <div className="space-y-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="lg:hidden">
+            <SegmentedControl<View> label={t('showRegister')} value={compare ? 'pair' : register}
+              options={[...registers, { value: 'pair', label: t('comparePair') }]}
+              onChange={value => {
+                setCompare(value === 'pair')
+                if (value !== 'pair') changeTrack(value)
+              }} />
+          </div>
+          <div className="flex flex-wrap gap-5 text-sm font-semibold">
+            <label className="inline-flex items-center gap-1.5"><input type="checkbox" checked={furigana} onChange={e => setFurigana(e.target.checked)} /> Furigana</label>
+            <label className="inline-flex items-center gap-1.5"><input type="checkbox" checked={romaji} onChange={e => setRomaji(e.target.checked)} /> Romaji</label>
+            <label className="inline-flex items-center gap-1.5"><input type="checkbox" checked={scriptColors} onChange={e => setScriptColors(e.target.checked)} /> {t('scriptColors')}</label>
+          </div>
         </div>
-        <div className="flex gap-5 text-sm font-semibold">
-          <label><input type="checkbox" checked={furigana} onChange={e => setFurigana(e.target.checked)} /> Furigana</label>
-          <label><input type="checkbox" checked={romaji} onChange={e => setRomaji(e.target.checked)} /> Romaji</label>
-        </div>
+        {scriptColors && <ScriptLegend showFurigana={furigana} />}
       </div>
       <Comparison lesson={lesson} view={compare ? 'pair' : register} register={register} index={index}
-        furigana={furigana} romaji={romaji} canPlay={voice} onReplay={start} onLookup={lookup} />
+        furigana={furigana} romaji={romaji} scriptColors={scriptColors}
+        readingRange={playing ? readingRange : null}
+        canPlay={voice} onReplay={start} onLookup={lookup} />
       <Button onClick={finish} disabled={saving}>{t('completeShadow')}<ArrowRight size={17} /></Button>
       {token && <DictionaryDrawer token={token} onClose={() => setToken(undefined)} />}
     </section>

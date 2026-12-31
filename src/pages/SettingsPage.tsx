@@ -29,6 +29,7 @@ function StudyDefaults() {
   const { activeJlpt, updatePreferences } = useSession()
   const [ruby, setRuby] = useState(() => readChoice('furigana', rubyModes, 'auto'))
   const [romaji, setRomaji] = useState(() => readChoice('romaji', ['off', 'on'] as const, 'off'))
+  const [scriptColors, setScriptColors] = useState(() => readChoice('script_colors', ['off', 'on'] as const, 'on'))
   return <Panel title={t('studyDefaults')}>
     <div className={row}>{t('language')}
       <SegmentedControl label={t('language')} value={lang} onChange={setLang}
@@ -51,6 +52,10 @@ function StudyDefaults() {
     <div className={row}>Romaji
       <SegmentedControl label="Romaji" value={romaji} options={[{ value: 'off', label: t('off') }, { value: 'on', label: t('on') }]}
         onChange={v => { setRomaji(v); saveChoice('romaji', v) }} />
+    </div>
+    <div className={row}>{t('scriptColors')}
+      <SegmentedControl label={t('scriptColors')} value={scriptColors} options={[{ value: 'off', label: t('off') }, { value: 'on', label: t('on') }]}
+        onChange={v => { setScriptColors(v); saveChoice('script_colors', v) }} />
     </div>
   </Panel>
 }
@@ -87,7 +92,11 @@ function AudioSettings() {
     </label>
     <Button disabled={!voices.length} onClick={() => {
       setFailed(false)
-      speakJapanese('こんにちは、日本語の練習を始めましょう。', { onError: () => setFailed(true) })
+      speakJapanese('こんにちは、日本語の練習を始めましょう。', {
+        rate: speed ? Number(speed) : undefined,
+        voiceURI: voiceURI || undefined,
+        onError: () => setFailed(true),
+      })
     }}><Volume2 size={16} />{t('testVoice')}</Button>
     {(!voices.length || failed) && <p role="status" className="text-secondary">{t('ttsMissing')}</p>}
   </Panel>

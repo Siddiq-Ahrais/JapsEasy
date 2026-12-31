@@ -1,12 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowRight, Check, RotateCcw, Send, Volume2 } from 'lucide-react'
+import { ArrowRight, Check, RotateCcw, Send, Square, Volume2 } from 'lucide-react'
 import { useI18n } from '../../i18n/useI18n'
 import { api, ApiFailure } from '../../lib/api'
 import { readByok } from '../../lib/byok'
+import type { ReadingRange } from '../../lib/japaneseScript'
+import { numericAudioRates, readRate, readScriptColors } from '../../lib/storage'
 import { speakJapanese, stopSpeaking, useJapaneseVoice } from '../../lib/tts'
 import { useSession } from '../../state/useSession'
 import type { ChatStartResponse, ParsedAssistantTurn } from '../../types/api'
 import type { LessonModule, RegisterMode } from '../../types/curriculum'
+import { ScriptLegend, ScriptText } from '../japanese/ScriptText'
 import { Button } from '../ui/Button'
 import { Card } from '../ui/Card'
 import { SegmentedControl } from '../ui/SegmentedControl'
@@ -30,9 +33,25 @@ function plain(value: string) {
     .replace(/[|`*#_]/g, '').trim()
 }
 
-function Assistant({ reply, autoEnglish, selection }: {
+function Assistant({
+  id,
+  reply,
+  autoEnglish,
+  scriptColors,
+  isSpeaking,
+  readingRange,
+  onPlay,
+  onStop,
+  selection,
+}: {
+  id: string
   reply: ParsedAssistantTurn
   autoEnglish: boolean
+  scriptColors: boolean
+  isSpeaking: boolean
+  readingRange: ReadingRange | null
+  onPlay: (id: string, text: string, onError: () => void) => void
+  onStop: () => void
   selection?: { count: number, selected: boolean, toggle: () => void }
 }) {
   const { t } = useI18n()
@@ -42,11 +61,26 @@ function Assistant({ reply, autoEnglish, selection }: {
   const ja = plain(reply.ja)
   return (
     <Card className="space-y-3 p-4 sm:p-5">
-      <p className="jp-text select-text text-xl" lang="ja">{ja}</p>
+      <ScriptText
+        text={ja}
+        scriptColors={scriptColors}
+        readingRange={isSpeaking ? readingRange : null}
+        className="select-text text-xl"
+      />
       <div className="flex flex-wrap gap-4">
-        <button disabled={!voice} className="flex items-center gap-2 text-sm font-semibold text-indigo disabled:opacity-50"
-          onClick={() => speakJapanese(ja, { onStart: () => setFailed(false), onError: () => setFailed(true) })}>
-          <Volume2 size={17} />{t('replay')}
+        <button
+          disabled={!voice}
+          className="flex items-center gap-2 text-sm font-semibold text-indigo disabled:opacity-50"
+          onClick={() => {
+            if (isSpeaking) {
+              onStop()
+            } else {
+              setFailed(false)
+              onPlay(id, ja, () => setFailed(true))
+            }
+          }}
+        >
+          {isSpeaking ? <><Square size={15} />{t('stop')}</> : <><Volume2 size={17} />{t('replay')}</>}
         </button>
         <button aria-expanded={english} className="text-link" onClick={() => setEnglish(!english)}>
           {t(english ? 'hideEnglish' : 'showEnglish')}
@@ -86,6 +120,10 @@ function Conversation({ lesson, onComplete, register, reset }: Props & {
   const [nodeId, setNodeId] = useState<string | null>(tree.startNodeId)
   const [complete, setComplete] = useState(false)
   const [draft, setDraft] = useState('')
+  const [rate, setRate] = useState(() => readRate())
+  const [scriptColors, setScriptColors] = useState(readScriptColors)
+  const [speakingId, setSpeakingId] = useState<string | null>(null)
+  const [readingRange, setReadingRange] = useState<ReadingRange | null>(null)
   const mounted = useRef(false)
   const latest = useRef<HTMLDivElement>(null)
   const start = useRef<Promise<ChatStartResponse> | null>(null)
@@ -116,6 +154,35 @@ function Conversation({ lesson, onComplete, register, reset }: Props & {
     if (turns.length) latest.current?.scrollIntoView({ block: 'start' })
   }, [turns.length])
 
+  function stopSpeech() {
+    stopSpeaking()
+    setSpeakingId(null)
+    setReadingRange(null)
+  }
+
+  function playReply(messageId: string, text: string, onFailed: () => void) {
+    setSpeakingId(messageId)
+    setReadingRange(null)
+    speakJapanese(text, {
+      rate,
+      pitch: partner.ttsHint.pitch,
+      onProgress: range => {
+        if (mounted.current) setReadingRange(range)
+      },
+      onEnd: () => {
+        if (!mounted.current) return
+        setSpeakingId(null)
+        setReadingRange(null)
+      },
+      onError: () => {
+        if (!mounted.current) return
+        setSpeakingId(null)
+        setReadingRange(null)
+        onFailed()
+      },
+    })
+  }
+
   function toggleFix({ assistant, user_text_ja }: Exchange, active: boolean) {
     const list = active
       ? selected.filter(item => item.fix !== assistant.fix || item.user_text_ja !== user_text_ja)
@@ -133,7 +200,7 @@ function Conversation({ lesson, onComplete, register, reset }: Props & {
     if (busy || complete || !text || text.length > 320) return
     const byok = readByok()
     if (byok && text.includes(byok.apiKey)) { setKeyRejected(true); return }
-    stopSpeaking()
+    stopSpeech()
     setBusy(true)
     setKeyRejected(false)
     // A live conversation can outlast the guided tree. If connectivity drops
@@ -189,7 +256,7 @@ function Conversation({ lesson, onComplete, register, reset }: Props & {
   }
 
   async function finish() {
-    stopSpeaking()
+    stopSpeech()
     setBusy(true)
     const natural = turns.filter(row => row.assistant.fix.toLowerCase() === 'ok').length
     const score = Math.round(100 * natural / turns.length)
@@ -213,20 +280,56 @@ function Conversation({ lesson, onComplete, register, reset }: Props & {
             ? <SegmentedControl<RegisterMode> label={t('usage')} value={register} onChange={reset}
               options={[{ value: 'teineigo', label: 'Teineigo' }, { value: 'futsuukei', label: 'Futsuukei' }]} />
             : <span className="font-semibold">{t(register === 'teineigo' ? 'polite' : 'casual')}</span>}
-          {turns.length > 0 && <button disabled={busy} className="text-link" onClick={() => reset(register)}>
-            <RotateCcw size={15} />{t('restartChat')}
-          </button>}
+          <div className="flex flex-wrap items-center gap-4 text-sm">
+            <label className="inline-flex items-center gap-1.5 font-semibold">
+              <input type="checkbox" checked={scriptColors} onChange={e => setScriptColors(e.target.checked)} />
+              {t('scriptColors')}
+            </label>
+            <label className="inline-flex items-center gap-2 text-xs font-semibold text-secondary">
+              {t('speed')}
+              <select
+                value={rate}
+                className="rounded-lg border border-hairline bg-surface px-2 py-1.5 text-sm text-ink tabular-nums"
+                onChange={event => { stopSpeech(); setRate(Number(event.target.value)) }}
+              >
+                {numericAudioRates.map(n => <option key={n} value={n}>{n === 1 ? '1.0' : n}x</option>)}
+              </select>
+            </label>
+            {turns.length > 0 && <button disabled={busy} className="text-link" onClick={() => reset(register)}>
+              <RotateCcw size={15} />{t('restartChat')}
+            </button>}
+          </div>
         </div>
         <div className="border-t border-hairline pt-2"><QuotaBar /></div>
       </Card>
-      <Assistant reply={opening} autoEnglish={jlpt_level === 'N5'} />
+      {scriptColors && <ScriptLegend showFurigana={false} showParticle={false} />}
+      <Assistant
+        id="opening"
+        reply={opening}
+        autoEnglish={jlpt_level === 'N5'}
+        scriptColors={scriptColors}
+        isSpeaking={speakingId === 'opening'}
+        readingRange={readingRange}
+        onPlay={playReply}
+        onStop={stopSpeech}
+      />
       {turns.map((exchange, i) => {
         const active = selected.some(item => item.user_text_ja === exchange.user_text_ja && item.fix === exchange.assistant.fix)
+        const msgId = 'turn-' + i
         return (
           <div key={i} className="scroll-mt-8 space-y-3" ref={i === turns.length - 1 ? latest : null}>
             <p className="jp-text ml-auto w-fit max-w-[90%] rounded-lg bg-indigo-soft px-4 py-2 text-lg text-indigo" lang="ja">{exchange.user_text_ja}</p>
-            <Assistant reply={exchange.assistant} autoEnglish={jlpt_level === 'N5'}
-              selection={{ count: selected.length, selected: active, toggle: () => toggleFix(exchange, active) }} />
+            <Assistant
+              id={msgId}
+              reply={exchange.assistant}
+              autoEnglish={jlpt_level === 'N5'}
+              scriptColors={scriptColors}
+              isSpeaking={speakingId === msgId}
+              readingRange={readingRange}
+              onPlay={playReply}
+              onStop={stopSpeech}
+              selection={{ count: selected.length, selected: active, toggle: () => toggleFix(exchange, active) }}
+            />
           </div>
         )
       })}
@@ -240,7 +343,7 @@ function Conversation({ lesson, onComplete, register, reset }: Props & {
           {node.options.map(option => (
             <button key={option.id} disabled={busy} onClick={() => void send(option.userPrompt_ja)}
               className="block w-full rounded-lg border border-hairline bg-surface px-4 py-2 text-left hover:border-indigo disabled:opacity-50">
-              <span lang="ja" className="jp-text block text-lg">{option.userPrompt_ja}</span>
+              <ScriptText as="span" text={option.userPrompt_ja} scriptColors={scriptColors} className="block text-lg" />
               <span className="text-sm text-secondary">{option[`userPrompt_${lang}`]}</span>
             </button>
           ))}

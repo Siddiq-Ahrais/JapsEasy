@@ -18,6 +18,28 @@
   --semantic-sage: #2A6B4B;
   --semantic-ochre: #A86812;
   --semantic-ochre-soft: #FBF3E4;
+
+  /* 8-variant Japanese script palette (Washi Light) */
+  --jp-kanji: #9A4D00;
+  --jp-furigana: #A6520B;
+  --jp-hiragana: #1A1D24;
+  --jp-dakuten: #1D4ED8;
+  --jp-katakana: #0E7490;
+  --jp-komoji: #BE185D;
+  --jp-particle: #166534;
+  --jp-punct: #666C7A;
+
+  /* High-contrast active TTS highlight (Washi Light) */
+  --jp-reading-bg: #181B22;
+  --jp-reading-ink: #FFF7D6;
+  --jp-reading-rt: #181B22;
+  --jp-reading-ring: rgba(36, 59, 107, 0.25);
+  --jp-active-line-kanji: #F59E0B;
+  --jp-active-line-hiragana: #60A5FA;
+  --jp-active-line-dakuten: #93C5FD;
+  --jp-active-line-katakana: #22D3EE;
+  --jp-active-line-komoji: #F472B6;
+  --jp-active-line-particle: #4ADE80;
 }
 
 :root.dark {
@@ -37,16 +59,38 @@
   --semantic-sage: #54B987;
   --semantic-ochre: #E2A23B;
   --semantic-ochre-soft: #2F2516;
+
+  /* 8-variant Japanese script palette (Sumi Dark) */
+  --jp-kanji: #F6C86E;
+  --jp-furigana: #F0B982;
+  --jp-hiragana: #EDF2FA;
+  --jp-dakuten: #99C2FF;
+  --jp-katakana: #5CE1E6;
+  --jp-komoji: #F48FB1;
+  --jp-particle: #6EE7A8;
+  --jp-punct: #8A92A3;
+
+  /* High-contrast active TTS highlight (Sumi Dark) */
+  --jp-reading-bg: #FFE066;
+  --jp-reading-ink: #0E1117;
+  --jp-reading-rt: #FFE066;
+  --jp-reading-ring: rgba(255, 224, 102, 0.34);
+  --jp-active-line-kanji: #B45309;
+  --jp-active-line-hiragana: #1D4ED8;
+  --jp-active-line-dakuten: #2563EB;
+  --jp-active-line-katakana: #0E7490;
+  --jp-active-line-komoji: #BE185D;
+  --jp-active-line-particle: #15803D;
 }
 
 .jp-text, ruby {
   font-family: var(--font-jp);
-  line-height: 2.05;
+  line-height: 2.15;
   ruby-position: over;
 }
 
 @media (width < 1024px) {
-  .jp-text, ruby { line-height: 1.95; }
+  .jp-text, ruby { line-height: 2.02; }
 }
 
 rt {
@@ -54,4 +98,50 @@ rt {
   color: var(--ink-secondary);
   font-weight: 500;
   user-select: none;
+}
+
+.jp-unit {
+  display: inline;
+  border-radius: 4px;
+  transition: background-color 80ms ease, color 80ms ease, opacity 110ms ease, box-shadow 80ms ease;
+}
+
+.jp-colored .jp-unit[data-variant="kanji"]    { color: var(--jp-kanji); font-weight: 600; }
+.jp-colored .jp-unit[data-variant="hiragana"] { color: var(--jp-hiragana); }
+.jp-colored .jp-unit[data-variant="dakuten"]  { color: var(--jp-dakuten); }
+.jp-colored .jp-unit[data-variant="katakana"] { color: var(--jp-katakana); }
+.jp-colored .jp-unit[data-variant="komoji"]   { color: var(--jp-komoji); font-weight: 600; }
+.jp-colored .jp-unit[data-variant="particle"] { color: var(--jp-particle); font-weight: 500; }
+.jp-colored .jp-unit[data-variant="punct"]    { color: var(--jp-punct); }
+.jp-colored .jp-unit[data-variant="other"]    { color: var(--jp-hiragana); }
+.jp-colored .jp-unit rt                       { color: var(--jp-furigana); font-weight: 600; }
+
+.jp-reading .jp-unit[data-reading="unread"] { opacity: 0.38; }
+.jp-reading .jp-unit[data-reading="past"]   { opacity: 0.64; }
+
+.jp-reading .jp-unit[data-reading="active"] {
+  opacity: 1;
+  background-color: var(--jp-reading-bg);
+  color: var(--jp-reading-ink);
+  font-weight: 700;
+  box-shadow: 0 0 0 2px var(--jp-reading-bg), 0 0 0 4px var(--jp-reading-ring);
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--jp-active-line-hiragana);
+}
+
+.jp-reading .jp-unit[data-reading="active"][data-variant="kanji"]    { text-decoration-color: var(--jp-active-line-kanji); }
+.jp-reading .jp-unit[data-reading="active"][data-variant="dakuten"]  { text-decoration-color: var(--jp-active-line-dakuten); }
+.jp-reading .jp-unit[data-reading="active"][data-variant="katakana"] { text-decoration-color: var(--jp-active-line-katakana); }
+.jp-reading .jp-unit[data-reading="active"][data-variant="komoji"]   { text-decoration-color: var(--jp-active-line-komoji); }
+.jp-reading .jp-unit[data-reading="active"][data-variant="particle"] { text-decoration-color: var(--jp-active-line-particle); }
+
+.jp-reading .jp-unit[data-reading="active"] rt {
+  color: var(--jp-reading-rt);
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jp-unit { transition: none; }
 }

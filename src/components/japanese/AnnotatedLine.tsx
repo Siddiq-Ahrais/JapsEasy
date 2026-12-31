@@ -1,7 +1,8 @@
 import { RotateCcw } from 'lucide-react'
 import { useI18n } from '../../i18n/useI18n'
+import type { ReadingRange } from '../../lib/japaneseScript'
 import type { DialogTurn, RegisterMode, TokenSegment } from '../../types/curriculum'
-import { RubyToken } from './RubyToken'
+import { TokenizedJapanese } from './RubyToken'
 
 type Props = {
   turn: DialogTurn
@@ -10,6 +11,8 @@ type Props = {
   active: boolean
   furigana: boolean
   romaji: boolean
+  scriptColors?: boolean
+  readingRange?: ReadingRange | null
   translations: boolean
   showTip?: boolean
   canPlay: boolean
@@ -17,7 +20,21 @@ type Props = {
   onLookup: (token: TokenSegment) => void
 }
 
-export function AnnotatedLine({ turn, speaker, register, active, furigana, romaji, translations, showTip = true, canPlay, onReplay, onLookup }: Props) {
+export function AnnotatedLine({
+  turn,
+  speaker,
+  register,
+  active,
+  furigana,
+  romaji,
+  scriptColors = true,
+  readingRange,
+  translations,
+  showTip = true,
+  canPlay,
+  onReplay,
+  onLookup,
+}: Props) {
   const { t, lang } = useI18n()
   const variant = turn.dualRegister[register]
   return (
@@ -28,9 +45,14 @@ export function AnnotatedLine({ turn, speaker, register, active, furigana, romaj
           <RotateCcw size={15} />{t('replay')}
         </button>
       </div>
-      <p className="jp-text text-xl sm:text-2xl" lang="ja">
-        {variant.tokens.map((token, i) => <RubyToken key={i} token={token} furigana={furigana} onLookup={onLookup} />)}
-      </p>
+      <TokenizedJapanese
+        tokens={variant.tokens}
+        furigana={furigana}
+        scriptColors={scriptColors}
+        readingRange={readingRange}
+        className="text-xl sm:text-2xl"
+        onLookup={onLookup}
+      />
       {romaji && <p lang="ja-Latn" className="text-sm leading-6 text-secondary">{variant.romaji}</p>}
       {translations && <div className="space-y-1 pt-2 text-sm leading-6">
         <p lang="en"><b className="mr-2 text-secondary">EN</b>{turn.en}</p>

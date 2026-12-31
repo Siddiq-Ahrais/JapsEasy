@@ -1,13 +1,15 @@
-import { readChoice, readFurigana, readRate } from '../../lib/storage'
+import { numericAudioRates, readChoice, readFurigana, readRate, readScriptColors } from '../../lib/storage'
 import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play, RotateCcw, Square } from 'lucide-react'
 import { useI18n } from '../../i18n/useI18n'
 import { useSession } from '../../state/useSession'
 import { useDictionary } from '../../lib/dictionary'
+import type { ReadingRange } from '../../lib/japaneseScript'
 import { pauseSpeaking, speakJapanese, stopSpeaking, useJapaneseVoice } from '../../lib/tts'
 import type { LessonModule, TokenSegment } from '../../types/curriculum'
 import { AnnotatedLine } from '../japanese/AnnotatedLine'
 import { DictionaryDrawer } from '../japanese/DictionaryDrawer'
+import { ScriptLegend } from '../japanese/ScriptText'
 import { Button } from '../ui/Button'
 import { Card } from '../ui/Card'
 import { SegmentedControl } from '../ui/SegmentedControl'
@@ -24,10 +26,12 @@ export function Step1Listening({ lesson, onComplete }: Props) {
   const [pass, setPass] = useState<typeof passes[number]>('noText')
   const [furigana, setFurigana] = useState(() => readFurigana(lesson.jlpt_level))
   const [romaji, setRomaji] = useState(() => readChoice('romaji', ['off', 'on'], 'off') === 'on')
+  const [scriptColors, setScriptColors] = useState(readScriptColors)
   const [token, setToken] = useState<TokenSegment>()
   const [line, setLine] = useState(0)
   const [rate, setRate] = useState(() => readRate(rates[lesson.jlpt_level]))
   const [state, setState] = useState<'idle' | 'playing' | 'paused' | 'failed'>('idle')
+  const [readingRange, setReadingRange] = useState<ReadingRange | null>(null)
   const [saving, setSaving] = useState(false)
   const mounted = useRef(false)
   const { turns, speakers } = lesson
@@ -45,16 +49,30 @@ export function Step1Listening({ lesson, onComplete }: Props) {
 
   function stop() {
     stopSpeaking()
+    setReadingRange(null)
     setState('idle')
   }
 
   function play(index: number, sequence = false) {
+    const teineigo = turns[index].dualRegister.teineigo
     setLine(index)
     setState('playing')
-    speakJapanese(turns[index].dualRegister.teineigo.text_ja, {
-      rate, pitch: speaker(index).ttsHint.pitch,
-      onError: () => setState('failed'),
+    setReadingRange(null)
+    speakJapanese(teineigo.text_ja, {
+      rate,
+      pitch: speaker(index).ttsHint.pitch,
+      tokens: teineigo.tokens,
+      onProgress: range => {
+        if (mounted.current) setReadingRange(range)
+      },
+      onError: () => {
+        if (!mounted.current) return
+        setReadingRange(null)
+        setState('failed')
+      },
       onEnd: () => {
+        if (!mounted.current) return
+        setReadingRange(null)
         if (sequence && index + 1 < turns.length) play(index + 1, true)
         else setState('idle')
       },
@@ -90,7 +108,7 @@ export function Step1Listening({ lesson, onComplete }: Props) {
             {t('speed')}
             <select value={rate} className="rounded-lg border border-hairline bg-surface p-2 text-sm text-ink tabular-nums"
               onChange={event => { stop(); setRate(Number(event.target.value)) }}>
-              {[0.75, 0.85, 0.95, 1, 1.15].map(n => <option key={n} value={n}>{n === 1 ? '1.0' : n}x</option>)}
+              {numericAudioRates.map(n => <option key={n} value={n}>{n === 1 ? '1.0' : n}x</option>)}
             </select>
           </label>
         </div>
@@ -115,13 +133,19 @@ export function Step1Listening({ lesson, onComplete }: Props) {
         {(!voice || state === 'failed') && <p role="status" className="text-center text-sm text-secondary">{t('ttsMissing')}</p>}
       </Card>
       {pass !== 'noText' && <>
-        <div className="flex gap-5 text-sm font-semibold">
-          <label><input type="checkbox" checked={furigana} onChange={e => setFurigana(e.target.checked)} /> Furigana</label>
-          <label><input type="checkbox" checked={romaji} onChange={e => setRomaji(e.target.checked)} /> Romaji</label>
+        <div className="space-y-2.5">
+          <div className="flex flex-wrap gap-5 text-sm font-semibold">
+            <label className="inline-flex items-center gap-1.5"><input type="checkbox" checked={furigana} onChange={e => setFurigana(e.target.checked)} /> Furigana</label>
+            <label className="inline-flex items-center gap-1.5"><input type="checkbox" checked={romaji} onChange={e => setRomaji(e.target.checked)} /> Romaji</label>
+            <label className="inline-flex items-center gap-1.5"><input type="checkbox" checked={scriptColors} onChange={e => setScriptColors(e.target.checked)} /> {t('scriptColors')}</label>
+          </div>
+          {scriptColors && <ScriptLegend showFurigana={furigana} />}
         </div>
         <Card className="divide-y divide-hairline overflow-hidden">
           {turns.map((turn, i) => <AnnotatedLine key={turn.turnNo} turn={turn} speaker={speaker(i).name_romaji}
-            register="teineigo" active={line === i} furigana={furigana} romaji={romaji} translations={pass === 'meaning'}
+            register="teineigo" active={line === i} furigana={furigana} romaji={romaji}
+            scriptColors={scriptColors} readingRange={playing && line === i ? readingRange : null}
+            translations={pass === 'meaning'}
             canPlay={voice} onReplay={() => play(i)} onLookup={word => { stop(); setToken(word) }} />)}
         </Card>
       </>}
