@@ -24,12 +24,16 @@ export interface StrokeEvaluation {
 
 let strokeMap: Record<string, string[]> = {}
 let loading: Promise<void> | undefined
+let advancedLoading: Promise<void> | undefined
+let advancedReady = false
 
 export function loadStrokeCatalog() {
   loading ??= fetch('/data/strokes.json').then(async response => {
     if (!response.ok) throw new Error('Stroke catalog unavailable')
     const file: StrokeCatalogFile = await response.json()
-    strokeMap = file.strokes ?? {}
+    strokeMap = { ...(file.strokes ?? {}) }
+    advancedReady = false
+    advancedLoading = undefined
   }).catch(error => {
     loading = undefined
     throw error
@@ -37,12 +41,28 @@ export function loadStrokeCatalog() {
   return loading
 }
 
+export function loadAdvancedStrokeCatalog() {
+  advancedLoading ??= loadStrokeCatalog().then(async () => {
+    const response = await fetch('/data/strokes-n2-n1.json')
+    if (!response.ok) throw new Error('Advanced N2-N1 stroke catalog unavailable')
+    const file: StrokeCatalogFile = await response.json()
+    strokeMap = { ...strokeMap, ...(file.strokes ?? {}) }
+    advancedReady = true
+  }).catch(error => {
+    advancedLoading = undefined
+    throw error
+  })
+  return advancedLoading
+}
+
 export function getCharacterStrokes(char: string): string[] {
   return strokeMap[char] ?? []
 }
 
-export function useStrokeCatalog() {
+export function useStrokeCatalog(includeAdvanced = false) {
   const [status, setStatus] = useState(Object.keys(strokeMap).length ? 'ready' : 'loading')
+  const [advTick, setAdvTick] = useState(0)
+
   useEffect(() => {
     let live = true
     loadStrokeCatalog().then(
@@ -51,6 +71,18 @@ export function useStrokeCatalog() {
     )
     return () => { live = false }
   }, [])
+
+  useEffect(() => {
+    if (!includeAdvanced || advancedReady) return
+    let live = true
+    loadAdvancedStrokeCatalog().then(
+      () => { if (live) setAdvTick(v => v + 1) },
+      () => { /* Base Kana + N5-N3 strokes remain usable. */ },
+    )
+    return () => { live = false }
+  }, [includeAdvanced])
+
+  void advTick
   return status
 }
 

@@ -198,10 +198,12 @@ export const SrsItemCreateInputSchema = z.strictObject({
 });
 
 export const SaveSrsItemsRequestSchema = z.strictObject({
-  lesson_id: LessonIdSchema.regex(/^(dictionary|n5-0[1-6]|n[34]-0[1-5])$/),
-  jlpt_level: ActiveMvpJlptSchema,
+  lesson_id: LessonIdSchema.regex(/^(dictionary|lpk-(?:objects|n[1-5])|n5-0[1-6]|n[34]-0[1-5])$/),
+  jlpt_level: JlptLevelSchema,
   items: z.array(SrsItemCreateInputSchema).min(1).max(3), // PRD strict max 3 cards
-}).refine(v => v.lesson_id === "dictionary" || v.lesson_id.startsWith(v.jlpt_level.toLowerCase() + "-"));
+}).refine(
+  v => v.lesson_id === "dictionary" || v.lesson_id.startsWith("lpk-") || v.lesson_id.startsWith(v.jlpt_level.toLowerCase() + "-"),
+);
 
 export const SaveSrsItemsResponseSchema = z.object({
   saved_count: z.number().int().min(1).max(3),
@@ -234,7 +236,7 @@ export const SubmitSrsReviewResponseSchema = z.object({
 
 function srsQuery(initial: number, max: number) {
   return z.object({
-    jlpt: ActiveMvpJlptSchema.optional(),
+    jlpt: JlptLevelSchema.optional(),
     limit: z.coerce.number().int().transform(n => Math.max(1, Math.min(max, n))).default(initial),
   });
 }

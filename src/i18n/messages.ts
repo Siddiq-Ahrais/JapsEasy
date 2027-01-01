@@ -355,7 +355,7 @@ export const messages = {
   homeWritingHint: { id: 'Kenali Hiragana, Katakana, Kanji & urutan goresannya', en: 'Learn Hiragana, Katakana, Kanji & stroke order' },
   homeDailyHint: { id: 'Metode LPK: 50 benda sekitar & siklus 2 hari kata → kalimat', en: 'LPK method: 50 everyday objects & 2-day word → sentence cycle' },
   writingTitle: { id: 'Pengenalan Aksara & Latihan Menulis', en: 'Japanese Script & Writing Studio' },
-  writingSubtitle: { id: 'Pelajari bentuk huruf Hiragana, Katakana, dan Kanji N5–N3, ikuti urutan goresannya, lalu gambar langsung di kanvas.', en: 'Learn Hiragana, Katakana, and JLPT N5–N3 Kanji, follow official stroke order, and draw directly on the canvas.' },
+  writingSubtitle: { id: 'Pelajari bentuk huruf Hiragana, Katakana, dan Kanji N5–N1, ikuti urutan goresannya, lalu gambar langsung di kanvas.', en: 'Learn Hiragana, Katakana, and JLPT N5–N1 Kanji, follow official stroke order, and draw directly on the canvas.' },
   writePracticed: { id: 'Sudah dilatih', en: 'Practiced' },
   writeStrokeGuide: { id: 'Urutan goresan', en: 'Stroke order' },
   writeStrokeCount: { id: 'Goresan {current} / {total}', en: 'Stroke {current} / {total}' },
@@ -399,6 +399,18 @@ export const messages = {
   lpkCheckSentence: { id: 'Cek kalimat', en: 'Check' },
   lpkSentenceGood: { id: 'Bagus! Kata「{word}」sudah dipakai dalam kalimatmu.', en: 'Nice! You used 「{word}」 in your sentence.' },
   lpkSentenceMissing: { id: 'Sertakan kata「{word}」(kanji atau kana) di dalam kalimatmu.', en: 'Include 「{word}」 (kanji or kana) in your sentence.' },
+  pitchAccent: { id: 'Aksen nada Tokyo (Kanjium)', en: 'Tokyo pitch accent (Kanjium)' },
+  pitchAlt: { id: 'alternatif', en: 'alt' },
+  pitchParticleHint: { id: 'Pola nada pada partikel berikutnya (mis. が)', en: 'Pitch height of the following particle (e.g. が)' },
+  synonymsTitle: { id: 'Klaster sinonim terkait (Ruigigo · OMW)', en: 'Related synonym clusters (Ruigigo · OMW)' },
+  synonymsShared: { id: 'Makna bersama', en: 'Shared sense' },
+  loadingN2N1: { id: 'Memuat paket JLPT N2–N1…', en: 'Loading JLPT N2–N1 pack…' },
+  n2n1ReadyBadge: { id: 'Database Kamus, Kanji, Tata Bahasa & Goresan N2–N1 sudah aktif', en: 'N2–N1 Dictionary, Kanji, Grammar & Strokes are live' },
+  cefrDec2025N2: { id: 'Acuan resmi JLPT–CEFR (Des 2025): skor 90–111 = B1, skor ≥ 112 = B2 (minimal 19/60 tiap seksi).', en: 'Official JLPT–CEFR mapping (Dec 2025): score 90–111 = B1, score ≥ 112 = B2 (min 19/60 per section).' },
+  cefrDec2025N1: { id: 'Acuan resmi JLPT–CEFR (Des 2025): skor 100–141 = B2, skor ≥ 142 = C1 (minimal 19/60 tiap seksi).', en: 'Official JLPT–CEFR mapping (Dec 2025): score 100–141 = B2, score ≥ 142 = C1 (min 19/60 per section).' },
+  exploreN2N1Dict: { id: 'Buka Kamus {level}', en: 'Explore {level} Dictionary' },
+  exploreN2N1Write: { id: 'Latih Kanji {level}', en: 'Practice {level} Kanji' },
+  exploreN2N1Drill: { id: '50 Kata {level}', en: '{level} 50-Word Drill' },
 } satisfies Record<string, Record<Language, string>>
 
 export type MessageKey = keyof typeof messages

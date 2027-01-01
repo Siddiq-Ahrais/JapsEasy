@@ -75,6 +75,23 @@ export function LevelDetailPage() {
           <section className="space-y-4 rounded-[10px] border border-hairline bg-subtle p-5">
             <h2 className="eyebrow">Roadmap · {t('plannedTracks')}</h2>
             <p>{t('plannedHint')}</p>
+            <p className="rounded-lg border border-hairline bg-surface px-3 py-2 text-xs leading-5 text-secondary">
+              {t(level === 'N2' ? 'cefrDec2025N2' : 'cefrDec2025N1')}
+            </p>
+            <div className="space-y-2 border-t border-hairline pt-3">
+              <p className="text-xs font-semibold text-sage">{t('n2n1ReadyBadge')}</p>
+              <div className="flex flex-wrap gap-3 text-sm">
+                <Link className="text-link" to={`/dictionary?level=${level}`}>
+                  {t('exploreN2N1Dict', { level })}<ArrowRight size={15} />
+                </Link>
+                <Link className="text-link" to={`/writing?level=${level}`}>
+                  {t('exploreN2N1Write', { level })}<ArrowRight size={15} />
+                </Link>
+                <Link className="text-link" to={`/daily-drill?track=${level}`}>
+                  {t('exploreN2N1Drill', { level })}<ArrowRight size={15} />
+                </Link>
+              </div>
+            </div>
             <p className="text-sm leading-6 text-secondary tabular-nums">{modules[0].prerequisiteRule[`description_${lang}`]}</p>
             <RoadmapReadiness key={level} level={level} detail />
           </section>

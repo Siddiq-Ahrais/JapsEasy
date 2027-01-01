@@ -1,17 +1,20 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { PenTool, Search, Volume2 } from 'lucide-react'
 import { useI18n } from '../i18n/useI18n'
 import {
   searchDictionary,
   searchGrammar,
   searchKanji,
+  useAdvancedDictionaryStatus,
+  useAdvancedGrammarStatus,
+  useAdvancedKanjiStatus,
   useDictionary,
   useGrammarCatalog,
   useKanjiCatalog,
 } from '../lib/dictionary'
 import { speakJapanese, stopSpeaking, useJapaneseVoice } from '../lib/tts'
-import type { DictEntry, DictFilter, GrammarEntry, KanjiCatalogEntry } from '../types/dictionary'
+import type { DictEntry, DictFilter, GrammarEntry, JlptCatalogFilter, KanjiCatalogEntry } from '../types/dictionary'
 import { DictionaryCredit, DictionaryDetail, DictionaryDrawer } from '../components/japanese/DictionaryDrawer'
 import { Card } from '../components/ui/Card'
 import { Drawer } from '../components/ui/Drawer'
@@ -19,10 +22,9 @@ import { JlptSeal } from '../components/ui/JlptSeal'
 import { SegmentedControl } from '../components/ui/SegmentedControl'
 
 type DictTab = 'vocab' | 'kanji' | 'grammar'
-type JlptFilter = 'all' | 'N5' | 'N4' | 'N3'
 
-const vocabFilters: readonly DictFilter[] = ['all', 'lesson', 'N5', 'N4', 'N3', 'casual', 'polite']
-const levelFilters: readonly JlptFilter[] = ['all', 'N5', 'N4', 'N3']
+const vocabFilters: readonly DictFilter[] = ['all', 'lesson', 'N5', 'N4', 'N3', 'N2', 'N1', 'casual', 'polite']
+const levelFilters: readonly JlptCatalogFilter[] = ['all', 'N5', 'N4', 'N3', 'N2', 'N1']
 const PAGE_SIZE = 80
 
 function renderFuriganaText(raw?: string) {
@@ -189,16 +191,39 @@ function GrammarDetailView({ grammar }: { grammar: GrammarEntry }) {
 
 export function DictionaryPage() {
   const { t, lang } = useI18n()
-  const [tab, setTab] = useState<DictTab>('vocab')
-  const vocabStatus = useDictionary()
-  const kanjiStatus = useKanjiCatalog(tab === 'kanji')
-  const grammarStatus = useGrammarCatalog(tab === 'grammar')
+  const [params] = useSearchParams()
+  const initialLevel = params.get('level')?.toUpperCase()
+  const initialTab = params.get('tab')
 
+  const [tab, setTab] = useState<DictTab>(() =>
+    initialTab === 'kanji' || initialTab === 'grammar' ? initialTab : 'vocab',
+  )
   const [input, setInput] = useState('')
   const [query, setQuery] = useState('')
-  const [vocabFilter, setVocabFilter] = useState<DictFilter>('all')
-  const [levelFilter, setLevelFilter] = useState<JlptFilter>('all')
+  const [vocabFilter, setVocabFilter] = useState<DictFilter>(() =>
+    initialLevel === 'N5' || initialLevel === 'N4' || initialLevel === 'N3' || initialLevel === 'N2' || initialLevel === 'N1'
+      ? initialLevel
+      : 'all',
+  )
+  const [levelFilter, setLevelFilter] = useState<JlptCatalogFilter>(() =>
+    initialLevel === 'N5' || initialLevel === 'N4' || initialLevel === 'N3' || initialLevel === 'N2' || initialLevel === 'N1'
+      ? initialLevel
+      : 'all',
+  )
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE)
+
+  const needAdvVocab = tab === 'vocab' && (
+    vocabFilter === 'N2' || vocabFilter === 'N1' || vocabFilter === 'all' || vocabFilter === 'casual' || vocabFilter === 'polite' || query.trim().length > 0
+  )
+  const needAdvKanji = tab === 'kanji' && (levelFilter === 'N2' || levelFilter === 'N1' || levelFilter === 'all' || query.trim().length > 0)
+  const needAdvGrammar = tab === 'grammar' && (levelFilter === 'N2' || levelFilter === 'N1' || levelFilter === 'all' || query.trim().length > 0)
+
+  const vocabStatus = useDictionary(needAdvVocab)
+  const advVocabStatus = useAdvancedDictionaryStatus(needAdvVocab)
+  const kanjiStatus = useKanjiCatalog(tab === 'kanji', needAdvKanji)
+  const advKanjiStatus = useAdvancedKanjiStatus(needAdvKanji)
+  const grammarStatus = useGrammarCatalog(tab === 'grammar', needAdvGrammar)
+  const advGrammarStatus = useAdvancedGrammarStatus(needAdvGrammar)
 
   const [selectedVocab, setSelectedVocab] = useState<DictEntry>()
   const [selectedKanji, setSelectedKanji] = useState<KanjiCatalogEntry>()
@@ -224,6 +249,7 @@ export function DictionaryPage() {
     setVocabFilter('all')
     setInput(word)
     setQuery(word)
+    setSelectedVocab(undefined)
     setVisibleCount(PAGE_SIZE)
     setOpenMobile(false)
   }
@@ -233,7 +259,14 @@ export function DictionaryPage() {
   const grammarRows = tab === 'grammar' ? searchGrammar(query, levelFilter) : []
 
   const totalMatches = tab === 'vocab' ? vocabRows.length : tab === 'kanji' ? kanjiRows.length : grammarRows.length
-  const status = tab === 'vocab' ? vocabStatus : tab === 'kanji' ? kanjiStatus : grammarStatus
+  const advLoading = (tab === 'vocab' && advVocabStatus === 'loading')
+    || (tab === 'kanji' && advKanjiStatus === 'loading')
+    || (tab === 'grammar' && advGrammarStatus === 'loading')
+  const waitingForAdvancedOnly = (tab === 'vocab' && (vocabFilter === 'N2' || vocabFilter === 'N1') && advVocabStatus === 'loading')
+    || (tab === 'kanji' && (levelFilter === 'N2' || levelFilter === 'N1') && advKanjiStatus === 'loading')
+    || (tab === 'grammar' && (levelFilter === 'N2' || levelFilter === 'N1') && advGrammarStatus === 'loading')
+  const baseStatus = tab === 'vocab' ? vocabStatus : tab === 'kanji' ? kanjiStatus : grammarStatus
+  const status = waitingForAdvancedOnly ? 'loading' : baseStatus
 
   const activeVocab = vocabRows.find(row => row === selectedVocab) ?? vocabRows[0]
   const activeKanji = kanjiRows.find(row => row === selectedKanji) ?? kanjiRows[0]
@@ -301,7 +334,7 @@ export function DictionaryPage() {
             </button>
           ))}
         <span role="status" className="ml-auto text-sm font-semibold text-secondary tabular-nums">
-          {t('matches')} · {totalMatches}
+          {advLoading && !waitingForAdvancedOnly ? `${t('loadingN2N1')} · ` : ''}{t('matches')} · {totalMatches}
         </span>
       </div>
 
@@ -349,10 +382,22 @@ export function DictionaryPage() {
             )}
           </Card>
           <Card className="hidden min-w-0 p-5 lg:block">
-            <DictionaryDetail contextLessonId="dictionary" key={activeVocab.id} word={activeVocab} entry={activeVocab} />
+            <DictionaryDetail
+              contextLessonId="dictionary"
+              key={activeVocab.id}
+              word={activeVocab}
+              entry={activeVocab}
+              onPickWord={jumpToVocabWord}
+              showSynonyms
+            />
           </Card>
           {openMobile && (
-            <DictionaryDrawer token={{ ...activeVocab, dictId: activeVocab.id }} onClose={() => setOpenMobile(false)} />
+            <DictionaryDrawer
+              token={{ ...activeVocab, dictId: activeVocab.id }}
+              onClose={() => setOpenMobile(false)}
+              onPickWord={jumpToVocabWord}
+              showSynonyms
+            />
           )}
         </div>
       ) : tab === 'kanji' && activeKanji ? (

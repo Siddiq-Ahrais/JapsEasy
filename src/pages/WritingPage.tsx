@@ -11,17 +11,18 @@ import {
   KATAKANA_ENTRIES,
 } from '../data/kana'
 import { useI18n } from '../i18n/useI18n'
-import { searchKanji, useKanjiCatalog } from '../lib/dictionary'
+import { searchKanji, useAdvancedKanjiStatus, useKanjiCatalog } from '../lib/dictionary'
 import { getCharacterStrokes, useStrokeCatalog } from '../lib/strokes'
+import type { JlptCatalogFilter } from '../types/dictionary'
 import { DictionaryCredit } from '../components/japanese/DictionaryDrawer'
 import { WritingStudio } from '../components/writing/WritingStudio'
 import { Card } from '../components/ui/Card'
 import { SegmentedControl } from '../components/ui/SegmentedControl'
 
 type ScriptTab = 'hiragana' | 'katakana' | 'kanji'
-type KanjiLevel = 'all' | 'N5' | 'N4' | 'N3'
 
 const PRACTICED_KEY = 'japseasy_writing_practiced_v1'
+const KANJI_PAGE_SIZE = 120
 
 function readPracticed(): Set<string> {
   try {
@@ -48,20 +49,33 @@ export function WritingPage() {
   const { t, lang } = useI18n()
   const [params, setParams] = useSearchParams()
   const charParam = params.get('char')
+  const levelParam = params.get('level')?.toUpperCase()
+  const initialKanjiLevel: JlptCatalogFilter =
+    levelParam === 'N5' || levelParam === 'N4' || levelParam === 'N3' || levelParam === 'N2' || levelParam === 'N1' || levelParam === 'ALL'
+      ? (levelParam === 'ALL' ? 'all' : levelParam)
+      : 'N5'
 
-  const [tab, setTab] = useState<ScriptTab>(() => detectInitialTab(charParam))
-  const [selectedChar, setSelectedChar] = useState<string>(() => charParam || 'あ')
+  const [tab, setTab] = useState<ScriptTab>(() =>
+    levelParam ? 'kanji' : detectInitialTab(charParam),
+  )
+  const [selectedChar, setSelectedChar] = useState<string>(() => charParam || (levelParam ? '党' : 'あ'))
   const [showDakuten, setShowDakuten] = useState(false)
-  const [kanjiLevel, setKanjiLevel] = useState<KanjiLevel>('N5')
+  const [kanjiLevel, setKanjiLevel] = useState<JlptCatalogFilter>(initialKanjiLevel)
   const [kanjiQuery, setKanjiQuery] = useState('')
+  const [kanjiVisible, setKanjiVisible] = useState(KANJI_PAGE_SIZE)
   const [practiced, setPracticed] = useState<Set<string>>(readPracticed)
 
-  const strokeStatus = useStrokeCatalog()
-  const kanjiStatus = useKanjiCatalog(tab === 'kanji' || detectInitialTab(charParam) === 'kanji')
+  const needAdvKanji = tab === 'kanji' && (
+    kanjiLevel === 'N2' || kanjiLevel === 'N1' || kanjiLevel === 'all' || kanjiQuery.trim().length > 0 || Boolean(charParam && !ALL_KANA_ENTRIES.some(k => k.char === charParam))
+  )
+  const strokeStatus = useStrokeCatalog(needAdvKanji || (Boolean(selectedChar) && !ALL_KANA_ENTRIES.some(k => k.char === selectedChar)))
+  const kanjiStatus = useKanjiCatalog(tab === 'kanji' || detectInitialTab(charParam) === 'kanji', needAdvKanji)
+  const advKanjiStatus = useAdvancedKanjiStatus(needAdvKanji)
 
   const kanjiRows = useMemo(
     () => (kanjiStatus === 'ready' ? searchKanji(kanjiQuery, kanjiLevel) : []),
-    [kanjiStatus, kanjiQuery, kanjiLevel],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [kanjiStatus, advKanjiStatus, kanjiQuery, kanjiLevel],
   )
   const allKanjiMap = useMemo(() => {
     const map = new Map<string, ReturnType<typeof searchKanji>[number]>()
@@ -69,7 +83,8 @@ export function WritingPage() {
       for (const k of searchKanji('', 'all')) map.set(k.char, k)
     }
     return map
-  }, [kanjiStatus])
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [kanjiStatus, advKanjiStatus])
 
   function chooseChar(ch: string, nextTab?: ScriptTab) {
     if (nextTab) setTab(nextTab)
@@ -124,7 +139,7 @@ export function WritingPage() {
           options={[
             { value: 'hiragana', label: `Hiragana (${hiraganaMastered}/46)` },
             { value: 'katakana', label: `Katakana (${katakanaMastered}/46)` },
-            { value: 'kanji', label: 'Kanji N5–N3' },
+            { value: 'kanji', label: 'Kanji N5–N1' },
           ]}
         />
       </div>
@@ -217,18 +232,18 @@ export function WritingPage() {
               <input
                 type="search"
                 value={kanjiQuery}
-                onChange={e => setKanjiQuery(e.target.value)}
+                onChange={e => { setKanjiQuery(e.target.value); setKanjiVisible(KANJI_PAGE_SIZE) }}
                 placeholder={t('searchKanji')}
                 aria-label={t('searchKanji')}
                 className="min-w-0 flex-1 py-2 text-sm text-ink focus-visible:outline-none"
               />
             </label>
-            {(['all', 'N5', 'N4', 'N3'] as const).map(lvl => (
+            {(['all', 'N5', 'N4', 'N3', 'N2', 'N1'] as const).map(lvl => (
               <button
                 key={lvl}
                 type="button"
                 aria-pressed={kanjiLevel === lvl}
-                onClick={() => setKanjiLevel(lvl)}
+                onClick={() => { setKanjiLevel(lvl); setKanjiVisible(KANJI_PAGE_SIZE) }}
                 className="min-h-9 rounded-full border border-hairline px-3 text-xs font-semibold aria-pressed:border-indigo aria-pressed:bg-indigo-soft aria-pressed:text-indigo"
               >
                 {lvl === 'all' ? t('all') : lvl}
@@ -236,37 +251,53 @@ export function WritingPage() {
             ))}
           </div>
 
-          {kanjiStatus !== 'ready' ? (
+          {kanjiStatus !== 'ready' || ((kanjiLevel === 'N2' || kanjiLevel === 'N1') && advKanjiStatus === 'loading') ? (
             <p role="status">{t(kanjiStatus === 'failed' ? 'unavailable' : 'loading')}</p>
           ) : (
-            <div className="grid max-h-[50dvh] grid-cols-4 gap-2 overflow-y-auto pr-1 sm:grid-cols-6 md:grid-cols-8">
-              {kanjiRows.map(item => {
-                const active = selectedChar === item.char
-                const done = practiced.has(item.char)
-                return (
-                  <button
-                    key={item.char}
-                    type="button"
-                    aria-pressed={active}
-                    onClick={() => chooseChar(item.char, 'kanji')}
-                    className={`relative flex flex-col items-center rounded-lg border p-2 text-center transition-colors ${
-                      active
-                        ? 'border-indigo bg-indigo-soft text-indigo'
-                        : 'border-hairline bg-canvas hover:border-indigo'
-                    }`}
-                  >
-                    {done && (
-                      <span className="absolute top-1 right-1 text-sage" aria-label={t('writePracticed')}>
-                        <Check size={11} />
+            <div className="space-y-3">
+              <div className="grid max-h-[50dvh] grid-cols-4 gap-2 overflow-y-auto pr-1 sm:grid-cols-6 md:grid-cols-8">
+                {kanjiRows.slice(0, kanjiVisible).map(item => {
+                  const active = selectedChar === item.char
+                  const done = practiced.has(item.char)
+                  return (
+                    <button
+                      key={item.char}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => chooseChar(item.char, 'kanji')}
+                      className={`relative flex flex-col items-center rounded-lg border p-2 text-center transition-colors ${
+                        active
+                          ? 'border-indigo bg-indigo-soft text-indigo'
+                          : 'border-hairline bg-canvas hover:border-indigo'
+                      }`}
+                    >
+                      {done && (
+                        <span className="absolute top-1 right-1 text-sage" aria-label={t('writePracticed')}>
+                          <Check size={11} />
+                        </span>
+                      )}
+                      <span className="jp-text text-2xl font-bold leading-tight" lang="ja">{item.char}</span>
+                      <span className="w-full truncate text-[10px] text-secondary">
+                        {lang === 'id' ? (item.meaning_id || item.meaning_en) : item.meaning_en}
                       </span>
-                    )}
-                    <span className="jp-text text-2xl font-bold leading-tight" lang="ja">{item.char}</span>
-                    <span className="w-full truncate text-[10px] text-secondary">
-                      {lang === 'id' ? (item.meaning_id || item.meaning_en) : item.meaning_en}
-                    </span>
+                    </button>
+                  )
+                })}
+              </div>
+              {kanjiRows.length > kanjiVisible && (
+                <div className="text-center">
+                  <p className="mb-1.5 text-xs text-secondary tabular-nums">
+                    {t('dictShowingCount', { shown: kanjiVisible, total: kanjiRows.length })}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setKanjiVisible(v => v + KANJI_PAGE_SIZE)}
+                    className="text-link mx-auto text-sm font-semibold"
+                  >
+                    {t('dictShowMore', { count: Math.min(KANJI_PAGE_SIZE, kanjiRows.length - kanjiVisible) })}
                   </button>
-                )
-              })}
+                </div>
+              )}
             </div>
           )}
         </Card>

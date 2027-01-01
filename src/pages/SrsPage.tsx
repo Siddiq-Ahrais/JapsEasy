@@ -13,7 +13,7 @@ import { Card } from '../components/ui/Card'
 import { SegmentedControl } from '../components/ui/SegmentedControl'
 
 const ratings = [[1, 'again'], [2, 'hard'], [3, 'good'], [4, 'easy']] as const
-const filters = ['all', 'N5', 'N4', 'N3'] as const
+const filters = ['all', 'N5', 'N4', 'N3', 'N2', 'N1'] as const
 
 function DueDate({ time }: { time: number }) {
   const { t, lang } = useI18n()
@@ -24,9 +24,9 @@ function DueDate({ time }: { time: number }) {
 
 function Source({ item }: { item: SrsItem }) {
   const { t } = useI18n()
-  return item.lesson_id === 'dictionary'
-    ? <Link className="text-link" to="/dictionary">{t('dictionary')}</Link>
-    : <Link className="text-link" to={lessonPath(item.lesson_id)}>{t('sourceLesson')} · {item.lesson_id}</Link>
+  if (item.lesson_id === 'dictionary') return <Link className="text-link" to="/dictionary">{t('dictionary')}</Link>
+  if (item.lesson_id.startsWith('lpk-')) return <Link className="text-link" to="/daily-drill">{t('navDailyDrill')}</Link>
+  return <Link className="text-link" to={lessonPath(item.lesson_id)}>{t('sourceLesson')} · {item.lesson_id}</Link>
 }
 
 function Pronounce({ item }: { item: SrsItem }) {

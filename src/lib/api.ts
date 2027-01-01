@@ -1,6 +1,6 @@
 import { readByok } from './byok'
 import type {
-  ActiveMvpJlpt, GetSrsDueResponse, GetSrsItemsResponse, SaveSrsItemsRequest, SaveSrsItemsResponse,
+  JlptLevel, GetSrsDueResponse, GetSrsItemsResponse, SaveSrsItemsRequest, SaveSrsItemsResponse,
   SubmitSrsReviewRequest, SubmitSrsReviewResponse, DeleteSrsItemResponse,
   ChatStartRequest, ChatStartResponse, ChatTurnRequest, ChatTurnResponse,
   ApiError, ApiSuccess, AuthConfigResponse, AuthLoginRequest, AuthLogoutResponse,
@@ -56,7 +56,7 @@ async function request<T>(path: string, method = 'GET', body?: unknown, signal?:
   return result.data
 }
 
-type SrsQuery = { limit?: number, jlpt?: ActiveMvpJlpt }
+type SrsQuery = { limit?: number, jlpt?: JlptLevel }
 
 function srsQuery({ limit, jlpt }: SrsQuery) {
   const params = new URLSearchParams()

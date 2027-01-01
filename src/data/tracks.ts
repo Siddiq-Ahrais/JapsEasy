@@ -6,7 +6,7 @@ import type { ActiveJlptLevel, JlptLevel } from '../types/curriculum'
 
 export const activeLevels = ['N5', 'N4', 'N3'] as const
 export const roadmapLevels = ['N2', 'N1'] as const
-export const bands = { N5: 'A1', N4: 'A2', N3: 'B1', N2: 'B2', N1: 'C1' } as const
+export const bands = { N5: 'A1', N4: 'A2', N3: 'B1', N2: 'B1–B2', N1: 'B2–C1' } as const
 export const labels = { N5: 'beginner', N4: 'elementary', N3: 'intermediate', N2: 'advanced', N1: 'expert' } as const
 export const levelPath = (level: JlptLevel) => '/levels/' + level.toLowerCase()
 export const lessonPath = (id: string) => '/lessons/' + id + '?step=listen'

@@ -54,8 +54,12 @@ export interface DictEntry {
   register_note: DictionaryRegisterNote;
   /** Curated lesson example or attributed Tatoeba example */
   example: DictionaryExample;
-  /** Optional Tokyo pitch accent downstep integer for P2 Kanjium integration (null in MVP) */
+  /** Optional Tokyo pitch accent downstep integer from Kanjium (0=Heiban, 1=Atamadaka, 2..=Nakadaka/Odaka) */
   pitch_accent?: number | null;
+  /** Optional alternate Tokyo pitch accent positions when a word has multiple common patterns */
+  pitch_accents?: number[];
+  /** Official JLPT-to-CEFR Dec 2025 sub-band reference for N2 (B1/B2) and N1 (B2/C1) */
+  cefr_band?: 'B1/B2' | 'B2/C1';
 }
 
 export interface DictionaryFile {
@@ -67,11 +71,12 @@ export interface DictionaryFile {
   entries: Record<string, DictEntry>;
 }
 
-export type DictFilter = 'all' | 'lesson' | 'N5' | 'N4' | 'N3' | 'casual' | 'polite';
+export type DictFilter = 'all' | 'lesson' | 'N5' | 'N4' | 'N3' | 'N2' | 'N1' | 'casual' | 'polite';
+export type JlptCatalogFilter = 'all' | 'N5' | 'N4' | 'N3' | 'N2' | 'N1';
 
 export interface KanjiCatalogEntry {
   char: string;
-  jlpt: 'N5' | 'N4' | 'N3';
+  jlpt: 'N5' | 'N4' | 'N3' | 'N2' | 'N1';
   strokes: number;
   grade: number | null;
   freq: number | null;
@@ -100,7 +105,7 @@ export interface GrammarExample {
 
 export interface GrammarEntry {
   id: string;
-  jlpt: 'N5' | 'N4' | 'N3';
+  jlpt: 'N5' | 'N4' | 'N3' | 'N2' | 'N1';
   pattern: string;
   romaji: string;
   meaning_en: string;
@@ -117,4 +122,29 @@ export interface GrammarCatalogFile {
   totalEntries: number;
   licenseRef: '/credits';
   entries: GrammarEntry[];
+}
+
+export interface SynonymMember {
+  id: string;
+  surface: string;
+  reading: string;
+  jlpt: 'N5' | 'N4' | 'N3' | 'N2' | 'N1';
+}
+
+export interface SynonymCluster {
+  id: string;
+  pos: string;
+  shared_en: string;
+  shared_id: string;
+  members: SynonymMember[];
+}
+
+export interface SynonymCatalogFile {
+  schemaVersion: '1.0.0';
+  generatedAt: string;
+  totalClusters: number;
+  totalLinkedWords: number;
+  licenseRef: '/credits';
+  clusters: Record<string, SynonymCluster>;
+  wordToClusters: Record<string, string[]>;
 }

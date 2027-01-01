@@ -8,10 +8,13 @@ import { sanitizeProviderError } from '../server/ai/providers'
 import { LESSON_SYSTEM_PROMPTS } from '../server/data/lesson-system-prompts'
 import { ALL_LESSONS } from '../src/data/lessons'
 
-it('accepts dictionary saves and enforces the three-card cap', () => {
+it('accepts dictionary and LPK saves across N5-N1 and enforces the three-card cap', () => {
   const card = { surface_ja: 'はい', gloss_en: 'Yes', gloss_id: 'Ya' }
   const save = { lesson_id: 'dictionary', jlpt_level: 'N5', items: [card] }
   expect(SaveSrsItemsRequestSchema.safeParse(save).success).toBe(true)
+  expect(SaveSrsItemsRequestSchema.safeParse({ lesson_id: 'dictionary', jlpt_level: 'N2', items: [card] }).success).toBe(true)
+  expect(SaveSrsItemsRequestSchema.safeParse({ lesson_id: 'dictionary', jlpt_level: 'N1', items: [card] }).success).toBe(true)
+  expect(SaveSrsItemsRequestSchema.safeParse({ lesson_id: 'lpk-n2', jlpt_level: 'N2', items: [card] }).success).toBe(true)
   expect(SaveSrsItemsRequestSchema.safeParse({ ...save, items: Array(4).fill(card) }).success).toBe(false)
 })
 

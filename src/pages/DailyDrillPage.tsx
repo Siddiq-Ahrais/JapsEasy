@@ -1,20 +1,22 @@
 import { useMemo, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { Check, Eye, EyeOff, Plus, RotateCcw, Volume2 } from 'lucide-react'
 import { EVERYDAY_OBJECTS_50, type DailyDrillWord } from '../data/dailyObjects'
 import { useI18n } from '../i18n/useI18n'
 import { api } from '../lib/api'
-import { searchDictionary, useDictionary } from '../lib/dictionary'
+import { searchDictionary, useAdvancedDictionaryStatus, useDictionary } from '../lib/dictionary'
 import { evaluateJapaneseSpeech, normalizeJapaneseForSpeech, type SpeechMatchResult } from '../lib/stt'
 import { cancelSpeechInput, useSpeechInput } from '../lib/useSpeechInput'
 import { MicButton, MicFeedback } from '../components/ui/SpeechInput'
 import { speakJapanese, stopSpeaking, useJapaneseVoice } from '../lib/tts'
 import { useSession } from '../state/useSession'
+import type { JlptLevel } from '../types/curriculum'
 import { Button } from '../components/ui/Button'
 import { Card } from '../components/ui/Card'
 import { ProgressBar } from '../components/ui/ProgressBar'
 import { SegmentedControl } from '../components/ui/SegmentedControl'
 
-type TrackChoice = 'objects' | 'N5' | 'N4' | 'N3'
+type TrackChoice = 'objects' | 'N5' | 'N4' | 'N3' | 'N2' | 'N1'
 type StudyDay = 'day1' | 'day2'
 
 const PROGRESS_KEY = 'japseasy_lpk_progress_v1'
@@ -190,11 +192,20 @@ function SentencePracticeCard({
 
 export function DailyDrillPage() {
   const { t, lang } = useI18n()
+  const [params] = useSearchParams()
   const voice = useJapaneseVoice()
   const { refreshSrsStats } = useSession()
-  const dictStatus = useDictionary()
 
-  const [track, setTrack] = useState<TrackChoice>('objects')
+  const initialTrack = params.get('track')?.toUpperCase()
+  const [track, setTrack] = useState<TrackChoice>(() =>
+    initialTrack === 'N5' || initialTrack === 'N4' || initialTrack === 'N3' || initialTrack === 'N2' || initialTrack === 'N1'
+      ? initialTrack
+      : 'objects',
+  )
+  const needAdv = track === 'N2' || track === 'N1'
+  const dictStatus = useDictionary(needAdv)
+  const advStatus = useAdvancedDictionaryStatus(needAdv)
+
   const [packIndex, setPackIndex] = useState(0)
   const [day, setDay] = useState<StudyDay>('day1')
   const [hideMeanings, setHideMeanings] = useState(false)
@@ -204,8 +215,9 @@ export function DailyDrillPage() {
   const allTrackWords = useMemo<DailyDrillWord[]>(() => {
     if (track === 'objects') return EVERYDAY_OBJECTS_50
     if (dictStatus !== 'ready') return []
+    if (needAdv && advStatus !== 'ready') return []
     return searchDictionary('', track).map(toDrillWord)
-  }, [track, dictStatus])
+  }, [track, dictStatus, needAdv, advStatus])
 
   const totalPacks = Math.max(1, Math.ceil(allTrackWords.length / PACK_SIZE))
   const safePackIndex = Math.min(packIndex, totalPacks - 1)
@@ -255,7 +267,7 @@ export function DailyDrillPage() {
   }
 
   async function saveWordToSrs(word: DailyDrillWord) {
-    const jlptLevel = track === 'N4' || track === 'N3' ? track : 'N5'
+    const jlptLevel: JlptLevel = track === 'objects' ? 'N5' : track
     try {
       await api.saveSrsItems({
         lesson_id: 'lpk-' + track.toLowerCase(),
@@ -285,7 +297,7 @@ export function DailyDrillPage() {
       <Card className="space-y-4 p-4 sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap gap-2">
-            {(['objects', 'N5', 'N4', 'N3'] as const).map(choice => (
+            {(['objects', 'N5', 'N4', 'N3', 'N2', 'N1'] as const).map(choice => (
               <button
                 key={choice}
                 type="button"
@@ -310,7 +322,7 @@ export function DailyDrillPage() {
         </div>
 
         {totalPacks > 1 && (
-          <div className="flex flex-wrap items-center gap-1.5 border-t border-hairline pt-3">
+          <div className="flex max-h-28 flex-wrap items-center gap-1.5 overflow-y-auto border-t border-hairline pt-3">
             <span className="mr-1 text-xs font-semibold text-secondary">{t('lpkPackLabel')}:</span>
             {Array.from({ length: totalPacks }, (_, idx) => {
               const start = idx * PACK_SIZE + 1
@@ -355,8 +367,8 @@ export function DailyDrillPage() {
         </div>
       </Card>
 
-      {track !== 'objects' && dictStatus !== 'ready' ? (
-        <p role="status">{t(dictStatus === 'failed' ? 'unavailable' : 'loading')}</p>
+      {track !== 'objects' && (dictStatus !== 'ready' || (needAdv && advStatus !== 'ready')) ? (
+        <p role="status">{t(dictStatus === 'failed' || advStatus === 'failed' ? 'unavailable' : 'loading')}</p>
       ) : day === 'day1' ? (
         <div className="grid gap-3 sm:grid-cols-2">
           {currentPack.map((word, idx) => {

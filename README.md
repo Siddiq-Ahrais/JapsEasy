@@ -57,8 +57,8 @@ flowchart TD
 | --- | --- |
 | [Level](https://japseasy.pages.dev/levels) · `/levels/:jlpt` | Peta belajar, materi per level dan progres. |
 | [Pelajaran](https://japseasy.pages.dev/lessons/n5-01?step=shadow) · `/lessons/:lessonId` | Tautan langsung ke `?step=listen`, `shadow`, `roleplay` atau `cards`. |
-| [Kamus](https://japseasy.pages.dev/dictionary) | Cari kosakata, bacaan kana, romaji, arti, 640 kanji dan 280 pola tata bahasa. |
-| [Latihan menulis](https://japseasy.pages.dev/writing) | Lihat urutan goresan dan coba tulis hiragana, katakana atau kanji. Panduan mencakup 782 karakter. |
+| [Kamus](https://japseasy.pages.dev/dictionary) | Cari 7.836 kosakata N5–N1, aksen nada Kanjium, klaster sinonim (*ruigigo*), 2.383 kanji, dan 526 pola tata bahasa (paket N2–N1 dimuat *lazy*). |
+| [Latihan menulis](https://japseasy.pages.dev/writing) | Lihat urutan goresan dan coba tulis hiragana, katakana atau kanji N5–N1. Panduan mencakup 2.525 karakter. |
 | [Latihan harian](https://japseasy.pages.dev/daily-drill) | Hari pertama berlatih kata per paket hingga 50 entri. Hari kedua membuat kalimat dengan kata itu, lewat ketikan atau suara. |
 | [Pengaturan](https://japseasy.pages.dev/settings) | Uji mikrofon, atur suara dan tempo, ubah tema, kelola kunci AI pribadi dan ekspor kartu ke JSON. |
 | [Kredit](https://japseasy.pages.dev/credits) | Sumber data, lisensi dan rujukan resmi. Bisa diakses tanpa akun. |
@@ -493,6 +493,6 @@ Dokumen rancangan awal mencakup [cakupan](./docs/00-MASTER-CONTRACT.md), [alur b
 
 © 2026 Ahmad Raisul Siddiq. Kode aplikasi dan materi percakapan orisinal tersedia di bawah [GNU Affero General Public License v3.0 (AGPL-3.0)](./LICENSE).
 
-Data pihak ketiga mengikuti lisensi masing-masing. [NOTICE.md](./NOTICE.md) dan [halaman kredit](https://japseasy.pages.dev/credits) memuat atribusi OpenJLPT, JMdict, KANJIDIC2, KRADFILE/RADKFILE, orme-jp, Open Multilingual Wordnet, Tatoeba dan KanjiVG. Data leksikal turunan memakai CC BY-SA 4.0, contoh Tatoeba mempertahankan ID sumber dan data goresan KanjiVG memakai CC BY-SA 3.0.
+Data pihak ketiga mengikuti lisensi masing-masing. [NOTICE.md](./NOTICE.md) dan [halaman kredit](https://japseasy.pages.dev/credits) memuat atribusi OpenJLPT, JMdict, KANJIDIC2, KRADFILE/RADKFILE, orme-jp, Open Multilingual Wordnet, Kanjium, Tatoeba dan KanjiVG. Data leksikal turunan memakai CC BY-SA 4.0, contoh Tatoeba mempertahankan ID sumber dan data goresan KanjiVG memakai CC BY-SA 3.0.
 
 JapsEasy merupakan proyek independen. Pengelompokan JLPT berdasarkan perkiraan komunitas. Rujukan IRODORI mengarah langsung ke situs resmi The Japan Foundation.

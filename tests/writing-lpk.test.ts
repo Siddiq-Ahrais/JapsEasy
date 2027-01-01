@@ -12,7 +12,9 @@ import {
 import type { KanjiCatalogFile } from '../src/types/dictionary'
 
 const strokeFile: StrokeCatalogFile = JSON.parse(readFileSync('public/data/strokes.json', 'utf8'))
+const strokeN21File: StrokeCatalogFile = JSON.parse(readFileSync('public/data/strokes-n2-n1.json', 'utf8'))
 const kanjiFile: KanjiCatalogFile = JSON.parse(readFileSync('public/data/kanji.json', 'utf8'))
+const kanjiN21File: KanjiCatalogFile = JSON.parse(readFileSync('public/data/kanji-n2-n1.json', 'utf8'))
 
 describe('Kana, KanjiVG stroke order catalog, and drawing evaluator', () => {
   it('covers all 71 Hiragana, 71 Katakana, and 640 N5-N3 Kanji with valid KanjiVG stroke paths', () => {
@@ -29,6 +31,13 @@ describe('Kana, KanjiVG stroke order catalog, and drawing evaluator', () => {
     for (const k of kanjiFile.entries) {
       const paths = strokeFile.strokes[k.char]
       expect(paths, `Missing stroke paths for kanji ${k.char}`).toBeDefined()
+      expect(paths.length).toBeGreaterThan(0)
+    }
+
+    expect(strokeN21File.totalEntries).toBe(1743)
+    for (const k of kanjiN21File.entries) {
+      const paths = strokeN21File.strokes[k.char]
+      expect(paths, `Missing N2-N1 stroke paths for kanji ${k.char}`).toBeDefined()
       expect(paths.length).toBeGreaterThan(0)
     }
   })

@@ -1,4 +1,4 @@
-const cacheName = 'japseasy-static-v6'
+const cacheName = 'japseasy-static-v7'
 const shell = [
   '/', '/index.html', '/manifest.webmanifest', '/mark.svg',
   '/data/dictionary.json', '/data/kanji.json', '/data/grammar.json', '/data/strokes.json',
