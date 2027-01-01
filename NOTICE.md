@@ -1,6 +1,6 @@
 # NOTICE — Open Data Attribution & Licensing
 
-JapsEasy source code is licensed under Apache-2.0 (`LICENSE`). The static JLPT N5–N3 lexical, kanji, and grammar datasets shipped under `public/data/` (`dictionary.json`, `kanji.json`, `grammar.json`) incorporate open linguistic data under **CC BY-SA 4.0** and compatible licenses. Derivative datasets in `public/data/` are distributed under **CC BY-SA 4.0** (ShareAlike).
+JapsEasy source code is licensed under GNU AGPL-3.0 (`AGPL-3.0-only`, see `LICENSE`). The static JLPT N5–N3 lexical, kanji, and grammar datasets shipped under `public/data/` (`dictionary.json`, `kanji.json`, `grammar.json`) incorporate open linguistic data under **CC BY-SA 4.0** and compatible licenses. Derivative datasets in `public/data/` are distributed under **CC BY-SA 4.0** (ShareAlike).
 
 ## Upstream Data Sources
 

@@ -6,7 +6,7 @@
 
 [![Live App](https://img.shields.io/badge/Live-japseasy.pages.dev-243B6B?style=flat-square&logo=cloudflarepages&logoColor=white)](https://japseasy.pages.dev)
 [![Release](https://img.shields.io/github/v/release/Siddiq-Ahrais/JapsEasy?style=flat-square&color=2A6B4B)](https://github.com/Siddiq-Ahrais/JapsEasy/releases)
-[![License](https://img.shields.io/badge/License-Apache_2.0-A86812?style=flat-square)](./LICENSE)
+[![License](https://img.shields.io/badge/License-AGPL_3.0-A86812?style=flat-square)](./LICENSE)
 [![Stack](https://img.shields.io/badge/Cloudflare-Pages_%2B_D1_%2B_Workers_AI-F38020?style=flat-square&logo=cloudflare&logoColor=white)](https://developers.cloudflare.com/pages/)
 
 **Belajar percakapan bahasa Jepang dari mendengar hingga berani menjawab.** Dengarkan dialog, tirukan satu baris, lalu coba jawab lawan bicara dengan suaramu sendiri. Simpan kalimat yang ingin kamu ingat untuk diulas lagi.
@@ -491,7 +491,7 @@ Dokumen rancangan awal mencakup [cakupan](./docs/00-MASTER-CONTRACT.md), [alur b
 
 ## Lisensi
 
-© 2026 Ahmad Raisul Siddiq. Kode aplikasi dan materi percakapan orisinal tersedia di bawah [Apache License 2.0](./LICENSE).
+© 2026 Ahmad Raisul Siddiq. Kode aplikasi dan materi percakapan orisinal tersedia di bawah [GNU Affero General Public License v3.0 (AGPL-3.0)](./LICENSE).
 
 Data pihak ketiga mengikuti lisensi masing-masing. [NOTICE.md](./NOTICE.md) dan [halaman kredit](https://japseasy.pages.dev/credits) memuat atribusi OpenJLPT, JMdict, KANJIDIC2, KRADFILE/RADKFILE, orme-jp, Open Multilingual Wordnet, Tatoeba dan KanjiVG. Data leksikal turunan memakai CC BY-SA 4.0, contoh Tatoeba mempertahankan ID sumber dan data goresan KanjiVG memakai CC BY-SA 3.0.
 
