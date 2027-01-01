@@ -1,4 +1,4 @@
-const cacheName = 'japseasy-static-v4'
+const cacheName = 'japseasy-static-v6'
 const shell = [
   '/', '/index.html', '/manifest.webmanifest', '/mark.svg',
   '/data/dictionary.json', '/data/kanji.json', '/data/grammar.json', '/data/strokes.json',
@@ -14,7 +14,7 @@ self.addEventListener('install', event => {
   )
 })
 
-// Let an update wait until existing tabs close so lessons in progress are uninterrupted.
+// Claim clients after the new shell has been cached successfully.
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
     const names = await caches.keys()

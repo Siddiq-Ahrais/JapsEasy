@@ -1,18 +1,13 @@
 import { numericAudioRates, readChoice, readFurigana, readRate, readScriptColors } from '../../lib/storage'
 import { memo, useCallback, useLayoutEffect, useRef, useState } from 'react'
-import { ArrowRight, ChevronLeft, ChevronRight, Mic, MicOff, Play, Repeat1, Square } from 'lucide-react'
+import { ArrowRight, ChevronLeft, ChevronRight, Play, Repeat1, Square } from 'lucide-react'
 import { useI18n } from '../../i18n/useI18n'
 import { useSession } from '../../state/useSession'
 import { useDictionary } from '../../lib/dictionary'
 import type { ReadingRange } from '../../lib/japaneseScript'
-import {
-  evaluateJapaneseSpeech,
-  isSttSupported,
-  startJapaneseListening,
-  type ListeningSession,
-  type SpeechMatchResult,
-  type SttErrorCode,
-} from '../../lib/stt'
+import { evaluateJapaneseSpeech, type SpeechMatchResult } from '../../lib/stt'
+import { useSpeechInput } from '../../lib/useSpeechInput'
+import { MicButton, MicFeedback } from '../ui/SpeechInput'
 import { startShadowingSequence, useJapaneseVoice, type ShadowRole, type SpeakingWindow } from '../../lib/tts'
 import type { LessonModule, RegisterMode, TokenSegment } from '../../types/curriculum'
 import { AnnotatedLine } from '../japanese/AnnotatedLine'
@@ -110,15 +105,10 @@ export function Step2Shadowing({ lesson, onComplete }: Props) {
   const [scriptColors, setScriptColors] = useState(readScriptColors)
   const [token, setToken] = useState<TokenSegment>()
   const [saving, setSaving] = useState(false)
-  const [listening, setListening] = useState(false)
-  const [micInterim, setMicInterim] = useState('')
   const [micMatch, setMicMatch] = useState<(SpeechMatchResult & { lineIndex: number, register: RegisterMode }) | null>(null)
-  const [micError, setMicError] = useState<SttErrorCode | null>(null)
   const controller = useRef<ReturnType<typeof startShadowingSequence> | null>(null)
-  const micSession = useRef<ListeningSession | null>(null)
   const mounted = useRef(false)
   const deck = useRef<HTMLDivElement>(null)
-  const micSupported = isSttSupported()
   const turn = lesson.turns[index]
   const line = turn.dualRegister[register]
   const name = (id: 'A' | 'B') => lesson.speakers.find(s => s.id === id)!.name_romaji
@@ -128,8 +118,6 @@ export function Step2Shadowing({ lesson, onComplete }: Props) {
     return () => {
       mounted.current = false
       controller.current?.stop()
-      micSession.current?.abort()
-      micSession.current = null
     }
   }, [])
 
@@ -139,13 +127,6 @@ export function Step2Shadowing({ lesson, onComplete }: Props) {
     if (speaking) deck.current?.scrollIntoView({ block: 'nearest' })
   }, [speaking, index])
 
-  const stopMic = useCallback(() => {
-    micSession.current?.abort()
-    micSession.current = null
-    setListening(false)
-    setMicInterim('')
-  }, [])
-
   const stop = useCallback(() => {
     controller.current?.stop()
     controller.current = null
@@ -153,6 +134,15 @@ export function Step2Shadowing({ lesson, onComplete }: Props) {
     setReadingRange(null)
     setPlaying(false)
   }, [])
+
+  const mic = useSpeechInput({
+    beforeStart: () => { stop(); setMicMatch(null) },
+    onResult: (_text, alternatives) => {
+      const match = evaluateJapaneseSpeech(alternatives, line.text_ja, line.reading_kana)
+      setMicMatch({ ...match, lineIndex: index, register })
+    },
+  })
+  const { cancel: stopMic, listening } = mic
 
   const start = useCallback((startIndex: number, track?: RegisterMode) => {
     stopMic()
@@ -184,49 +174,6 @@ export function Step2Shadowing({ lesson, onComplete }: Props) {
     setToken(word)
   }, [stop, stopMic])
 
-  function toggleMic() {
-    if (listening) {
-      micSession.current?.stop()
-      return
-    }
-    if (!micSupported) {
-      setMicError('unsupported')
-      return
-    }
-    stop()
-    setMicError(null)
-    setMicInterim('')
-    const targetIndex = index
-    const targetRegister = register
-    const targetLine = lesson.turns[targetIndex].dualRegister[targetRegister]
-    micSession.current = startJapaneseListening({
-      onStart: () => {
-        if (!mounted.current) return
-        setListening(true)
-        setMicError(null)
-      },
-      onInterim: text => {
-        if (mounted.current) setMicInterim(text)
-      },
-      onResult: (_text, alternatives) => {
-        if (!mounted.current) return
-        setMicInterim('')
-        const evaluated = evaluateJapaneseSpeech(alternatives, targetLine.text_ja, targetLine.reading_kana)
-        setMicMatch({ ...evaluated, lineIndex: targetIndex, register: targetRegister })
-      },
-      onError: code => {
-        if (!mounted.current) return
-        setMicError(code)
-      },
-      onEnd: () => {
-        micSession.current = null
-        if (!mounted.current) return
-        setListening(false)
-        setMicInterim('')
-      },
-    })
-  }
-
   function move(direction: 1 | -1) {
     stopMic()
     setLoop(false)
@@ -253,17 +200,6 @@ export function Step2Shadowing({ lesson, onComplete }: Props) {
   }
 
   const activeMatch = micMatch && micMatch.lineIndex === index && micMatch.register === register ? micMatch : null
-  const micErrorMessageKey = micError === 'unsupported'
-    ? 'micUnsupported'
-    : micError === 'not-allowed'
-      ? 'micDenied'
-      : micError === 'no-speech'
-        ? 'micNoSpeech'
-        : micError === 'audio-capture'
-          ? 'micAudioError'
-          : micError === 'network'
-            ? 'micNetworkError'
-            : micError ? 'micError' : null
 
   return (
     <section className="space-y-5">
@@ -306,19 +242,7 @@ export function Step2Shadowing({ lesson, onComplete }: Props) {
               onClick={() => { controller.current?.setLoop(!loop); setLoop(!loop) }}>
               <Repeat1 size={16} />{t('loopLine')}
             </button>
-            <button
-              type="button"
-              aria-pressed={listening}
-              onClick={toggleMic}
-              className={`inline-flex min-h-10 items-center gap-1.5 rounded-lg border px-3 text-xs font-bold transition-colors ${
-                listening
-                  ? 'border-vermilion bg-vermilion text-surface motion-safe:animate-pulse'
-                  : 'border-hairline bg-surface text-ink hover:border-indigo hover:text-indigo'
-              }`}
-            >
-              {listening ? <MicOff size={15} /> : <Mic size={15} />}
-              {t(listening ? 'micStop' : 'micStart')}
-            </button>
+            <MicButton mic={mic} label="micStart" disabled={saving} />
           </div>
           {(playing || listening) && <div className="rounded-lg bg-indigo-soft p-3 [overflow-wrap:anywhere]">
             <TokenizedJapanese
@@ -331,42 +255,27 @@ export function Step2Shadowing({ lesson, onComplete }: Props) {
             />
             {romaji && <p className="mt-1 text-sm text-secondary" lang="ja-Latn">{line.romaji}</p>}
           </div>}
-          {(listening || micInterim || activeMatch || micErrorMessageKey) && (
-            <div role="status" className="space-y-1.5 rounded-lg border border-hairline bg-subtle p-3 text-sm">
-              {listening && (
-                <p className="font-semibold text-vermilion">
-                  {t('micListening')}
-                </p>
-              )}
-              {micInterim && (
-                <p className="jp-text text-base text-ink" lang="ja">
+          <MicFeedback mic={mic} disabled={saving} />
+          {activeMatch && !listening && (
+            <div role="status" className="space-y-1 rounded-lg border border-hairline bg-subtle p-3 text-sm">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="jp-text text-base font-medium text-ink" lang="ja">
                   <span className="mr-2 font-sans text-xs font-semibold text-secondary">{t('micHeard')}:</span>
-                  {micInterim}
-                </p>
-              )}
-              {activeMatch && !listening && (
-                <div className="space-y-1">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="jp-text text-base font-medium text-ink" lang="ja">
-                      <span className="mr-2 font-sans text-xs font-semibold text-secondary">{t('micHeard')}:</span>
-                      {activeMatch.bestTranscript}
-                    </span>
-                    <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold tabular-nums ${
-                      activeMatch.rating === 'great'
-                        ? 'bg-sage-soft text-sage'
-                        : activeMatch.rating === 'close'
-                          ? 'bg-ochre-soft text-ochre'
-                          : 'bg-vermilion-soft text-vermilion'
-                    }`}>
-                      {activeMatch.score}%
-                    </span>
-                  </div>
-                  <p className="text-xs font-medium text-secondary">
-                    {t(activeMatch.rating === 'great' ? 'micMatchGreat' : activeMatch.rating === 'close' ? 'micMatchClose' : 'micMatchRetry')}
-                  </p>
-                </div>
-              )}
-              {micErrorMessageKey && <p className="text-xs text-vermilion">{t(micErrorMessageKey)}</p>}
+                  {activeMatch.bestTranscript}
+                </span>
+                <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold tabular-nums ${
+                  activeMatch.rating === 'great'
+                    ? 'bg-sage-soft text-sage'
+                    : activeMatch.rating === 'close'
+                      ? 'bg-ochre-soft text-ochre'
+                      : 'bg-vermilion-soft text-vermilion'
+                }`}>
+                  {activeMatch.score}%
+                </span>
+              </div>
+              <p className="text-xs font-medium text-secondary">
+                {t(activeMatch.rating === 'great' ? 'micMatchGreat' : activeMatch.rating === 'close' ? 'micMatchClose' : 'micMatchRetry')}
+              </p>
             </div>
           )}
           {countdown && <div className="space-y-2 text-indigo">

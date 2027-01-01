@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type Re
 import { api, ApiFailure } from '../lib/api'
 import { readChoice, saveChoice } from '../lib/storage'
 import type {
-  AuthLoginRequest, AuthRegisterRequest, ChatTurnResponse, MeResponse,
+  AuthLoginRequest, AuthRegisterRequest, ChatTurnResponse, MeResponse, SttResponse,
   UserProfile, UpdatePreferencesRequest, UpsertProgressRequest,
 } from '../types/api'
 import { SessionContext, type SessionState } from './useSession'
@@ -162,13 +162,25 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     }
   }, [refreshSession])
 
-  useEffect(() => subscribeByok(() => {
+  const refreshQuota = useCallback(() => {
     if (!navigator.onLine || !account.current) return
+    const id = account.current
     void run(async () => {
       const quota = await api.quota()
-      setState(prev => ({ ...prev, quota }))
+      if (id === account.current) setState(prev => ({ ...prev, quota }))
     }).catch(() => { /* The local provider indicator remains available. */ })
-  }), [run])
+  }, [run])
+
+  useEffect(() => subscribeByok(refreshQuota), [refreshQuota])
+
+  const resetAt = state.quota?.resets_at_utc
+  useEffect(() => {
+    if (!resetAt) return
+    const delay = Date.parse(resetAt) - Date.now()
+    if (!(delay > 0)) return
+    const timer = setTimeout(refreshQuota, delay + 1000)
+    return () => clearTimeout(timer)
+  }, [resetAt, refreshQuota])
 
   const refreshSrsStats = useCallback(() => run(async () => {
     if (!account.current) return
@@ -180,6 +192,12 @@ export function SessionProvider({ children }: { children: ReactNode }) {
 
   function applyChatQuota(quota: ChatTurnResponse['quota']) {
     setState(prev => ({ ...prev, quota: prev.quota && { ...prev.quota, ...quota } }))
+  }
+
+  function applySpeechQuota(usage: SttResponse['quota']) {
+    if (state.quota?.day_utc !== usage.day_utc) return refreshQuota()
+    setState(prev => prev.quota?.day_utc === usage.day_utc && prev.user?.id === state.user?.id
+      ? { ...prev, quota: { ...prev.quota, ...usage } } : prev)
   }
 
   function updatePreferences(input: UpdatePreferencesRequest) {
@@ -245,6 +263,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       pendingProgressCount,
       pendingReviewCount,
       applyChatQuota,
+      applySpeechQuota,
+      refreshQuota,
       refreshSrsStats,
       refreshSession,
       updatePreferences,

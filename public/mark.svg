@@ -1,4 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="7" fill="#C83E2B"/>
-  <path fill="white" d="M6 8q5 0 9 3v13q-4-3-9-3zM26 8q-5 0-9 3v13q4-3 9-3z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect x="1.2" y="1.2" width="61.6" height="61.6" rx="14" fill="#C83E2B" stroke="#FFE0D6" stroke-width="1.4"/>
+  <rect x="5.5" y="5.5" width="53" height="53" rx="10.5" stroke="#FFECE6" stroke-width="1.8"/>
+  <g fill="#FFFFFF" transform="translate(1.2 -0.5)">
+    <!-- 日 (top radical of 易) -->
+    <path fill-rule="evenodd" d="M20.5 14.5H43.5V29.5H20.5ZM24.2 17.8V20.5H39.8V17.8ZM24.2 23.5V26.2H39.8V23.5Z"/>
+    <!-- 勿 (bottom radical of 易: crisp Japanese gothic strokes) -->
+    <path d="M22.6 29.5H26.7C24.5 34.4 20.5 38.4 15.2 41.2L13.1 38.2C17.6 35.8 20.9 32.9 22.6 29.5Z"/>
+    <path d="M22.4 33.4H48.0C47.7 41.6 46.7 47.4 44.6 49.4C43.5 50.4 41.9 50.8 39.2 50.8H35.5L34.7 47.0H38.6C40.2 47.0 41.1 46.8 41.6 46.2C42.8 45.0 43.6 41.3 43.9 36.8H21.2Z"/>
+    <path d="M28.2 35.6H32.1C29.4 41.1 24.7 45.6 18.2 48.8L15.9 45.9C21.6 43.1 25.8 39.5 28.2 35.6Z"/>
+    <path d="M36.3 35.6H40.3C37.1 42.7 31.4 48.2 23.3 51.8L20.9 48.8C28.3 45.6 33.5 41.1 36.3 35.6Z"/>
+  </g>
 </svg>

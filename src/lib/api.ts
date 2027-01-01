@@ -6,7 +6,7 @@ import type {
   ApiError, ApiSuccess, AuthConfigResponse, AuthLoginRequest, AuthLogoutResponse,
   AuthRegisterRequest, AuthSessionResponse, MeResponse,
   GetProgressResponse, UpsertProgressRequest, UpsertProgressResponse, QuotaResponse,
-  UpdatePreferencesRequest, UpdatePreferencesResponse,
+  UpdatePreferencesRequest, UpdatePreferencesResponse, SttResponse,
 } from '../types/api'
 
 export class ApiFailure extends Error {
@@ -27,7 +27,7 @@ function remember(token: string | null) {
   } catch { /* storage disabled */ }
 }
 
-async function request<T>(path: string, method = 'GET', body?: unknown): Promise<T> {
+async function request<T>(path: string, method = 'GET', body?: unknown, signal?: AbortSignal): Promise<T> {
   if (!navigator.onLine) throw new ApiFailure(0, 'Offline')
   const headers = new Headers({ Accept: 'application/json' })
   const byok = path === 'quota' || path === 'chat/turn' ? readByok() : null
@@ -42,10 +42,13 @@ async function request<T>(path: string, method = 'GET', body?: unknown): Promise
     }
   }
   if (fallback) headers.set('Authorization', 'Bearer ' + fallback)
-  if (body !== undefined) headers.set('Content-Type', 'application/json')
+  const audio = path === 'stt' && body instanceof Blob
+  if (body !== undefined) headers.set('Content-Type', audio ? 'audio/wav' : 'application/json')
   const response = await fetch('/api/' + path, {
     keepalive: path === 'srs/review',
-    method, headers, redirect: 'error', credentials: 'include', body: JSON.stringify(body), signal: AbortSignal.timeout(path === 'chat/turn' ? 25000 : 10000),
+    method, headers, redirect: 'error', credentials: 'include',
+    body: audio ? body : JSON.stringify(body),
+    signal: signal ?? AbortSignal.timeout(path === 'chat/turn' ? 25000 : 10000),
   })
   const result = await response.json().catch(() => null) as ApiSuccess<T> | ApiError | null
   if (result?.ok === false) throw new ApiFailure(response.status, result.error.message, result.error.code)
@@ -105,4 +108,5 @@ export const api = {
   chatStart: (body: ChatStartRequest) => request<ChatStartResponse>('chat/start', 'POST', body),
   chatTurn: (body: ChatTurnRequest) => request<ChatTurnResponse>('chat/turn', 'POST', body),
   quota: () => request<QuotaResponse>('quota'),
+  transcribe: (wav: Blob, signal: AbortSignal) => request<SttResponse>('stt', 'POST', wav, signal),
 }

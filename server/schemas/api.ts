@@ -60,6 +60,8 @@ export const ApiErrorSchema = z.object({
       "FORBIDDEN_ORIGIN",
       "NOT_FOUND",
       "PAYLOAD_TOO_LARGE",
+      "UNSUPPORTED_AUDIO",
+      "STT_QUOTA_EXCEEDED",
       "SESSION_TURN_LIMIT",
       "BYOK_AUTH_FAILED",
       "UPSTREAM_UNAVAILABLE",
@@ -325,6 +327,11 @@ export const QuotaResponseSchema = z.object({
   byok_active: z.boolean(),
   byok_provider: ByokProviderSchema.nullable(),
   fallback_available: z.literal(true),             // Tier-5 always available
+});
+
+export const SttResponseSchema = z.strictObject({
+  text: z.string().max(320),
+  quota: QuotaResponseSchema.pick({ stt_sec_used: true, stt_sec_limit: true, day_utc: true }),
 });
 
 export const ChatStartRequestSchema = z.strictObject({

@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { ArrowRight, Download, LogOut, Mic, MicOff, Volume2 } from 'lucide-react'
+import { ArrowRight, Download, LogOut, Volume2 } from 'lucide-react'
 import { ByokForm } from '../components/byok/ByokModal'
 import { Button } from '../components/ui/Button'
 import { Card } from '../components/ui/Card'
@@ -9,7 +9,8 @@ import { useI18n } from '../i18n/useI18n'
 import type { MessageKey } from '../i18n/messages'
 import { api, ApiFailure } from '../lib/api'
 import { audioRates, readChoice, readVoice, rubyModes, saveChoice } from '../lib/storage'
-import { isSttSupported, startJapaneseListening, type ListeningSession, type SttErrorCode } from '../lib/stt'
+import { useSpeechInput } from '../lib/useSpeechInput'
+import { MicButton, MicFeedback } from '../components/ui/SpeechInput'
 import { getJapaneseVoices, isTtsSupported, speakJapanese, stopSpeaking } from '../lib/tts'
 import { useSession } from '../state/useSession'
 import { themes, useTheme } from '../state/useTheme'
@@ -67,50 +68,21 @@ function AudioSettings() {
   const [voiceURI, setVoice] = useState(readVoice)
   const [speed, setSpeed] = useState<string>(() => readChoice('tts_rate', audioRates, ''))
   const [failed, setFailed] = useState(false)
-  const [listening, setListening] = useState(false)
   const [heard, setHeard] = useState('')
-  const [micError, setMicError] = useState<SttErrorCode | null>(null)
-  const micSession = useRef<ListeningSession | null>(null)
-  const micSupported = isSttSupported()
+  const mic = useSpeechInput({
+    beforeStart: () => { stopSpeaking(); setHeard('') },
+    onResult: setHeard,
+  })
 
   useEffect(() => {
-    const cleanupMic = () => {
-      micSession.current?.abort()
-      micSession.current = null
-    }
-    if (!isTtsSupported()) return cleanupMic
+    if (!isTtsSupported()) return
     const changed = () => setVoices(getJapaneseVoices())
     speechSynthesis.addEventListener('voiceschanged', changed)
     return () => {
       speechSynthesis.removeEventListener('voiceschanged', changed)
       stopSpeaking()
-      cleanupMic()
     }
   }, [])
-
-  function toggleMicTest() {
-    if (listening) {
-      micSession.current?.stop()
-      return
-    }
-    if (!micSupported) {
-      setMicError('unsupported')
-      return
-    }
-    stopSpeaking()
-    setMicError(null)
-    setHeard('')
-    micSession.current = startJapaneseListening({
-      onStart: () => setListening(true),
-      onInterim: text => setHeard(text),
-      onResult: text => setHeard(text),
-      onError: code => setMicError(code),
-      onEnd: () => {
-        micSession.current = null
-        setListening(false)
-      },
-    })
-  }
 
   return <Panel title={t('audioSettings')}>
     <label className="block font-semibold">{t('voice')}
@@ -130,49 +102,26 @@ function AudioSettings() {
     <div className="flex flex-wrap gap-2">
       <Button disabled={!voices.length} onClick={() => {
         setFailed(false)
-        micSession.current?.abort()
-        micSession.current = null
-        setListening(false)
+        mic.cancel()
         speakJapanese('こんにちは、日本語の練習を始めましょう。', {
           rate: speed ? Number(speed) : undefined,
           voiceURI: voiceURI || undefined,
           onError: () => setFailed(true),
         })
       }}><Volume2 size={16} />{t('testVoice')}</Button>
-      <button
-        type="button"
-        aria-pressed={listening}
-        onClick={toggleMicTest}
-        className={`inline-flex min-h-11 items-center gap-2 rounded-lg border px-4 py-2 text-sm font-semibold transition-colors ${
-          listening
-            ? 'border-vermilion bg-vermilion text-surface motion-safe:animate-pulse'
-            : 'border-hairline bg-canvas text-ink hover:border-indigo hover:text-indigo'
-        }`}
-      >
-        {listening ? <MicOff size={16} /> : <Mic size={16} />}
-        {t(listening ? 'micStop' : 'micTest')}
-      </button>
+      <MicButton mic={mic} label="micTest" />
     </div>
-    <p className="text-xs leading-5 text-secondary">
-      {t(micSupported ? 'micReady' : 'micUnavailableShort')}
-    </p>
-    {listening && <p role="status" className="text-xs font-semibold text-vermilion">{t('micListening')}</p>}
+    {!mic.blocked && <p className="text-xs leading-5 text-secondary">
+      {t(mic.cloud ? 'micCloudReady' : 'micReady')}
+    </p>}
+    {mic.remaining !== undefined && mic.phase === 'idle' && (
+      <p className="text-xs text-secondary">{t('micRemaining', { seconds: mic.remaining })}</p>
+    )}
+    <MicFeedback mic={mic} />
     {heard && (
       <p role="status" className="rounded-lg border border-hairline bg-subtle px-3 py-2 text-sm">
         <span className="mr-2 text-xs font-semibold text-secondary">{t('micHeard')}:</span>
         <span className="jp-text text-base" lang="ja">{heard}</span>
-      </p>
-    )}
-    {micError && (
-      <p role="status" className="text-xs text-vermilion">
-        {t(
-          micError === 'unsupported' ? 'micUnsupported'
-            : micError === 'not-allowed' ? 'micDenied'
-              : micError === 'no-speech' ? 'micNoSpeech'
-                : micError === 'audio-capture' ? 'micAudioError'
-                  : micError === 'network' ? 'micNetworkError'
-                    : 'micError',
-        )}
       </p>
     )}
     {(!voices.length || failed) && <p role="status" className="text-secondary">{t('ttsMissing')}</p>}

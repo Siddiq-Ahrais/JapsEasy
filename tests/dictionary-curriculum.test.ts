@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { expect, it, vi } from 'vitest'
 import { ALL_LESSONS } from '../src/data/lessons'
+import { evaluateJapaneseSpeech } from '../src/lib/stt'
 import { PLACEMENT_QUESTIONS } from '../src/data/placement'
 import { ROADMAP_MODULES } from '../src/data/roadmap'
 import {
@@ -76,6 +77,10 @@ it('loads dictionary, kanji, and grammar once and searches readings, glosses, re
     expect(fetchFile).toHaveBeenCalledTimes(1)
     expect(searchDictionary('')).toHaveLength(Object.keys(dictFile.entries).length)
     expect(searchDictionary('', 'lesson')).toHaveLength(61)
+    expect(evaluateJapaneseSpeech('お橋もください', 'お箸もください。', 'おはしもください')).toEqual({
+      score: 100, rating: 'great', bestTranscript: 'お橋もください',
+    })
+    expect(evaluateJapaneseSpeech('雨です', '飴です', 'あめです').score).toBe(100)
 
     const entry = dictFile.entries.w_sumimasen
     for (const q of ['スミマセン', 'SUMIMASEN', entry.gloss_en, entry.gloss_id]) {

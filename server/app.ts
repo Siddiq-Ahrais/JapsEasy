@@ -8,6 +8,7 @@ import { getProgress, postProgress } from './routes/progress'
 import { quota } from './routes/quota'
 import { srsRoutes } from './routes/srs'
 import { chatRoutes } from './routes/chat'
+import { transcribe } from './routes/stt'
 
 export const app = new Hono<AppEnv>().basePath('/api')
 
@@ -18,11 +19,16 @@ app.use('*', async (c, next) => {
   c.header('X-Request-Id', id)
   c.header('Cache-Control', 'no-store')
 
-  if (['POST', 'PATCH', 'DELETE'].includes(c.req.method)) {
+  const mutation = ['POST', 'PATCH', 'DELETE'].includes(c.req.method)
+  if (mutation) {
     const origin = c.req.header('origin')
     if (origin && origin !== new URL(c.req.url).origin) {
       return failure(c, 403, 'FORBIDDEN_ORIGIN', 'Cross-origin mutation rejected.')
     }
+  }
+  // Only this authenticated route consumes its own bounded binary stream.
+  const audio = c.req.method === 'POST' && c.req.path === '/api/stt'
+  if (mutation && !audio) {
     const tooLarge = () => failure(c, 413, 'PAYLOAD_TOO_LARGE', 'Request body exceeds 16 KiB.')
     if (Number(c.req.header('content-length')) > limit) return tooLarge()
 
@@ -70,6 +76,7 @@ app.patch('/me/preferences', authenticated, preferences)
 app.get('/progress', authenticated, getProgress)
 app.post('/progress', authenticated, postProgress)
 app.get('/quota', authenticated, quota)
+app.post('/stt', authenticated, transcribe)
 app.route('/chat', chatRoutes)
 app.route('/srs', srsRoutes)
 

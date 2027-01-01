@@ -1,3 +1,7 @@
+<p align="center">
+  <a href="https://japseasy.pages.dev"><img src="./public/mark.svg" width="104" height="104" alt="JapsEasy — 易"></a>
+</p>
+
 # JapsEasy
 
 [![Live App](https://img.shields.io/badge/Live-japseasy.pages.dev-243B6B?style=flat-square&logo=cloudflarepages&logoColor=white)](https://japseasy.pages.dev)
@@ -5,407 +9,490 @@
 [![License](https://img.shields.io/badge/License-Apache_2.0-A86812?style=flat-square)](./LICENSE)
 [![Stack](https://img.shields.io/badge/Cloudflare-Pages_%2B_D1_%2B_Workers_AI-F38020?style=flat-square&logo=cloudflare&logoColor=white)](https://developers.cloudflare.com/pages/)
 
-**JapsEasy** is a conversation-first Japanese learning Progressive Web App (PWA) crafted for Indonesian and English self-learners who want to turn passive anime-subtitle listening into active, real-world Japanese speaking.
+**Belajar percakapan bahasa Jepang dari mendengar hingga berani menjawab.** Dengarkan dialog, tirukan satu baris, lalu coba jawab lawan bicara dengan suaramu sendiri. Simpan kalimat yang ingin kamu ingat untuk diulas lagi.
 
-It is engineered for **$0/month** serverless operation on **Cloudflare Pages + Pages Functions (Hono) + Cloudflare D1 (SQLite) + Workers AI**, complete with an offline-capable PWA shell, strict no-email username/password + Cloudflare Turnstile authentication, 8-variant Japanese script color-coding with synchronized Web Speech API karaoke highlighting (`0.3x`–`1.15x`), a 5-tier AI failover router, and a D1-backed SM-2 spaced repetition deck.
+[**Buka JapsEasy**](https://japseasy.pages.dev) · [Coba pelajaran N5 pertama](https://japseasy.pages.dev/lessons/n5-01?step=listen) · [Uji mikrofon](https://japseasy.pages.dev/settings) · [Catatan rilis](https://github.com/Siddiq-Ahrais/JapsEasy/releases)
 
-- **Live Deployment:** [https://japseasy.pages.dev](https://japseasy.pages.dev)
-- **Curriculum Scope (v1.0.0):** 16 original interactive modules across **JLPT N5 (6)**, **JLPT N4 (5)**, and **JLPT N3 (5)** + 6-question Quick Placement Check + structured preview roadmap for **JLPT N2 (4)** and **JLPT N1 (4)**.
+> **English** · JapsEasy is an installable Japanese conversation app with Indonesian and English interfaces. Practice 16 lessons across JLPT N5–N3, dictate a reply, check the transcript and save corrections for spaced review. N2 and N1 are previews. Switch to **EN** in the app.
 
----
+**Panduan** · [Mulai belajar](#mulai-belajar) · [Alur pengguna](#alur-pengguna) · [Latihan suara](#latihan-suara) · [Privasi dan kuota](#privasi-dan-kuota)
 
-## Table of Contents
+**Teknis** · [Arsitektur](#arsitektur) · [Pola desain](#pola-desain) · [Diagram UML](#diagram-uml) · [AI percakapan](#ai-percakapan) · [Penyimpanan](#penyimpanan) · [API](#api) · [Pengembangan lokal](#pengembangan-lokal) · [Rilis](#rilis) · [Lisensi](#lisensi)
 
-1. [High-Level System Architecture](#high-level-system-architecture)
-2. [How JapsEasy Works (End-to-End Mechanics)](#how-japseasy-works-end-to-end-mechanics)
-   - [1. Strict No-Email Authentication & Edge Security](#1-strict-no-email-authentication--edge-security)
-   - [2. The 4-Step Conversation-First Learning Loop](#2-the-4-step-conversation-first-learning-loop)
-   - [3. 8-Variant Japanese Script Coloring & Hybrid TTS Mora-Sync](#3-8-variant-japanese-script-coloring--hybrid-tts-mora-sync)
-   - [4. 5-Tier AI Failover Router & Pipe Protocol](#4-5-tier-ai-failover-router--pipe-protocol)
-   - [5. Micro-SRS SM-2 Scheduler & Offline-First PWA Sync](#5-micro-srs-sm-2-scheduler--offline-first-pwa-sync)
-3. [Database Schema (Cloudflare D1 / SQLite)](#database-schema-cloudflare-d1--sqlite)
-4. [REST API Reference](#rest-api-reference)
-5. [Frontend Routes & Repository Layout](#frontend-routes--repository-layout)
-6. [Tech Stack](#tech-stack)
-7. [Local Development & Verification](#local-development--verification)
-8. [Production Deployment (Cloudflare Pages + D1)](#production-deployment-cloudflare-pages--d1)
-9. [Versioning & GitHub Releases](#versioning--github-releases)
-10. [License & Open-Data Attributions](#license--open-data-attributions)
+## Mulai belajar
 
----
+1. [Masuk atau daftar](https://japseasy.pages.dev/login) dengan nama pengguna, kata sandi dan verifikasi Turnstile. Kamu bisa berlatih tanpa alamat email.
+2. Pilih level atau ikuti [tes penempatan enam soal](https://japseasy.pages.dev/placement). Ada 6 pelajaran N5, 5 pelajaran N4 dan 5 pelajaran N3. N2 dan N1 masing-masing menampilkan empat pratinjau.
+3. Buka **N5 · Salam, Kelas & Perkenalan Diri**. Coba satu kalimat seperti **はじめまして。** (*Salam kenal.*). Dengarkan dulu, lalu buka teks jika perlu.
+4. Setelah latihan, pilih satu koreksi yang berguna untuk percakapan berikutnya. Buka [SRS](https://japseasy.pages.dev/srs) untuk mengulasnya saat jatuh tempo.
 
-## High-Level System Architecture
+| Tahap | Yang kamu lakukan | Hasil |
+| --- | --- | --- |
+| 1 · Dengar | Putar dialog, tampilkan furigana, romaji atau terjemahan, lalu ketuk kata yang belum dikenal. | Kamu bisa mengikuti kalimat sambil melihat sorotan bacaan. |
+| 2 · Tirukan (*shadowing*) | Bandingkan ragam sopan (*teineigo*) dan santai (*futsūkei*). Ulang satu baris atau ambil peran A/B saat suaranya dijeda. | Mikrofon opsional menampilkan teks yang terdengar dan kecocokannya dengan baris aktif. |
+| 3 · Roleplay | Pilih contoh jawaban, ketik atau diktekan jawabanmu. Periksa draf sebelum menekan **Kirim**. | Lawan bicara merespons. Kamu bisa memilih koreksi untuk disimpan. |
+| 4 · Kartu | Pilih hingga tiga frasa atau koreksi. Beri nilai saat mengulasnya. | Jadwal ulasan mengikuti seberapa mudah kamu mengingatnya. |
 
-JapsEasy separates **static learning delivery** (zero-cost edge CDN + Service Worker precache) from **stateful API & AI orchestration** (Cloudflare Pages Functions mounted exclusively on `/api/*` via `public/_routes.json`).
+## Alur pengguna
 
 ```mermaid
-flowchart TB
-  subgraph Client["Browser / Installable PWA (React 19 + TypeScript + Tailwind v4)"]
-    UI["Pages & 4-Step Lesson Workspace\n(Listening · Shadowing · Roleplay · Cards)"]
-    Script["8-Variant Script Analyzer\nsrc/lib/japaneseScript.ts"]
-    TTS["Hybrid TTS Mora-Sync Engine\nWeb Speech API onboundary + Mora Ticker"]
-    Dict["Offline Tap-to-Lookup Dictionary\npublic/data/dictionary.json (<50ms)"]
-    Queues["Offline Resilience\nService Worker + Progress Queue + Review Buffer"]
-    BYOK["Local-Only BYOK Storage\nlocalStorage (sent via HTTPS headers only)"]
-  end
-
-  subgraph Edge["Cloudflare Edge (japseasy.pages.dev)"]
-    CDN["Cloudflare Pages Static Assets\nHTML, JS/CSS Chunks, Lazy N5/N4/N3 Bundles"]
-    Fn["Pages Functions Catch-All (/api/*)\nfunctions/api/[[route]].ts -> Hono (server/app.ts)"]
-    Middleware["Security Middleware\nOrigin Check · 16 KiB Stream Cap · Request ID · No-Store"]
-    Auth["Auth & Session Engine\nPBKDF2-SHA256 (100k) · SHA-256 Sessions · Turnstile"]
-    Router["5-Tier AI Failover Router\n20s Budget · Per-Model Cooldown · Pipe Parser"]
-  end
-
-  subgraph Data["Cloudflare Managed Services & External Providers"]
-    D1[("Cloudflare D1 (SQLite 3)\njapseasy-db (APAC)\n7 Normalized Tables")]
-    Turnstile["Cloudflare Turnstile\nSiteverify API"]
-    AI["Upstream AI Tiers\nT0 BYOK -> T1 Cerebras/Gemini -> T2 Groq\n-> T3 Workers AI -> T4 OpenRouter -> T5 Local Fallback"]
-  end
-
-  UI --> Script
-  UI --> TTS
-  UI --> Dict
-  UI --> Queues
-  UI --> BYOK
-  Client -- "GET static assets & lazy chunks" --> CDN
-  Client -- "HTTPS JSON + HttpOnly Cookie / Bearer + X-BYOK-*" --> Fn
-  Fn --> Middleware --> Auth
-  Middleware --> Router
-  Auth --> D1
-  Auth --> Turnstile
-  Fn --> D1
-  Router --> AI
+flowchart TD
+    visit["Buka JapsEasy"] --> signed{"Sesi aktif?"}
+    signed -->|Belum| login["Masuk atau daftar"]
+    login --> home["Beranda"]
+    signed -->|Ya| home
+    home --> pick["Pilih level"]
+    home --> test["Tes penempatan"] --> pick
+    pick -->|N2 dan N1| preview["Pratinjau kurikulum"]
+    pick -->|N5 sampai N3| listen["1. Dengarkan dialog"]
+    listen --> shadow["2. Tirukan kalimat"]
+    shadow --> role["3. Jawab dalam percakapan"]
+    role --> cards["4. Simpan frasa pilihan"]
+    cards --> review["Ulas kartu yang jatuh tempo"]
+    home --> review
+    home --> tools["Kamus, latihan menulis dan latihan harian"]
 ```
 
-### Architectural Invariants
-- **Single-Origin API Mount:** `public/_routes.json` routes strictly `/api/*` to `functions/api/[[route]].ts` (wrapping the Hono app in `server/app.ts`), so static pages, JSON dictionaries, icons, and lazy lesson bundles never consume Worker invocations.
-- **Lazy Curriculum Code-Splitting:** N5, N4, and N3 lesson data (`src/data/lessons/n5.ts`, `n4.ts`, `n3.ts`) are split into separate Vite chunks and precached automatically into `dist/sw.js` at build time via the custom Vite plugin in `vite.config.ts`.
-- **Zero-Trust Payload & Origin Guards:** Every `POST`, `PATCH`, and `DELETE` request is checked against same-origin headers, capped at **16 KiB** both via `Content-Length` and streaming `ReadableStream` byte counting, validated strictly with **Zod v4**, and returned with `Cache-Control: no-store` and a per-request `X-Request-Id`.
-- **Strict Security Headers:** `public/_headers` enforces `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`, immutable caching for hashed `/assets/*`, and a locked `Content-Security-Policy` permitting only `'self'`, Google Fonts, and `https://challenges.cloudflare.com`.
+| Halaman | Kegunaan |
+| --- | --- |
+| [Level](https://japseasy.pages.dev/levels) · `/levels/:jlpt` | Peta belajar, materi per level dan progres. |
+| [Pelajaran](https://japseasy.pages.dev/lessons/n5-01?step=shadow) · `/lessons/:lessonId` | Tautan langsung ke `?step=listen`, `shadow`, `roleplay` atau `cards`. |
+| [Kamus](https://japseasy.pages.dev/dictionary) | Cari kosakata, bacaan kana, romaji, arti, 640 kanji dan 280 pola tata bahasa. |
+| [Latihan menulis](https://japseasy.pages.dev/writing) | Lihat urutan goresan dan coba tulis hiragana, katakana atau kanji. Panduan mencakup 782 karakter. |
+| [Latihan harian](https://japseasy.pages.dev/daily-drill) | Hari pertama berlatih kata per paket hingga 50 entri. Hari kedua membuat kalimat dengan kata itu, lewat ketikan atau suara. |
+| [Pengaturan](https://japseasy.pages.dev/settings) | Uji mikrofon, atur suara dan tempo, ubah tema, kelola kunci AI pribadi dan ekspor kartu ke JSON. |
+| [Kredit](https://japseasy.pages.dev/credits) | Sumber data, lisensi dan rujukan resmi. Bisa diakses tanpa akun. |
 
----
+## Latihan suara
 
-## How JapsEasy Works (End-to-End Mechanics)
+JapsEasy v1.1.0 memakai satu kontrol suara untuk **Tirukan**, **Roleplay**, **Hari 2** dan **Uji mikrofon** di Pengaturan. Input suara dan pemutaran dialog memakai dua jalur terpisah. Kamu tetap bisa mengetik ketika layanan suara sedang bermasalah.
 
-### 1. Strict No-Email Authentication & Edge Security
+### Suara menjadi teks
 
-JapsEasy requires **zero email address** — users register with a unique case-insensitive `username`, a `password`, and a Cloudflare Turnstile challenge. All study routes are protected behind `RequireAuth` (`src/App.tsx`); only `/login` and `/credits` are publicly accessible.
+**Jalur utama.** Tekan tombol mikrofon dan izinkan akses. JapsEasy menggunakan [SpeechRecognition](https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition) atau `webkitSpeechRecognition` dengan bahasa `ja-JP`. Teks sementara muncul ketika browser menyediakannya. Hasil akhir masuk ke latihan tanpa memakai detik transkripsi JapsEasy. Layanan browser bisa memproses suara di server penyedia browser.
+
+**Cadangan.** Jika pengenalan browser tidak tersedia atau layanannya gagal terhubung, pilih **Rekam hingga 15 detik**. Batasnya lebih pendek jika sisa kuota kurang dari 15 detik. Hentikan rekaman atau tunggu hitung mundur selesai. Putar ulang rekaman di perangkat, lalu pilih tindakan berikut.
+
+- **Batal** membuang pratinjau. JapsEasy belum mengunggah audio.
+- **Kirim ke Cloudflare** mengirim satu klip ke [Whisper Large v3 Turbo](https://developers.cloudflare.com/workers-ai/models/whisper-large-v3-turbo/) melalui API aplikasi. Hasilnya berupa teks Jepang. Dalam Roleplay, kamu masih bisa memperbaiki draf atau menghapusnya sebelum mengirim pesan ke lawan bicara.
+
+Contoh saat latihan mengucapkan **お箸もください。** (*Tolong beri sumpit juga.*) Jika transkrip berbunyi **お橋もください**, kamus lokal dapat mengenali bacaan **はし**. Penilai mempertimbangkan tulisan asli, bacaan kana dan alternatif yang disediakan browser. Transkrip asli tetap ditampilkan agar kamu bisa memeriksanya.
+
+**Cara membaca skor.** [Penilai lokal](./src/lib/stt.ts) menormalkan bentuk Unicode dan kana, mengabaikan spasi serta tanda baca, lalu membandingkan teks dengan jarak Levenshtein. Nilai terbaik minimal 80% masuk kategori sangat cocok, 50–79% hampir cocok dan di bawah 50% perlu diulang. Skor ini mengukur kemiripan teks. Aksen nada, intonasi dan ketepatan bunyi tiap mora tidak dinilai. Kata di luar kamus dan kanji dengan banyak bacaan masih bisa menghasilkan selisih skor.
+
+### Teks menjadi suara
+
+[Pemutar dialog](./src/lib/tts.ts) memakai `speechSynthesis` dan suara Jepang yang tersedia di perangkat. Pilihan tempo berkisar dari **0,3×** hingga **1,15×**. Saat browser memberikan posisi kata lewat `onboundary`, sorotan mengikuti posisi tersebut. Di antara dua posisi, [penghitung mora](./src/lib/japaneseScript.ts) memperkirakan durasi bacaan dari kana dan furigana. Misalnya, `しゃ` menempati satu ketukan, sedangkan `っ` dan `ー` masing-masing mendapatkan ketukan tersendiri.
+
+Warna aksara membedakan kanji, furigana, hiragana dasar, dakuten dan handakuten, katakana, kana kecil dan tanda panjang, partikel, serta tanda baca. Matikan **Warna huruf** di Pengaturan jika ingin membaca teks polos.
+
+## Privasi dan kuota
+
+| Tindakan | Yang diproses | Yang disimpan JapsEasy |
+| --- | --- | --- |
+| Pengenalan browser | Browser menangani audio dan memberikan teks ke halaman. | Hasil latihan atau draf di halaman. API transkripsi JapsEasy tidak dipanggil. |
+| Rekam atau putar pratinjau | Klip WAV tersedia sementara di memori tab. | Tidak ada audio di D1, penyimpanan lokal, cache PWA atau antrean sinkronisasi. |
+| Kirim ke Cloudflare | Fungsi Pages memvalidasi audio dan meneruskannya ke Whisper. | D1 menyimpan jumlah detik per akun dan tanggal UTC. Endpoint suara mengembalikan teks tanpa menyimpan rekaman atau transkrip. |
+| Kirim pesan Roleplay | Teks yang sudah dipilih atau diedit bisa diproses penyedia percakapan. | Percakapan daring menyimpan teks dan umpan balik di D1. |
+| Simpan kartu | Frasa pilihan masuk ke dek pengguna. | D1 menyimpan isi kartu dan jadwal ulasan. |
+
+Kuota bawaan per akun adalah **180 detik transkripsi** dan **20 giliran AI bersama** per hari. Keduanya direset pukul **00.00 UTC** atau **07.00 WIB**. Rekaman 2,2 detik memakai 3 detik. Transkripsi yang berhasil tetapi tidak mendeteksi ujaran juga memakai kuota. Jika panggilan ke penyedia gagal, server mengembalikan detik yang dicadangkan. Menutup permintaan setelah pengiriman tidak dapat menarik kembali audio yang sudah diterima server.
+
+Kuota aplikasi terpisah dari [alokasi Workers AI satu akun Cloudflare](https://developers.cloudflare.com/workers-ai/platform/pricing/). Whisper dan model percakapan di Workers AI berbagi alokasi itu. Kunci AI pribadi (*bring your own key*, BYOK) hanya berlaku untuk percakapan.
+
+| Jika terjadi | Langkah yang bisa dicoba |
+| --- | --- |
+| Izin mikrofon ditolak | Buka pengaturan izin situs. JapsEasy menghentikan upaya tersebut dan tidak merekam ulang secara otomatis. |
+| Tombol rekam tidak tersedia | Gunakan HTTPS atau localhost dan browser dengan `getUserMedia`, `MediaRecorder` dan `OfflineAudioContext`. |
+| Transkripsi gagal | Periksa jaringan dan sesi. Coba kirim ulang dari pratinjau atau batalkan. |
+| Kuota habis | Lanjutkan dengan ketikan, pilihan jawaban, atau pengenalan browser jika tersedia. |
+| Suara Jepang tidak terdengar | Cek suara Jepang di perangkat melalui Pengaturan. Teks dan terjemahan tetap tersedia. |
+
+## Arsitektur
+
+JapsEasy adalah **PWA React dengan API serverless satu origin**. Cloudflare Pages menyajikan berkas statis. Hanya permintaan `/api/*` yang diarahkan ke Pages Functions melalui [aturan rute](./public/_routes.json). Di dalam satu aplikasi Hono, setiap modul menangani operasi yang berbeda. Materi belajar dapat dibaca dari berkas statis sehingga membuka kamus atau dialog tidak membutuhkan kueri D1.
+
+```mermaid
+flowchart TD
+    learner["Pelajar"] --> ui
+    subgraph client["Browser"]
+        ui["React 19 dan React Router"]
+        ui --> speech["Web Speech atau perekam"]
+        ui --> store["Preferensi dan antrean lokal"]
+        ui --> sw["Service worker"]
+    end
+    subgraph edge["Cloudflare"]
+        static["Pages · aset Vite dan data JSON"]
+        api["Pages Functions · Hono"]
+        api --> auth["Sesi dan Turnstile"]
+        api --> lessons["Progres, kuota dan SRS"]
+        api --> stt["Transkripsi"]
+        api --> chat["Router percakapan"]
+        auth --> db[("D1")]
+        lessons --> db
+        stt -->|Detik| db
+        chat -->|Teks| db
+        stt --> whisper["Workers AI · Whisper"]
+        chat --> llm["Workers AI · model percakapan"]
+    end
+    sw -->|GET aset| static
+    ui -->|JSON| api
+    speech -->|WAV setelah persetujuan| api
+    chat --> providers["Penyedia teks eksternal"]
+```
+
+| Lapisan | Teknologi dan berkas utama | Tanggung jawab |
+| --- | --- | --- |
+| Antarmuka | [React Router](./src/App.tsx), [halaman](./src/pages), [komponen](./src/components), Tailwind CSS 4, Lucide | Navigasi, pilihan bahasa ID/EN, tema Washi dan Sumi, kontrol belajar. |
+| Sesi dan data | [SessionProvider](./src/state/SessionContext.tsx), [klien API](./src/lib/api.ts), [kamus](./src/lib/dictionary.ts) | Menggabungkan profil, progres, preferensi, kuota dan indeks pencarian lokal. |
+| Kontrak | [Tipe bersama](./shared/api.ts), [skema Zod](./server/schemas/api.ts), [format audio](./shared/speech.ts) | Kontrak TypeScript untuk klien dan server. Validasi data masuk berjalan di server. |
+| API | [Pintu masuk Pages](./functions/api/%5B%5Broute%5D%5D.ts), [aplikasi Hono](./server/app.ts), [rute](./server/routes) | Memeriksa asal permintaan, sesi, ukuran dan format. Menjalankan logika fitur dan mengembalikan JSON. |
+| Penyimpanan | [Migrasi SQLite](./migrations), binding `DB` dan [data statis](./public/data) | D1 menyimpan data akun. JSON berisi kamus, kanji, tata bahasa dan goresan. |
+| Integrasi | [Whisper](./server/routes/stt.ts), [router AI](./server/ai/router.ts), [adapter penyedia](./server/ai/providers.ts) | Memisahkan pengenalan ucapan dari pemrosesan teks percakapan. |
+| Distribusi | [Vite 8](./vite.config.ts), [service worker](./public/sw.js), [manifest](./public/manifest.webmanifest), [Wrangler](./wrangler.jsonc) | Memecah bundel per level, mengisi cache PWA dan menghubungkan Pages dengan D1 serta Workers AI. |
+
+## Pola desain
+
+| Pola | Contoh konkret | Alasan |
+| --- | --- | --- |
+| Komposisi komponen dan *custom hook* | Empat layar memakai [useSpeechInput](./src/lib/useSpeechInput.ts) dengan [MicButton dan MicFeedback](./src/components/ui/SpeechInput.tsx). | Halaman menentukan penggunaan hasil. Izin, siklus mikrofon dan pembatalan tetap konsisten. |
+| *Strategy* dan *fallback* | [Web Speech](./src/lib/stt.ts) dan [perekam lokal](./src/lib/recording.ts) sama-sama menyediakan `stop()` dan `abort()`. | Utamakan kemampuan browser. Tawarkan perekaman secara eksplisit ketika jalur utama tidak tersedia. |
+| *Adapter* | Klien mengubah rekaman native ke WAV. Adapter percakapan mengubah jawaban penyedia ke bentuk yang bisa diurai. | Format khusus browser atau penyedia tidak tersebar ke komponen latihan. |
+| *Chain of Responsibility* | [Router teks](./server/ai/router.ts) memilih target sesuai konfigurasi, waktu tunggu, kuota dan ketersediaan. | Gangguan satu penyedia masih memungkinkan latihan terpandu. |
+| *Middleware* | Hono memberi ID permintaan, memeriksa origin dan membatasi ukuran. Rute privat memakai [authenticated](./server/auth/session.ts). | Pemeriksaan umum berlaku di satu tempat. Rute audio menangani sendiri batas data binernya. |
+| *Optimistic update* dan antrean lokal | [Progres](./src/lib/offlineQueue.ts) dan [ulasan](./src/lib/reviewBuffer.ts) dipisah berdasarkan akun. | Pengguna bisa melanjutkan latihan ketika koneksi terputus. Rekaman tidak masuk antrean. |
+| Pembaruan atomik | `INSERT ... ON CONFLICT ... WHERE ... RETURNING` pada `daily_quota`. | Dua tab yang berebut sisa kuota terakhir tidak bisa sama-sama membelanjakannya. |
+
+## Diagram UML
+
+### Model domain
+
+Diagram kelas berikut memetakan konsep dan relasi di aplikasi. `LessonModule` berasal dari kurikulum TypeScript. Kelas lain mewakili data yang tersimpan di D1. Garis putus-putus menunjukkan referensi ke materi statis berdasarkan `lesson_id` atau `id`.
+
+```mermaid
+classDiagram
+    direction TB
+    class User {
+        string id
+        string username
+        string lang_ui
+        string current_jlpt
+    }
+    class Session {
+        string token_hash
+        number expires_at
+    }
+    class LessonModule {
+        string id
+        string jlpt_level
+        DialogueTurn[] turns
+    }
+    class LessonProgress {
+        string lesson_id
+        boolean listening_done
+        boolean shadowing_done
+        boolean roleplay_done
+        number best_score
+    }
+    class ChatSession {
+        string id
+        string lesson_id
+        string register
+        number turns_used
+    }
+    class ChatTurn {
+        number turn_no
+        string role
+        string text_ja
+        string fix_note
+    }
+    class ReviewCard {
+        string surface_ja
+        number due_at
+        number interval_d
+        number ease
+    }
+    class DailyQuota {
+        string day_utc
+        number ai_turns
+        number stt_sec
+    }
+    User "1" --> "0..*" Session : membuka
+    User "1" --> "0..*" LessonProgress : memiliki
+    User "1" --> "0..*" ChatSession : memulai
+    User "1" --> "0..*" ReviewCard : menyimpan
+    User "1" --> "0..*" DailyQuota : memakai
+    ChatSession "1" *-- "0..*" ChatTurn : berisi
+    LessonProgress ..> LessonModule : materi
+    ChatSession ..> LessonModule : skenario
+```
+
+### Urutan transkripsi
 
 ```mermaid
 sequenceDiagram
-  actor User
-  participant Web as React Client (/login)
-  participant CF as Cloudflare Turnstile
-  participant API as Hono API (/api/auth/*)
-  participant D1 as Cloudflare D1
-
-  User->>Web: Enter username + password
-  Web->>CF: Render invisible/managed widget (action: login|register)
-  CF-->>Web: One-time cf_turnstile_response token
-  Web->>API: POST /api/auth/register or /api/auth/login
-  API->>CF: POST /turnstile/v0/siteverify (secret + token + remoteip)
-  CF-->>API: { success, action, hostname }
-  Note over API: Fail-closed if action mismatch or hostname not in TURNSTILE_HOSTNAMES
-  API->>API: PBKDF2-SHA256 (100,000 iters, 16B random salt + SESSION_PEPPER)
-  Note over API: Dummy PBKDF2 run on missing user prevents timing enumeration
-  API->>D1: Batch INSERT/SELECT user + SHA-256(32B opaque token) in sessions
-  API-->>Web: Set HttpOnly Secure SameSite=Lax cookie (japseasy_sid) + profile & stats
+    autonumber
+    actor U as Pelajar
+    participant UI as JapsEasy
+    participant B as Browser
+    participant API as Hono
+    participant DB as D1
+    participant W as Whisper
+    U->>UI: Pilih input suara
+    alt Pengenalan browser tersedia
+        UI->>B: Mulai pengenalan ja-JP
+        B-->>UI: Teks akhir dan alternatif
+    else Layanan tidak tersedia atau gagal terhubung
+        UI-->>U: Tawarkan rekaman pendek
+        U->>B: Izinkan mikrofon dan rekam
+        B-->>UI: WAV sementara di perangkat
+        UI-->>U: Pratinjau dan pemakaian kuota
+        alt Pelajar membatalkan
+            UI->>UI: Lepas URL dan buang klip
+        else Pelajar memilih kirim
+            UI->>API: POST /api/stt
+            API->>API: Periksa sesi, format dan jumlah sampel
+            API->>DB: Cadangkan detik untuk akun dan hari UTC
+            alt Kuota tidak cukup
+                DB-->>API: Tidak ada baris berubah
+                API-->>UI: 429
+            else Kuota cukup
+                API->>W: Audio base64, transkripsi ja
+                alt Berhasil
+                    W-->>API: Teks Jepang
+                    API-->>UI: Teks dan kuota
+                else Penyedia gagal
+                    API->>DB: Kembalikan detik permintaan ini
+                    API-->>UI: 503
+                end
+            end
+        end
+    end
+    opt Ada teks
+        UI-->>U: Skor, draf atau hasil uji mikrofon
+    end
 ```
 
-Key security mechanics:
-- **Password Hashing (`server/auth/password.ts`):** Uses Cloudflare Workers Web Crypto `SubtleCrypto` PBKDF2-SHA256 at **100,000 iterations** with a unique 16-byte random salt per user combined with server secret `SESSION_PEPPER`. Verification executes constant-work dummy derivation when an account does not exist and compares digests with `timingSafeEqual`.
-- **Opaque Token Sessions (`server/auth/session.ts`):** Generates 32-byte cryptographically random URL-safe tokens (43 chars). Only the **SHA-256 hex digest** is persisted in D1 (`sessions.token_hash`). Sessions live for **30 days** and perform non-blocking sliding refresh + expired-row cleanup via `c.executionCtx.waitUntil(...)` when remaining TTL falls below 7 days.
-- **Turnstile Fail-Closed Validation (`server/auth/turnstile.ts`):** Verifies `success === true`, exact `action` (`login` or `register`), and allowlisted `hostname` (`TURNSTILE_HOSTNAMES`, strictly `japseasy.pages.dev` in production) with a 10-second abort timeout.
-- **Legacy Session Hygiene (`migrations/0003_revoke_legacy_guest_sessions.sql`):** Revokes any pre-auth guest sessions and enforces `username_lower IS NOT NULL AND password_hash IS NOT NULL` on every session lookup.
-
----
-
-### 2. The 4-Step Conversation-First Learning Loop
-
-Every lesson module (`N5-01` through `N3-05`) guides learners through four tightly coupled stages inside `LessonWorkspacePage.tsx`:
-
-| Step | Component | Purpose & Mechanics |
-| --- | --- | --- |
-| **1. Tiered Listening** | `Step1Listening.tsx` | 3 progressive passes: **1 · Tanpa Teks** (ears-only comprehension) → **2 · Skrip Jepang** (Furigana, Romaji, 8-variant script colors, live karaoke reading highlight) → **3 · Arti EN & ID**. Tapping any word opens `DictionaryDrawer.tsx` (`<50 ms` offline lookup from `dictionary.json` with Kanji breakdown, stroke counts, register notes, and 1-click SRS save). |
-| **2. Dual-Register Shadowing** | `Step2Shadowing.tsx` | Side-by-side **Teineigo** (polite daily `です/ます` or office keigo) vs **Futsuukei** (casual / anime speech) with transformation chips, safety warnings (`safe-everywhere`, `friends-only`, `anime-caution`, `rude-to-strangers`), loop line, and **Role Mute A / B** timed speaking countdowns (`calcShadowWindowMs` scaled dynamically for `0.3x`–`1.15x`). |
-| **3. Guided AI Roleplay** | `Step3Roleplay.tsx` | 8–10 turn interactive conversation with live register/grammar feedback (`JA\|EN\|FIX\|TIP\|NEXT`), inline speed control (`0.3x`–`1.15x`), synchronized reading highlight per assistant bubble, daily quota meter (`QuotaBar.tsx`), optional BYOK modal (`ByokModal.tsx`), and seamless fallback to offline **Tier-5 Guided Branching Trees**. Learners can star up to 3 corrections for Step 4. |
-| **4. Correction Cards & Micro-SRS** | `Step4Cards.tsx` | Combines starred Roleplay corrections (`sessionStorage`) with curated `starterSrsPhrases`, capped at **max 3 cards per lesson** to prevent review fatigue, upserted atomically into D1 `srs_items`. |
-
----
-
-### 3. 8-Variant Japanese Script Coloring & Hybrid TTS Mora-Sync
-
-To help learners visually parse mixed Japanese writing while listening at slow or natural speeds, JapsEasy implements a deterministic character analyzer (`src/lib/japaneseScript.ts`) paired with a hybrid speech progress engine (`src/lib/tts.ts`).
-
-#### 8-Variant Script Color Classification (`Skema A`)
-Every token in all 16 lessons is verified by automated tests (`tests/dictionary-curriculum.test.ts` and `tests/japanese-script-tts.test.ts`) to concatenate byte-for-byte into `text_ja` with zero UTF-16 offset drift.
-
-| # | Variant | Detection Rule | Sumi Dark Token | Washi Light Token |
-| --- | --- | --- | --- | --- |
-| 1 | **Kanji** (漢字) | `[\p{Script=Han}々〆]` | `#F6C86E` | `#9A4D00` |
-| 2 | **Furigana** (`<rt>`) | Ruby reading annotations above Kanji | `#F0B982` | `#A6520B` |
-| 3 | **Hiragana dasar** | Unvoiced hiragana (`は`, `め`, `ま`, `し`, `て`, …) | `#EDF2FA` | `#1A1D24` |
-| 4 | **Dakuten / Handakuten** | Voiced/semi-voiced hiragana (`が`–`ぽ`, `ゔ`) | `#99C2FF` | `#1D4ED8` |
-| 5 | **Katakana** | Katakana characters (`ア`, `ン`, `デ`, `ド`, …) | `#5CE1E6` | `#0E7490` |
-| 6 | **Kecil / Panjang (Komoji)** | Small yōon/sokuon/chōonpu (`ぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮヵヶー`) | `#F48FB1` | `#BE185D` |
-| 7 | **Partikel** (助詞) | Exact standalone particle tokens (`は`, `が`, `を`, `に`, `で`, `から`, `まで`, …) in tokenized lessons | `#6EE7A8` | `#166534` |
-| 8 | **Tanda baca** | Punctuation & pauses (`。`, `、`, `！`, `？`, `「」`) | `#8A92A3` | `#666C7A` |
-
-*(Users can toggle `Warna huruf` / `Script colors` inline in Step 1, Step 2, Step 3, or configure the global default in `/settings`.)*
-
-#### Hybrid Web Speech API Sync & `0.3x`–`1.15x` Playback
-Browser Japanese TTS voices behave inconsistently across platforms (Windows SAPI voices emit word-level `onboundary` events, whereas online Google voices often emit none). `createSpeechProgressTracker` solves both cases:
-1. **Phonetic Mora Segmentation (`buildReadingSteps`):**
-   - Groups base kana + following small yōon glides (e.g., `デ` + `ィ` → `ディ`, `し` + `ゃ` → `しゃ`) into a single spoken mora.
-   - Keeps `っ` / `ッ` (sokuon) and `ー` (chōonpu) as dedicated 1-mora rhythmic beats.
-   - Weights Kanji `<ruby>` units by the actual mora count of their furigana reading (e.g., `来(き)` = 1 mora, `願(ねが)` = 2 morae, `東京(とうきょう)` = 4 morae).
-   - Treats punctuation (`。`, `、`) as silent breath pauses (`isPause: true`) with zero-width highlight ranges so bright pills never flash awkwardly on periods.
-2. **Boundary Calibration + Sub-Stepping:**
-   - Starts ticking on `utterance.onstart` scaled by `BASE_MORA_MS / rate` across **`0.3x`, `0.5x`, `0.75x`, `0.85x`, `0.95x`, `1.0x`, `1.15x`**.
-   - Whenever `utterance.onboundary` fires (`charIndex`, `charLength`), the tracker snaps to the real voice offset, exponentially blends observed voice pace into `moraMs`, and smoothly sub-steps mora-by-mora within multi-character words (releasing its cap gracefully if the engine stops emitting boundaries).
-   - Freezes cleanly on `pauseSpeaking(true)` (excluding paused elapsed time from calibration) and resets to `null` on `stop`, `onend`, or `onerror`.
-3. **Zero-Layout-Shift High-Contrast Active Highlight:**
-   - Active characters switch to an inverted high-contrast pill (`#FFE066` background / `#0E1117` text in Sumi Dark; `#181B22` background / `#FFF7D6` text in Washi Light) using `box-shadow` expansion (no margin/padding reflow) + a variant-colored underline, while unread (`0.38` opacity) and already-read (`0.64` opacity) characters recede softly.
-
----
-
-### 4. 5-Tier AI Failover Router & Pipe Protocol
-
-Roleplay turns (`POST /api/chat/turn`) run through `server/ai/router.ts` with a strict **20-second aggregate deadline** and per-model cooldown cache so rate limits (`429`) or provider outages never stall a lesson:
+### Siklus kontrol mikrofon
 
 ```mermaid
-flowchart LR
-  Req["POST /api/chat/turn"] --> CheckBYOK{"X-BYOK-Key\nheader present?"}
-  CheckBYOK -- "Yes (Tier 0)" --> T0["User's Own Key\n(Cerebras / Gemini / Groq / OpenRouter)\n0 Free Quota Consumed"]
-  CheckBYOK -- "No" --> Quota{"Daily Free Quota\n< 20 turns?"}
-  Quota -- "Exhausted" --> T5["Tier 5: Deterministic\n0-Token Guided Fallback\n+ Local Register Check"]
-  Quota -- "Available" --> T1["Tier 1: Cerebras (gpt-oss-120b)\n-> Gemini (3.8-flash / flash-lite)"]
-  T1 -- "429 / 5xx / timeout" --> T2["Tier 2: Groq Free Pool\n(qwen3.8-27b -> gpt-oss-120b -> 20b)"]
-  T2 -- "429 / 5xx / timeout" --> T3["Tier 3: Cloudflare Workers AI\n(@cf/meta/llama-3.1-8b-instruct-fp8-fast)"]
-  T3 -- "Unavailable" --> T4["Tier 4: OpenRouter\n(openrouter/free)"]
-  T4 -- "Unavailable" --> T5
+stateDiagram-v2
+    [*] --> idle
+    idle --> starting : Pelajar memilih mikrofon
+    starting --> browser : Web Speech aktif
+    starting --> recording : Pelajar memilih perekam
+    starting --> idle : Izin ditolak atau batal
+    browser --> idle : Hasil akhir atau kesalahan
+    recording --> processing : Berhenti atau waktu habis
+    processing --> review : WAV siap diputar
+    processing --> idle : Klip kosong atau gagal
+    review --> sending : Setujui pengiriman
+    sending --> review : Permintaan gagal
+    sending --> idle : Hasil diterima
+    recording --> idle : Batal
+    review --> idle : Buang klip
+    sending --> idle : Tutup
 ```
 
-- **Token Efficiency (`server/ai/prompt.ts` & `server/ai/parser.ts`):** Prompts instruct the model to reply in a single pipe-delimited line (`JA:...|EN:...|FIX:...|TIP:...|NEXT:...`, `<= 140` output tokens). Context sent upstream is bounded to the lesson spec, a rolling 420-character English summary (`chat_sessions.summary_en`), and at most the last 8 turn rows (`chat_turns`).
-- **Atomic Quota Concurrency Guard (`server/routes/chat.ts`):** Free turns increment `daily_quota` inside a single D1 `db.batch(...)` using `ON CONFLICT DO UPDATE ... WHERE ai_turns < ? RETURNING ai_turns` paired with `WHERE changes() = 1` guards on dependent `chat_turns` and `chat_sessions` writes — preventing concurrent tabs from overspending daily quota.
-- **Zero-Persistence BYOK Privacy:** User API keys stay exclusively in browser `localStorage`, travel over HTTPS headers (`X-BYOK-Provider`, `X-BYOK-Key`), are rejected if accidentally pasted inside chat text, and are never written to D1 or structured logs.
+Saat pelajar berpindah layar, sesi aktif dihentikan, trek mikrofon dilepas dan URL pratinjau dicabut. Di latihan harian hanya satu kartu yang bisa merekam pada saat yang sama. Memutar contoh suara juga menghentikan sesi mikrofon aktif.
 
----
+## AI percakapan
 
-### 5. Micro-SRS SM-2 Scheduler & Offline-First PWA Sync
+Whisper hanya mengubah audio menjadi teks. [Roleplay](./src/components/lesson/Step3Roleplay.tsx) memakai teks yang dikirim pelajar untuk membangun giliran berikutnya. Server memuat prompt materi, rangkuman dan hingga delapan entri riwayat terakhir. Batas per sesi mengikuti materi dengan maksimum 10 giliran.
 
-- **SM-2 Spaced Repetition (`shared/sm2.ts` & `server/routes/srs.ts`):**
-  - `1 · Again`: resets `reps = 0`, increments `lapses`, reduces `ease` by `0.2` (floor `1.3`), schedules re-review in **10 minutes**.
-  - `2 · Hard`: keeps `reps >= 1`, scales interval by `1.2x`, reduces `ease` by `0.15`.
-  - `3 · Good`: standard progression (`1d → 6d → round(interval × ease)`, capped at `180d`).
-  - `4 · Easy`: accelerated progression (`4d → 10d → round(interval × ease × 1.3)`, capped at `365d`) with `+0.15` ease bonus (ceiling `3.5`).
-  - Reviews are buffered client-side (`src/lib/reviewBuffer.ts`) and flushed in batches of up to 5 cards (or on `visibilitychange` / `online` / queue completion) via `POST /api/srs/review`, deduplicating repeated ratings per card in a single D1 batch transaction.
-- **Offline Progress Queue & Service Worker (`src/lib/offlineQueue.ts`, `public/sw.js`):**
-  - Completed lesson steps queue locally when offline and auto-sync once connectivity returns.
-  - At `vite build` time, `vite.config.ts` injects every hashed `/assets/*` chunk (including lazy `n5`, `n4`, `n3` bundles) into `dist/sw.js`, caches `/data/dictionary.json` and app icons, serves cached `/index.html` cleanly on offline navigation, and cleans up stale asset hashes on activation.
+```mermaid
+flowchart TD
+    draft["Draf dari ketikan atau suara"] --> submit["Pelajar mengirim pesan"]
+    submit --> online{"Sesi daring tersedia?"}
+    online -->|Tidak| local["Dialog terpandu di browser"]
+    online -->|Ya| key{"Ada kunci pribadi?"}
+    key -->|Ya| own["0 · Penyedia yang dipilih"]
+    key -->|Tidak| quota{"Kuota AI cukup?"}
+    quota -->|Tidak| guide["5 · Balasan terpandu"]
+    quota -->|Ya| pool["1 · Cerebras dan Gemini"]
+    pool -->|Gagal| groq["2 · Groq"]
+    groq -->|Gagal| cf["3 · Workers AI"]
+    cf -->|Gagal| router["4 · OpenRouter"]
+    router -->|Gagal| guide
+    own -->|Berhasil| parse["Urai jawaban terstruktur"]
+    pool -->|Berhasil| parse
+    groq -->|Berhasil| parse
+    cf -->|Berhasil| parse
+    router -->|Berhasil| parse
+    parse --> save["Simpan giliran di D1"]
+    guide --> save
+    save --> show["Tampilkan balasan dan koreksi"]
+    local --> show
+```
 
----
+Target tanpa konfigurasi dilewati. Jika kunci pribadi ditolak, jalur BYOK dapat mengembalikan kesalahan atau memakai dialog terpandu sesuai opsi permintaan. Kunci disimpan di browser dan dikirim hanya untuk `/api/chat/turn`. Permintaan kuota hanya menyampaikan nama penyedia serta status aktif.
 
-## Database Schema (Cloudflare D1 / SQLite)
+[Parser](./server/ai/parser.ts) membaca lima bidang dari jawaban penyedia. Bila bentuk respons berubah, parser juga mencoba JSON dan melengkapi bidang yang hilang dari skenario pelajaran.
 
-Schema is managed sequentially across `migrations/0001_init.sql`, `0002_username_password_auth.sql`, and `0003_revoke_legacy_guest_sessions.sql` with `PRAGMA foreign_keys = ON` and Unix millisecond timestamps:
-
-| Table | Primary Key / Unique Indexes | Responsibility |
-| --- | --- | --- |
-| `users` | `id` (PK), `idx_users_username_lower` (unique), `idx_users_email_optional` (unique), `idx_users_guest_token_hash` (unique) | Account identity (`username`, `username_lower`, `handle`), PBKDF2 `password_salt`/`password_hash`, `lang_ui` (`id`/`en`), `current_jlpt` (`N5`–`N1`). |
-| `sessions` | `token_hash` (PK), `idx_sessions_user_id`, `idx_sessions_expires_at` | SHA-256 digests of active 30-day session tokens cascading on user delete. |
-| `lesson_progress` | `(user_id, lesson_id)` (PK), `idx_lesson_progress_user_jlpt` | Monotonic flags (`listening_done`, `shadowing_done`, `roleplay_done`), `best_score` (0–100), and first `completed_at` timestamp. |
-| `srs_items` | `id` (PK), `idx_srs_items_user_due`, `idx_srs_items_user_lesson_surface` (unique), `idx_srs_items_user_jlpt` | Saved phrases/corrections with SM-2 fields (`due_at`, `interval_d`, `ease`, `reps`, `lapses`). |
-| `chat_sessions` | `id` (PK), `idx_chat_sessions_user_updated` | Active/past roleplay sessions storing `register`, rolling `summary_en`, `turns_used`, and `provider_used`. |
-| `chat_turns` | `(session_id, turn_no)` (PK) | Ordered `user` and `assistant` turns (`text_ja`, `text_en`, `fix_note`, `tip_en`, `next_hint`). |
-| `daily_quota` | `(user_id, day_utc)` (PK) | Per-UTC-day (`YYYY-MM-DD`) free-tier `ai_turns` and `stt_sec` usage counters. |
-
----
-
-## REST API Reference
-
-All endpoints are served under `/api/*` via Hono (`server/app.ts`) and return `{ ok: true, data, request_id }` or `{ ok: false, error: { code, message }, request_id }`.
-
-| Method & Path | Auth | Description |
-| --- | --- | --- |
-| `GET /api/health` | Public | Probes D1 connectivity (`SELECT 1`), latency, `APP_VERSION`, and Workers AI binding status. |
-| `GET /api/auth/config` | Public | Returns public `turnstile_sitekey` and `auth_required: true`. |
-| `POST /api/auth/register` | Public + Turnstile | Creates a no-email username/password account, issues `japseasy_sid` cookie, and returns initial profile + stats. |
-| `POST /api/auth/login` | Public + Turnstile | Verifies Turnstile + PBKDF2 password, creates a 30-day session, and returns profile + progress/SRS stats. |
-| `POST /api/auth/logout` | Cookie / Bearer | Revokes active session hash(es) in D1 and clears `japseasy_sid`. |
-| `POST /api/session/bootstrap` | Cookie / Bearer | Checks and restores an existing authenticated session (strict no-guest mode; returns `401` if unauthenticated). |
-| `GET /api/me` | Required | Returns authenticated user profile and aggregate stats (`lessons_completed`, `srs_due_count`, `srs_total_count`). |
-| `PATCH /api/me/preferences` | Required | Updates `handle`, `lang_ui`, `current_jlpt`, or optional email. |
-| `GET /api/progress?jlpt=` | Required | Lists per-lesson completion state and JLPT track mastery summary (including N3 → N2 readiness). |
-| `POST /api/progress` | Required | Upserts monotonic step completion flags (`listening_done`, `shadowing_done`, `roleplay_done`) and `best_score`. |
-| `GET /api/quota` | Required | Reports remaining UTC daily free AI turns, reset timestamp, and active BYOK status (never accepts `X-BYOK-Key` on GET). |
-| `POST /api/chat/start` | Required | Starts a roleplay session for a given `lesson_id`, `jlpt_level`, and `register`, returning the opening assistant turn. |
-| `POST /api/chat/turn` | Required | Processes one learner Japanese reply through the 5-tier AI router (or Tier-0 BYOK / Tier-5 fallback) and persists turn history + rolling summary atomically. |
-| `GET /api/srs/due` | Required | Fetches currently due SRS cards ordered by `due_at ASC` with counts and `next_due_at`. |
-| `GET /api/srs/items` | Required | Lists saved phrasebook cards filterable by JLPT level (`limit` up to 200). |
-| `POST /api/srs/items` | Required | Upserts up to 3 cards atomically in a single D1 batch (`ON CONFLICT ... RETURNING`). |
-| `POST /api/srs/review` | Required | Applies batched SM-2 ratings (`1`–`4`) to owned cards and returns updated schedules + `remaining_due_count`. |
-| `DELETE /api/srs/items/:id` | Required | Permanently deletes an owned SRS card from the user's deck. |
-
----
-
-## Frontend Routes & Repository Layout
-
-### Frontend Routes (`src/App.tsx`)
-- **Public:** `/login` (Login & Register with Turnstile), `/credits` (Open-Data Licenses & IRODORI Official Links)
-- **Protected (`RequireAuth`):** `/` (Study Hub), `/levels` (JLPT N5–N1 Journey Map), `/levels/:jlpt` (Track detail & roadmap preview), `/placement` (6-question Quick Placement Check), `/lessons/:lessonId` (4-Step Lesson Workspace), `/srs` (Review Queue & Phrasebook), `/dictionary` (Offline Dictionary Explorer), `/settings` (Study Defaults, Audio Speed/Voice, BYOK, Profile, Offline Sync & JSON Export)
-
-### Repository Structure
 ```text
-JapsEasy/
-├── functions/api/[[route]].ts     # Cloudflare Pages Functions catch-all entry for Hono
-├── server/
-│   ├── app.ts                     # Hono app, security middleware, routes, error handler
-│   ├── ai/                        # 5-tier failover router, provider clients, pipe parser, prompt builder
-│   ├── auth/                      # PBKDF2 password hashing, opaque SHA-256 sessions, Turnstile siteverify
-│   ├── data/                      # Per-lesson roleplay prompts & Tier-5 fallback scripts
-│   ├── db/                        # D1 query helpers & SM-2 adapter
-│   ├── routes/                    # /auth, /me, /progress, /quota, /chat, /srs handlers
-│   └── schemas/                   # Zod v4 request validation schemas
-├── shared/                        # Shared TypeScript API contracts & pure SM-2 algorithm
-├── migrations/                    # D1 SQLite migrations (0001_init -> 0003_revoke_legacy_guest_sessions)
-├── public/
-│   ├── data/dictionary.json       # Curated offline JMdict/KANJIDIC2 starter dictionary
-│   ├── sw.js                      # Service Worker template (assets injected at Vite build)
-│   ├── _headers                   # Cloudflare Pages security headers & CSP
-│   ├── _routes.json               # Mounts Pages Functions strictly on /api/*
-│   └── manifest.webmanifest       # Installable PWA manifest + icons
-├── src/
-│   ├── components/
-│   │   ├── auth/                  # Cloudflare Turnstile React widget
-│   │   ├── byok/                  # Local-only BYOK key manager modal & form
-│   │   ├── japanese/              # RubyToken, ScriptText, ScriptLegend, AnnotatedLine, DictionaryDrawer
-│   │   ├── layout/                # AppShell, LessonShell, LanguageSwitch, OfflineBanner
-│   │   ├── lesson/                # Step1Listening, Step2Shadowing, Step3Roleplay, Step4Cards, QuotaBar
-│   │   ├── roadmap/               # Post-MVP N2/N1 roadmap preview cards
-│   │   └── ui/                    # Reusable Washi/Sumi UI primitives
-│   ├── data/lessons/              # Lazy-loaded N5 (6), N4 (5), N3 (5) dual-register lesson modules
-│   ├── i18n/                      # Complete Indonesian (id) & English (en) message catalogs
-│   ├── lib/                       # api, byok, dictionary, japaneseScript, offlineQueue, reviewBuffer, sm2, storage, tts
-│   ├── pages/                     # Route-level React pages
-│   ├── state/                     # SessionContext & ThemeContext (Light Washi / Dark Sumi)
-│   └── styles/                    # Tailwind v4 theme + 8-variant script & reading highlight tokens
-├── tests/                         # Vitest automated verification suite (6 files, 36 tests)
-├── docs/                          # Architectural blueprints & contracts
-├── .github/release.yml            # GitHub automated release note categorization
-├── LICENSE                        # Apache License 2.0
-└── wrangler.jsonc                 # Cloudflare Pages + D1 + Workers AI bindings & runtime vars
+JA: お名前は何ですか。 | EN: What is your name? | FIX: ok | TIP: Answer with です. | NEXT: Introduce yourself.
 ```
 
----
+## Penyimpanan
 
-## Tech Stack
+### Sesi dan autentikasi
 
-- **Frontend:** React 19, TypeScript 5.9, Vite 8, React Router 7, Tailwind CSS v4, Lucide Icons, Web Speech API (`speechSynthesis`)
-- **Backend & Edge Runtime:** Cloudflare Pages Functions, Hono 4, Zod 4, Web Crypto API (`SubtleCrypto` PBKDF2-SHA256 & SHA-256)
-- **Storage & AI:** Cloudflare D1 (SQLite 3), Cloudflare Workers AI (`@cf/meta/llama-3.1-8b-instruct-fp8-fast`), Cloudflare Turnstile, plus free-tier upstream adapters (Cerebras, Gemini, Groq, OpenRouter)
-- **Tooling & QA:** Vitest 5, ESLint 10 (`typescript-eslint` + `eslint-plugin-react-hooks`), Wrangler 4
+Hanya `/login` dan `/credits` yang terbuka tanpa sesi di antarmuka. [Login dan pendaftaran](./server/routes/auth.ts) memeriksa hasil Turnstile, nama host dan aksi yang diminta. [Modul kata sandi](./server/auth/password.ts) memakai PBKDF2-SHA256 dengan 100.000 iterasi, salt acak 16 byte per pengguna dan `SESSION_PEPPER` di server.
 
----
+```mermaid
+sequenceDiagram
+    actor U as Pelajar
+    participant UI as Halaman masuk
+    participant H as Hono
+    participant T as Turnstile
+    participant DB as D1
+    UI->>H: GET /api/auth/config
+    H-->>UI: Kunci situs publik
+    U->>UI: Isi nama pengguna dan kata sandi
+    UI->>T: Selesaikan tantangan
+    T-->>UI: Token sekali pakai
+    UI->>H: POST /api/auth/login
+    H->>T: Verifikasi token, aksi dan host
+    alt Tantangan lolos
+        H->>DB: Cari akun berdasarkan username_lower
+        H->>H: Verifikasi kata sandi
+        alt Cocok
+            H->>DB: Simpan hash token sesi dan kedaluwarsa
+            H-->>UI: Cookie sesi dan profil
+            UI->>H: Ambil profil, progres dan kuota
+        else Tidak cocok
+            H-->>UI: Tolak login
+        end
+    else Tantangan gagal
+        H-->>UI: 403
+    end
+```
 
-## Local Development & Verification
+Token sesi acak 32 byte disampaikan melalui cookie `japseasy_sid` dengan `HttpOnly`, `SameSite=Lax` dan `Secure` di HTTPS. D1 menyimpan hash SHA-256 token. Masa berlaku 30 hari diperpanjang ketika tersisa kurang dari tujuh hari. Jika cookie tidak bertahan, klien dapat memakai token cadangan dari sesi melalui header `Authorization`. Lihat [implementasi sesi](./server/auth/session.ts) dan [klien HTTP](./src/lib/api.ts).
 
-### 1. Prerequisites
-- Node.js `>= 20` and npm
-- Optional: Cloudflare account & `wrangler` CLI login (only needed for remote D1 / Pages deploy)
+### Tujuh tabel D1
 
-### 2. Setup Environment & Local D1
+```mermaid
+erDiagram
+    users ||--o{ sessions : membuka
+    users ||--o{ lesson_progress : mempelajari
+    users ||--o{ srs_items : mengulas
+    users ||--o{ daily_quota : menggunakan
+    users ||--o{ chat_sessions : memulai
+    chat_sessions ||--o{ chat_turns : berisi
+```
+
+| Tabel | Kunci utama | Isi dan batas penting |
+| --- | --- | --- |
+| `users` | `id` | Nama pengguna unik berdasarkan `username_lower`, profil, preferensi dan hash kata sandi. |
+| `sessions` | `token_hash` | Pemilik dan waktu kedaluwarsa dalam milidetik Unix. |
+| `lesson_progress` | `user_id, lesson_id` | Tiga status tahap belajar, nilai terbaik dan waktu selesai. Menyimpan kartu bersifat opsional. |
+| `srs_items` | `id` | Kartu unik per pengguna, pelajaran dan teks Jepang. Indeks `user_id, due_at` mempercepat pencarian kartu jatuh tempo. |
+| `chat_sessions` | `id` | Pelajaran, ragam bahasa, jumlah giliran, rangkuman dan penyedia terakhir. |
+| `chat_turns` | `session_id, turn_no` | Teks pengguna dan asisten, terjemahan, koreksi, tips dan petunjuk berikutnya. |
+| `daily_quota` | `user_id, day_utc` | `ai_turns` dan `stt_sec` diperbarui secara terpisah pada baris yang sama. |
+
+### Ulasan dan mode luring
+
+[Penjadwal SM-2](./shared/sm2.ts) dipakai bersama oleh klien dan server. Nilai **Ulang** menjadwalkan kartu kembali dalam 10 menit. **Sulit** mempertahankan jarak pendek atau mengalikannya dengan 1,2. **Baik** dimulai dengan 1 lalu 6 hari dan dibatasi 180 hari. **Mudah** dimulai dengan 4 lalu 10 hari dan dibatasi 365 hari.
+
+- Saat build, Vite memasukkan daftar aset termasuk bundel N5–N3 ke `sw.js`. Setelah instalasi cache berhasil, halaman, ikon dan empat katalog JSON dapat dibuka kembali secara luring.
+- Snapshot akun membantu memulihkan tampilan. Progres pelajaran dan penilaian kartu tertunda tersimpan per akun. Klien mengirim ulasan dalam kelompok hingga lima kartu saat sambungan kembali.
+- Preferensi perangkat, catatan latihan menulis dan progres paket harian menggunakan penyimpanan browser. Menghapus data situs dapat menghapus progres lokal yang belum tersinkron.
+- Service worker melewati `/api/*`, permintaan selain GET dan permintaan dengan kredensial di header. Login baru, Whisper dan percakapan AI daring memerlukan jaringan. Dialog terpandu tetap tersedia dari materi yang sudah dimuat.
+
+## API
+
+Semua rute berada di bawah `/api`. Respons memakai `Cache-Control: no-store` dan `X-Request-Id`. Pada operasi tulis, server menolak header `Origin` dari situs lain. Payload JSON dibatasi **16 KiB**. Rute `POST /api/stt` secara khusus membaca data biner setelah pemeriksaan sesi.
+
+| Metode dan rute | Akses | Fungsi |
+| --- | --- | --- |
+| `GET /api/health` | Publik | [Versi aktif](https://japseasy.pages.dev/api/health), status koneksi D1 dan ketersediaan binding AI. |
+| `GET /api/auth/config` | Publik | Ambil kunci publik Turnstile. |
+| `POST /api/auth/register` · `POST /api/auth/login` | Turnstile | Buat akun atau masuk, lalu terbitkan sesi. |
+| `POST /api/auth/logout` | Cookie atau Bearer | Cabut sesi yang dikirim dan bersihkan cookie. |
+| `POST /api/session/bootstrap` · `GET /api/me` | Sesi | Pulihkan sesi atau ambil profil serta statistik. |
+| `PATCH /api/me/preferences` | Sesi | Ubah preferensi dan profil. |
+| `GET /api/progress` · `POST /api/progress` | Sesi | Baca atau perbarui progres. Status selesai dan nilai terbaik dipertahankan. |
+| `GET /api/quota` | Sesi | Lihat batas dan penggunaan suara, giliran AI, waktu reset serta status BYOK. |
+| `POST /api/stt` | Sesi | Transkripsikan satu klip bahasa Jepang. |
+| `POST /api/chat/start` · `POST /api/chat/turn` | Sesi | Mulai skenario lalu kirim giliran pengguna, maksimal 320 karakter per jawaban. |
+| `GET /api/srs/due` · `GET /api/srs/items` | Sesi | Baca kartu jatuh tempo atau seluruh koleksi dengan filter level dan batas hasil. |
+| `POST /api/srs/items` · `POST /api/srs/review` | Sesi | Simpan hingga tiga kartu atau kirim sekumpulan penilaian. |
+| `DELETE /api/srs/items/:id` | Sesi | Hapus satu kartu milik akun aktif. |
+
+### Kontrak transkripsi
+
+Kirim badan permintaan berupa **WAV PCM 16-bit little-endian, mono, 16.000 Hz** dengan `Content-Type: audio/wav`. Formatnya memakai header RIFF 44 byte dan satu blok data, tanpa chunk tambahan. [Perekam](./src/lib/recording.ts) menggunakan `MediaRecorder` lalu mendekode rekaman ke 16 kHz dengan `OfflineAudioContext`. Ukuran maksimum **480.044 byte** berasal dari `44 + 15 × 16.000 × 2`. [Server](./server/routes/stt.ts) memeriksa panjang aktual, seluruh header dan jumlah sampel sebelum mencadangkan detik.
+
+Contoh respons ketika pemakaian hari itu mencapai lima detik.
+
+```json
+{
+  "ok": true,
+  "data": {
+    "text": "おはようございます。",
+    "quota": { "day_utc": "2027-01-01", "stt_sec_used": 5, "stt_sec_limit": 180 }
+  },
+  "request_id": "1f3bd453-ac41-4038-a9da-30ee32b76492"
+}
+```
+
+Teks kosong berarti tidak ada ujaran yang dikenali. Kesalahan mengembalikan `ok: false`, `error.code`, `error.message` dan `request_id`.
+
+| Status | Arti |
+| --- | --- |
+| `400` · `415` | WAV rusak atau kosong, tipe media salah atau encoding tidak didukung. |
+| `401` · `403` | Sesi tidak berlaku atau origin ditolak. |
+| `413` | Ukuran melebihi batas rute. |
+| `429` | Sisa detik kurang dari durasi klip. Whisper tidak dipanggil. |
+| `503` | Workers AI tidak aktif, konfigurasi belum lengkap atau layanan gagal. |
+
+## Pengembangan lokal
+
+Gunakan **Node.js 24** dan npm. Pengujian integrasi menggunakan `node:sqlite` di memori. Suite otomatis menggunakan pengganti layanan AI dan mikrofon. Menjalankan inferensi melalui binding pengembangan yang terhubung ke Cloudflare [tetap memakai kuota akun](https://developers.cloudflare.com/pages/functions/bindings/#workers-ai).
+
 ```bash
-# Install dependencies
-npm install
+git clone https://github.com/Siddiq-Ahrais/JapsEasy.git
+cd JapsEasy
+npm ci
+```
 
-# Create local secrets file (never commit .dev.vars)
-cp .dev.vars.example .dev.vars
-# For local auth testing without a live Turnstile domain, use Cloudflare's test keys in .dev.vars:
-#   TURNSTILE_SECRET=1x0000000000000000000000000000000AA
-#   TURNSTILE_HOSTNAMES=example.com,localhost,127.0.0.1
+Salin [`.dev.vars.example`](./.dev.vars.example) menjadi `.dev.vars` untuk konfigurasi lokal. Biarkan berkas itu di luar Git. Gunakan nilai lokal untuk `SESSION_PEPPER` dan pasangan [kunci pengujian Turnstile](https://developers.cloudflare.com/turnstile/troubleshooting/testing/) untuk `TURNSTILE_SITEKEY` serta `TURNSTILE_SECRET`. Sesuaikan `TURNSTILE_HOSTNAMES` dengan hostname pengujian yang dikembalikan oleh Siteverify. Kunci penyedia percakapan bersifat opsional.
 
-# Apply all D1 migrations locally
+```bash
 npm run db:migrate:local
-```
-
-### 3. Run Locally
-```bash
-# Full-stack local preview (Static SPA + Pages Functions /api/* + local D1)
 npm run build
 npm run pages:dev
-
-# Or Vite HMR dev server (proxies /api -> http://127.0.0.1:8788)
-npm run dev
 ```
 
-### 4. Quality Gates & Automated Tests
-```bash
-npm run typecheck   # TypeScript strict check (tsc --noEmit)
-npm run lint        # ESLint + React Hooks immutability rules
-npm test            # Vitest suite (6 files, 36 tests)
-npm run build       # Production Vite bundle + SW asset precache injection
-```
+Buka alamat yang ditampilkan Wrangler, umumnya `http://localhost:8788`. Untuk penyuntingan antarmuka dengan Vite, biarkan Pages berjalan dan jalankan `npm run dev` di terminal kedua. Proksi Vite meneruskan `/api` ke `127.0.0.1:8788`.
 
-Test coverage (`tests/`):
-- `tests/auth-turnstile.test.ts` — PBKDF2 hashing/timing safety, Turnstile Siteverify action/hostname rejection, auth gate & legacy session revocation
-- `tests/api-schemas-security.test.ts` — Zod payload bounds, BYOK key leak prevention, CSRF origin checks
-- `tests/dictionary-curriculum.test.ts` — All 16 lessons alignment (`tokens` / `ruby_segments` ↔ `text_ja`), 61 dictionary IDs, placement & roadmap tracks
-- `tests/japanese-script-tts.test.ts` — 8-variant script classifier, zero-gap UTF-16 offsets across all 16 lessons, mora grouping (`ディ`, `願(ねが)`), hybrid TTS tracker (`0.3x`–`1.0x`, `onboundary`, pause/resume), and Shadowing window scaling
-- `tests/pipe-parser.test.ts` — Single-line `JA|EN|FIX|TIP|NEXT` parser resilience & fallback handling
-- `tests/sm2.test.ts` — SM-2 scheduling intervals, ease bounds, and lapse recovery
+| Pemeriksaan | Perintah | Cakupan |
+| --- | --- | --- |
+| Tipe | `npm run typecheck` | Aplikasi, kontrak bersama, fungsi server dan tes. |
+| Lint | `npm run lint` | TypeScript, aturan React Hooks dan service worker. |
+| Tes | `npm test` | [Suite Vitest](./tests) mencakup autentikasi, materi, goresan, TTS, STT, parser dan SM-2. |
+| Build | `npm run build` | Hasil produksi di `dist/` beserta daftar aset pramuat. |
+| Tipe Cloudflare | `npm run cf:types` | Perbarui `worker-configuration.d.ts` setelah konfigurasi binding berubah. |
 
----
+Untuk memeriksa jalur suara, mulai dari [tes perekam](./tests/recording.test.ts), [tes pengenalan browser](./tests/stt.test.ts) dan [tes API dengan SQLite](./tests/speech-api.test.ts). Saat menguji di perangkat, periksa izin ditolak, pembatalan sebelum kirim, pengiriman klip pendek, pergantian kartu dan kondisi kuota habis. Pada Roleplay, pastikan draf masih dapat disunting.
 
-## Production Deployment (Cloudflare Pages + D1)
+## Rilis
 
-```bash
-# Authenticate Wrangler with your Cloudflare account
-npx wrangler login
+**[v1.1.0](https://github.com/Siddiq-Ahrais/JapsEasy/releases/tag/v1.1.0)** menambahkan jalur Whisper di empat layar, pratinjau lokal dan kuota detik. Versi ini menggunakan kolom `daily_quota.stt_sec` yang sudah tersedia. Tidak ada migrasi baru untuk instalasi yang sudah memakai tiga migrasi awal.
 
-# Provision remote D1 database (first time only; update database_id in wrangler.jsonc)
-npx wrangler d1 create japseasy-db
+1. Untuk instalasi baru, hubungkan proyek Pages ke D1 melalui `DB` dan Workers AI melalui `AI`. Sesuaikan [konfigurasi Wrangler](./wrangler.jsonc) dengan proyek, basis data dan host milikmu. Atur rahasia `SESSION_PEPPER` dan `TURNSTILE_SECRET` di Cloudflare. Terapkan migrasi ke database tujuan jika diperlukan.
+2. Selaraskan versi di `package.json`, `package-lock.json` dan `APP_VERSION`. Perbarui tipe Wrangler dan versi cache saat aset berubah.
+3. Setelah pemeriksaan lulus, deploy `dist/` bersama [Pages Functions](./functions) menggunakan `npm run pages:deploy` untuk proyek yang sudah dikonfigurasi. Periksa `/api/health`, versi service worker, tampilan seluler dan rute privat sebelum menandai commit sebagai rilis.
+4. Tautkan catatan perubahan ke commit yang telah diverifikasi di [GitHub Releases](https://github.com/Siddiq-Ahrais/JapsEasy/releases).
 
-# Apply remote D1 migrations
-npm run db:migrate:remote
+Dokumen rancangan awal mencakup [cakupan](./docs/00-MASTER-CONTRACT.md), [alur belajar](./docs/01-architecture-userflow-n5-n1.md), [kurikulum](./docs/02-curriculum-dialogs-n5-n3-roadmap-n2-n1.md) dan [API awal](./docs/03-cloudflare-pages-d1-api-contract.md). Untuk perilaku versi ini, periksa rute dan kontrak yang ditautkan di atas.
 
-# Configure required production secrets in Cloudflare Pages Dashboard or via Wrangler:
-#   SESSION_PEPPER, TURNSTILE_SECRET
-# Optional shared free-tier AI keys (if omitted, Workers AI + Tier-5 Guided Fallback still run):
-#   CEREBRAS_API_KEY, GEMINI_API_KEY, GROQ_API_KEY, OPENROUTER_API_KEY
+## Lisensi
 
-# Build & deploy production bundle + Functions to Cloudflare Pages
-npm run build
-npm run pages:deploy
-```
+© 2026 Ahmad Raisul Siddiq. Kode aplikasi dan materi percakapan orisinal tersedia di bawah [Apache License 2.0](./LICENSE).
 
-### Detailed Design Blueprints
-- [`docs/00-MASTER-CONTRACT.md`](./docs/00-MASTER-CONTRACT.md) — Master contract & 8-feature delivery plan
-- [`docs/01-architecture-userflow-n5-n1.md`](./docs/01-architecture-userflow-n5-n1.md) — UI system & JLPT N5–N1 user flow
-- [`docs/02-curriculum-dialogs-n5-n3-roadmap-n2-n1.md`](./docs/02-curriculum-dialogs-n5-n3-roadmap-n2-n1.md) — Original dual-register curriculum & legal compliance
-- [`docs/03-cloudflare-pages-d1-api-contract.md`](./docs/03-cloudflare-pages-d1-api-contract.md) — Cloudflare Pages, D1 schema & REST API contract
+Data pihak ketiga mengikuti lisensi masing-masing. [NOTICE.md](./NOTICE.md) dan [halaman kredit](https://japseasy.pages.dev/credits) memuat atribusi OpenJLPT, JMdict, KANJIDIC2, KRADFILE/RADKFILE, orme-jp, Open Multilingual Wordnet, Tatoeba dan KanjiVG. Data leksikal turunan memakai CC BY-SA 4.0, contoh Tatoeba mempertahankan ID sumber dan data goresan KanjiVG memakai CC BY-SA 3.0.
 
----
-
-## Versioning & GitHub Releases
-
-JapsEasy follows [Semantic Versioning (SemVer)](https://semver.org/) (`vMAJOR.MINOR.PATCH`), synchronized across `package.json`, `wrangler.jsonc` (`APP_VERSION`), and [GitHub Releases](https://github.com/Siddiq-Ahrais/JapsEasy/releases).
-
-Release notes are automatically grouped via [`.github/release.yml`](./.github/release.yml) into **Features & Curriculum**, **Audio, Script & UI Polish**, **Security & Authentication**, **Bug Fixes**, and **Documentation & Maintenance**.
-
----
-
-## License & Open-Data Attributions
-
-### Application Source Code & Original Curriculum
-Copyright © 2026 **Ahmad Raisul Siddiq**.
-
-JapsEasy's application source code, backend API, UI components, and 100% original authored JLPT N5–N3 conversation dialogs, dual-register comparisons, anime-bridge cultural notes, roleplay fallback trees, and Indonesian glosses are licensed under the **[Apache License, Version 2.0](./LICENSE)**.
-
-### Third-Party Open Lexical Data & Official References
-Bundled and referenced third-party open lexical datasets retain their original licenses and are **not** relicensed under Apache-2.0. Full disclosures and links are permanently accessible in-app at **`/credits`** (`src/data/credits.ts`):
-- **JMdict / EDICT & KANJIDIC2 / RADKFILE** — Electronic Dictionary Research and Development Group (EDRDG), licensed under **CC BY-SA 4.0**.
-- **Tatoeba** — Community example sentences (**CC BY 2.0 FR**) and audio (**CC0 1.0**).
-- **Planned Open Datasets (P1/P2):** KanjiVG (**CC BY-SA 3.0**), Kanji alive (**CC BY 4.0**), Kanjium (**CC BY-SA 4.0**).
-- **IRODORI (The Japan Foundation):** JapsEasy is an independent project not affiliated with or endorsed by The Japan Foundation, never re-hosts IRODORI files, and only links directly to official Japan Foundation portals.
+JapsEasy merupakan proyek independen. Pengelompokan JLPT berdasarkan perkiraan komunitas. Rujukan IRODORI mengarah langsung ke situs resmi The Japan Foundation.

@@ -1,3 +1,5 @@
+import { lookupBySurface } from './dictionary'
+
 export type SttErrorCode =
   | 'unsupported'
   | 'not-allowed'
@@ -104,6 +106,17 @@ function pairSimilarity(spoken: string, expected: string): number {
   return Math.max(0, Math.min(100, Math.round((1 - dist / maxLen) * 100)))
 }
 
+// A recognizer can choose a different kanji for the same sound. Use only
+// readings already available offline and keep the original transcript for display.
+function speechReading(text: string) {
+  return text.replace(/[\p{Script=Han}々]+/gu, word => {
+    const entry = lookupBySurface(word)
+    if (entry?.reading) return entry.reading
+    const polite = lookupBySurface('お' + word)?.reading
+    return polite?.startsWith('お') ? polite.slice(1) : word
+  })
+}
+
 export function evaluateJapaneseSpeech(
   transcripts: string | string[],
   expectedSurface: string,
@@ -114,17 +127,19 @@ export function evaluateJapaneseSpeech(
     .filter(Boolean)
   if (!list.length) return { score: 0, rating: 'retry', bestTranscript: '' }
 
-  const targets = [expectedSurface, expectedReading ?? ''].filter(Boolean)
+  const reading = expectedReading || speechReading(expectedSurface)
   let bestScore = -1
   let bestTranscript = list[0]
 
   for (const candidate of list) {
-    for (const target of targets) {
-      const score = pairSimilarity(candidate, target)
-      if (score > bestScore) {
-        bestScore = score
-        bestTranscript = candidate
-      }
+    const score = Math.max(
+      pairSimilarity(candidate, expectedSurface),
+      pairSimilarity(candidate, reading),
+      pairSimilarity(speechReading(candidate), reading),
+    )
+    if (score > bestScore) {
+      bestScore = score
+      bestTranscript = candidate
     }
   }
 
@@ -137,8 +152,10 @@ export function evaluateJapaneseSpeech(
 function mapErrorCode(raw?: string): SttErrorCode {
   switch (raw) {
     case 'not-allowed':
-    case 'service-not-allowed':
       return 'not-allowed'
+    case 'service-not-allowed':
+    case 'language-not-supported':
+      return 'unsupported'
     case 'no-speech':
       return 'no-speech'
     case 'audio-capture':
@@ -176,7 +193,13 @@ export function startJapaneseListening(options: ListenOptions = {}): ListeningSe
     return null
   }
 
-  const recognition = new Ctor()
+  let recognition: SpeechRecognitionLike
+  try {
+    recognition = new Ctor()
+  } catch {
+    options.onError?.('unsupported')
+    return null
+  }
   recognition.lang = options.lang ?? 'ja-JP'
   recognition.continuous = options.continuous ?? false
   recognition.interimResults = options.interimResults ?? true
@@ -199,7 +222,7 @@ export function startJapaneseListening(options: ListenOptions = {}): ListeningSe
   }
 
   recognition.onresult = event => {
-    if (closed) return
+    if (closed || (deliveredFinal && !recognition.continuous)) return
     let finalText = ''
     let interimText = ''
     const alternatives: string[] = []
@@ -222,7 +245,7 @@ export function startJapaneseListening(options: ListenOptions = {}): ListeningSe
     const combinedInterim = (finalText + interimText).trim()
     if (combinedFinal) {
       deliveredFinal = true
-      const alts = alternatives.length ? alternatives : [combinedFinal]
+      const alts = Array.from(new Set([combinedFinal, ...alternatives]))
       options.onResult?.(combinedFinal, alts)
     } else if (combinedInterim) {
       lastInterim = combinedInterim
@@ -234,8 +257,10 @@ export function startJapaneseListening(options: ListenOptions = {}): ListeningSe
   recognition.onerror = event => {
     if (closed) return
     const code = mapErrorCode(event.error)
-    if (code === 'aborted') return
-    options.onError?.(code)
+    closed = true
+    cleanup()
+    if (!deliveredFinal) options.onError?.(code)
+    options.onEnd?.()
   }
 
   recognition.onend = () => {
@@ -244,16 +269,17 @@ export function startJapaneseListening(options: ListenOptions = {}): ListeningSe
     cleanup()
     if (!deliveredFinal && lastInterim) {
       options.onResult?.(lastInterim, lastAlternatives.length ? lastAlternatives : [lastInterim])
-    }
+    } else if (!deliveredFinal) options.onError?.('no-speech')
     options.onEnd?.()
   }
 
   try {
     recognition.start()
-  } catch {
+  } catch (error) {
     closed = true
     cleanup()
-    options.onError?.('unknown')
+    options.onError?.(error instanceof DOMException && ['NotAllowedError', 'SecurityError'].includes(error.name)
+      ? 'not-allowed' : 'unsupported')
     return null
   }
 

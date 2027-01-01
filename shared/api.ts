@@ -22,6 +22,7 @@ export type GetProgressResponse = z.infer<typeof Schema.GetProgressResponseSchem
 export type UpsertProgressRequest = z.input<typeof Schema.UpsertProgressRequestSchema>
 export type UpsertProgressResponse = z.infer<typeof Schema.UpsertProgressResponseSchema>
 export type QuotaResponse = z.infer<typeof Schema.QuotaResponseSchema>
+export type SttResponse = z.infer<typeof Schema.SttResponseSchema>
 export type ChatStartRequest = z.input<typeof Schema.ChatStartRequestSchema>
 export type ChatStartResponse = z.infer<typeof Schema.ChatStartResponseSchema>
 export type ChatTurnRequest = z.input<typeof Schema.ChatTurnRequestSchema>

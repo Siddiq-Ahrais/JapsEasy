@@ -9,7 +9,7 @@
   // Non-secret runtime configuration (safe to commit)
   "vars": {
     "APP_ENV": "production",
-    "APP_VERSION": "1.0.0",
+    "APP_VERSION": "1.1.0",
     "DAILY_FREE_AI_TURNS": "20",
     "DAILY_FREE_STT_SEC": "180",
     "MAX_TURNS_PER_SESSION": "10",

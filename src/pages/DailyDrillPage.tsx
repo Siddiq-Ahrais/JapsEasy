@@ -1,17 +1,12 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
-import { Check, Eye, EyeOff, Mic, MicOff, Plus, RotateCcw, Volume2 } from 'lucide-react'
+import { useMemo, useState } from 'react'
+import { Check, Eye, EyeOff, Plus, RotateCcw, Volume2 } from 'lucide-react'
 import { EVERYDAY_OBJECTS_50, type DailyDrillWord } from '../data/dailyObjects'
 import { useI18n } from '../i18n/useI18n'
 import { api } from '../lib/api'
 import { searchDictionary, useDictionary } from '../lib/dictionary'
-import {
-  evaluateJapaneseSpeech,
-  isSttSupported,
-  normalizeJapaneseForSpeech,
-  startJapaneseListening,
-  type ListeningSession,
-  type SpeechMatchResult,
-} from '../lib/stt'
+import { evaluateJapaneseSpeech, normalizeJapaneseForSpeech, type SpeechMatchResult } from '../lib/stt'
+import { cancelSpeechInput, useSpeechInput } from '../lib/useSpeechInput'
+import { MicButton, MicFeedback } from '../components/ui/SpeechInput'
 import { speakJapanese, stopSpeaking, useJapaneseVoice } from '../lib/tts'
 import { useSession } from '../state/useSession'
 import { Button } from '../components/ui/Button'
@@ -69,25 +64,32 @@ function toDrillWord(entry: ReturnType<typeof searchDictionary>[number]): DailyD
 function SentencePracticeCard({
   word,
   done,
+  first,
   onToggleDone,
 }: {
   word: DailyDrillWord
   done: boolean
+  first: boolean
   onToggleDone: () => void
 }) {
   const { t, lang } = useI18n()
   const voice = useJapaneseVoice()
-  const micSupported = isSttSupported()
   const [draft, setDraft] = useState('')
   const [checked, setChecked] = useState<'idle' | 'ok' | 'missing'>('idle')
-  const [listening, setListening] = useState(false)
   const [speechResult, setSpeechResult] = useState<SpeechMatchResult | null>(null)
-  const micRef = useRef<ListeningSession | null>(null)
-
-  useEffect(() => () => {
-    micRef.current?.abort()
-    micRef.current = null
-  }, [])
+  const mic = useSpeechInput({
+    beforeStart: () => {
+      stopSpeaking()
+      setSpeechResult(null)
+      setChecked('idle')
+    },
+    onResult: (text, alternatives) => {
+      setDraft(text)
+      const match = evaluateJapaneseSpeech(alternatives, word.example_ja, word.example_reading)
+      setSpeechResult(match)
+      if (match.rating === 'great' && !done) onToggleDone()
+    },
+  })
 
   function checkSentence() {
     const normInput = normalizeJapaneseForSpeech(draft)
@@ -98,30 +100,6 @@ function SentencePracticeCard({
     )
     setChecked(containsTarget ? 'ok' : 'missing')
     if (containsTarget && !done) onToggleDone()
-  }
-
-  function toggleMic() {
-    if (listening) {
-      micRef.current?.stop()
-      return
-    }
-    if (!micSupported) return
-    stopSpeaking()
-    setSpeechResult(null)
-    micRef.current = startJapaneseListening({
-      onStart: () => setListening(true),
-      onInterim: text => setDraft(text),
-      onResult: (text, alts) => {
-        setDraft(text)
-        const evaluated = evaluateJapaneseSpeech(alts, word.example_ja, word.example_reading)
-        setSpeechResult(evaluated)
-        if (evaluated.rating === 'great' && !done) onToggleDone()
-      },
-      onEnd: () => {
-        micRef.current = null
-        setListening(false)
-      },
-    })
   }
 
   return (
@@ -140,7 +118,7 @@ function SentencePracticeCard({
         <button
           type="button"
           aria-pressed={done}
-          onClick={onToggleDone}
+          onClick={() => { mic.cancel(); onToggleDone() }}
           className={`inline-flex min-h-9 items-center gap-1 rounded-full border px-3 text-xs font-bold ${
             done
               ? 'border-sage bg-sage-soft text-sage'
@@ -166,7 +144,7 @@ function SentencePracticeCard({
             type="button"
             disabled={!voice}
             aria-label={t('playWord')}
-            onClick={() => speakJapanese(word.example_ja)}
+            onClick={() => { cancelSpeechInput(); speakJapanese(word.example_ja) }}
             className="shrink-0 rounded-full bg-indigo-soft p-2.5 text-indigo disabled:opacity-50"
           >
             <Volume2 size={16} />
@@ -179,29 +157,17 @@ function SentencePracticeCard({
           <input
             type="text"
             value={draft}
-            onChange={e => { setDraft(e.target.value); setChecked('idle') }}
+            onChange={e => { mic.cancel(); setDraft(e.target.value); setChecked('idle'); setSpeechResult(null) }}
             placeholder={t('lpkSentencePlaceholder', { word: word.surface })}
             aria-label={t('lpkSentencePlaceholder', { word: word.surface })}
             className="jp-text min-w-[180px] flex-1 rounded-lg border border-hairline bg-canvas px-3 py-2 text-base"
             lang="ja"
           />
-          {micSupported && (
-            <button
-              type="button"
-              aria-pressed={listening}
-              onClick={toggleMic}
-              className={`inline-flex min-h-10 items-center gap-1.5 rounded-lg border px-3 text-xs font-bold ${
-                listening
-                  ? 'border-vermilion bg-vermilion text-surface motion-safe:animate-pulse'
-                  : 'border-hairline bg-surface text-ink hover:border-indigo'
-              }`}
-            >
-              {listening ? <MicOff size={14} /> : <Mic size={14} />}
-              {t(listening ? 'micStop' : 'micSpeak')}
-            </button>
-          )}
-          <Button disabled={!draft.trim()} onClick={checkSentence}>{t('lpkCheckSentence')}</Button>
+          <MicButton mic={mic} label="micSpeak" />
+          <Button disabled={!draft.trim()} onClick={() => { mic.cancel(); checkSentence() }}>{t('lpkCheckSentence')}</Button>
         </div>
+        {/* A device-wide or account-wide notice belongs on the first card only. */}
+        {(first || !mic.blocked || mic.phase !== 'idle' || mic.fallback) && <MicFeedback mic={mic} />}
         {checked === 'ok' && (
           <p role="status" className="text-xs font-semibold text-sage">
             {t('lpkSentenceGood', { word: word.surface })}
@@ -274,6 +240,7 @@ export function DailyDrillPage() {
   }
 
   function resetCurrentPack() {
+    cancelSpeechInput()
     setProgress(prev => {
       const nextWords = { ...prev.words }
       const nextSentences = { ...prev.sentences }
@@ -465,9 +432,10 @@ export function DailyDrillPage() {
         </div>
       ) : (
         <div className="space-y-4">
-          {currentPack.map(word => (
+          {currentPack.map((word, index) => (
             <SentencePracticeCard
               key={word.id}
+              first={index === 0}
               word={word}
               done={Boolean(progress.sentences[word.id])}
               onToggleDone={() => toggleSentence(word.id)}

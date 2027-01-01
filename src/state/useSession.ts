@@ -1,7 +1,7 @@
 import { createContext, useContext } from 'react'
 import type {
   AuthLoginRequest, AuthRegisterRequest,
-  ChatTurnResponse, MeResponse, UserProfile, LessonProgressItem, JlptMasterySummary, QuotaResponse,
+  ChatTurnResponse, MeResponse, UserProfile, LessonProgressItem, JlptMasterySummary, QuotaResponse, SttResponse,
   UpdatePreferencesRequest, UpsertProgressRequest,
 } from '../types/api'
 
@@ -27,6 +27,8 @@ export interface Session extends SessionState {
   updatePreferences: (input: UpdatePreferencesRequest) => Promise<void>
   recordStepProgress: (input: UpsertProgressRequest) => Promise<void>
   applyChatQuota: (quota: ChatTurnResponse['quota']) => void
+  applySpeechQuota: (quota: SttResponse['quota']) => void
+  refreshQuota: () => void
   refreshSrsStats: () => Promise<void>
   refreshSession: () => Promise<void>
 }
